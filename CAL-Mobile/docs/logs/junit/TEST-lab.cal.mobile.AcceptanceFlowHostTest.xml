@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="lab.cal.mobile.AcceptanceFlowHostTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-27T18:48:44.579Z" hostname="vm" time="16.41">
+  <properties/>
+  <testcase name="installOpenImportAskNewChatReopenSwitchToBorn" classname="lab.cal.mobile.AcceptanceFlowHostTest" time="16.41"/>
+  <system-out><![CDATA[captura: 01_inicio.png 1233x2700
+importado: Qwen3 0.6B arch=qwen3 quant=Q4_K_M bytes=484219840
+captura: 02_modelos_importado.png 1233x2700
+pergunta: Em uma frase curta: por que o céu parece azul durante o dia?
+resposta (cal-0.5): O céu parece azul porque a luz solar se distribui uniformemente ao longe do Sol, fazendo com que a cor azul seja captada pelo olfato humano.
+stats: {"prompt":79,"reused":0,"generated":38,"ttft_ms":406,"total_ms":2542,"tps":17.30,"ctx":117,"ctx_size":4096,"stop":"END_OF_TURN"}
+rótulo: CAL 0.5 · 17,30 tok/sO céu parece azul porque a luz solar se distribui uniformemente ao longe do Sol, fazendo com que a cor azul seja captada pelo olfato humano. | medidor: Contexto: 117 / 4.096 tokens
+captura: 03_resposta_real.png 1233x2700
+interrompida: {"prompt":149,"reused":75,"generated":9,"ttft_ms":501,"total_ms":1008,"tps":15.49,"ctx":158,"ctx_size":4096,"stop":"CANCELLED"} :: A história da computação é uma jornada
+captura: 04_interrompida.png 1233x2700
+uso: entrada=149 gerados=9 tok/s=15.491063191874774 ttft=501ms contexto=158/4096
+captura: 05_cal_usage.png 1233x2700
+captura: 05b_diagnostico.png 1233x2700
+captura: 06_gaveta_conversas.png 1233x2700
+captura: 07_born.png 1233x2700
+modelo descarregado; estado=Unloaded
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

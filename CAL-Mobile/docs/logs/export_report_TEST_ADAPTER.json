@@ -1,0 +1,85 @@
+{
+ "tool": "export_cal05.py",
+ "started": "2026-11-27 17:48:00",
+ "adapter": {
+  "dir": "<scratch>/cal05_test/ADAPTADOR_DE_TESTE_nao_e_o_CAL05",
+  "weights": "adapter_model.safetensors",
+  "r": 16,
+  "lora_alpha": 32,
+  "target_modules": [
+   "down_proj",
+   "gate_proj",
+   "k_proj",
+   "o_proj",
+   "q_proj",
+   "up_proj",
+   "v_proj"
+  ],
+  "base_declared": "<scratch>/hf/Qwen3-1.7B-Base",
+  "cal05_meta": {
+   "test_adapter": true,
+   "aviso": "adaptador aleatório de teste; não é o CAL 0.5",
+   "base": "<scratch>/hf/Qwen3-1.7B-Base",
+   "strategy": "random_lora_for_pipeline_test",
+   "completed": true
+  },
+  "sha256": "cb9ed6db382518dba66496a79b894aaf0a9283c612f156b3b24f078bc2cd57fd"
+ },
+ "merge": {
+  "base": "<scratch>/hf/Qwen3-1.7B-Base",
+  "base_params": 1720574976,
+  "lora_params": 17432576,
+  "dtype": "bf16",
+  "max_abs_delta_layer0": {
+   "model.layers.0.self_attn.q_proj.weight": 0.0006103515625,
+   "model.layers.0.mlp.down_proj.weight": 0.00048828125
+  },
+  "seconds": 7.1
+ },
+ "merged": {
+  "dir": "<scratch>/cal05_test/export/merged_hf",
+  "tokenizer_from": "<scratch>/cal05_test/ADAPTADOR_DE_TESTE_nao_e_o_CAL05",
+  "chat_template_present": true,
+  "reference_prompt": "<|im_start|>user\nExplique em uma frase o que é um algoritmo.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "eos_token": "<|endoftext|>",
+  "pad_token": "<|endoftext|>"
+ },
+ "convert": {
+  "out": "<scratch>/cal05_test/export/cal05-bf16.gguf",
+  "outtype": "bf16",
+  "bytes": 3447348928,
+  "seconds": 17.8
+ },
+ "quantize": {
+  "out": "<scratch>/cal05_test/export/CAL-0.5-Q4_K_M.gguf",
+  "type": "Q4_K_M",
+  "bytes": 1107408576,
+  "seconds": 32.2
+ },
+ "verify": {
+  "architecture": "qwen3",
+  "file_type": 15,
+  "context_length": 32768,
+  "block_count": 28,
+  "tokenizer_model": "gpt2",
+  "n_vocab": 151936,
+  "eos_token_id": 151643,
+  "chat_template_chars": 4116,
+  "tensors": 310,
+  "problems": []
+ },
+ "inference_test": {
+  "exe": "llama-simple",
+  "returncode": 0,
+  "seconds": 4.6,
+  "output": "<|im_start|>user\nExplique em uma frase o que é um algoritmo.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n.fillText\n\n",
+  "stderr_tail": "ook 6.78 ms, sched copies = 1\nmain: decoded 64 tokens in 4.03 s, speed: 15.87 t/s\n\nllama_perf_sampler_print:    samplers time =       8.35 ms /    64 runs\nllama_perf_context_print:        load time =     547.88 ms\nllama_perf_context_print: prompt eval time =     158.54 ms /    25 tokens (    6.34 ms per token,   157.69 tokens per second)\nllama_perf_context_print:        eval time =    3828.30 ms /    63 runs   (   60.77 ms per token,    16.46 tokens per second)\nllama_perf_context_print:       total time =    4421.05 ms /    88 tokens\nllama_perf_context_print:    graphs reused =         62\nllama_perf_context_print:   graph reallocs =          0    /     0        (same size) / (changed size)\n\n~llama_context:        CPU compute buffer size is  15.4796 MiB, matches expectation of  15.4796 MiB\n"
+ },
+ "final": {
+  "gguf": "<scratch>/cal05_test/export/CAL-0.5-Q4_K_M.gguf",
+  "bytes": 1107408576,
+  "sha256": "7de6adc17f817744131b1042277181ba9600561d80d9d01c29a010e139a781f2",
+  "android": "Copie o arquivo para o celular e importe em CAL Mobile > Modelos > Importar GGUF; depois toque em 'Usar como CAL 0.5'."
+ },
+ "finished": "2026-11-27 17:49:18"
+}

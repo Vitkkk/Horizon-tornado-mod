@@ -1,0 +1,118 @@
+package lab.cal.mobile.settings
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import lab.cal.mobile.inference.SamplingParams
+
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "cal_settings")
+
+const val DEFAULT_SYSTEM_PROMPT =
+    "Você é o CAL, assistente do laboratório CAL (Coding Agents Locally). Responda em português, " +
+        "de forma clara e objetiva. Você roda localmente no celular, sem internet."
+
+/** Limite opcional: [enabled] desligado = sem limite. */
+data class Budget(val enabled: Boolean, val tokens: Long)
+
+data class AppSettings(
+    val sampling: SamplingParams = SamplingParams(),
+    val maxNewTokens: Int = 512,
+    val contextSize: Int = 4096,
+    val threads: Int = 0,                 // 0 = automático
+    val memoryEnabled: Boolean = true,
+    val systemPrompt: String = DEFAULT_SYSTEM_PROMPT,
+    val sessionBudget: Budget = Budget(false, 20_000),
+    val dailyBudget: Budget = Budget(false, 100_000),
+    val totalBudget: Budget = Budget(false, 1_000_000),
+    val selectedModelId: String = "cal-0.5",
+    val effort: String = "padrao",
+)
+
+class SettingsStore(private val context: Context) {
+    private object K {
+        val temp = floatPreferencesKey("temp")
+        val topK = intPreferencesKey("top_k")
+        val topP = floatPreferencesKey("top_p")
+        val minP = floatPreferencesKey("min_p")
+        val rep = floatPreferencesKey("repeat_penalty")
+        val repN = intPreferencesKey("repeat_last_n")
+        val maxNew = intPreferencesKey("max_new")
+        val ctx = intPreferencesKey("ctx")
+        val threads = intPreferencesKey("threads")
+        val memOn = booleanPreferencesKey("memory_on")
+        val sys = stringPreferencesKey("system_prompt")
+        val sbOn = booleanPreferencesKey("session_budget_on")
+        val sb = longPreferencesKey("session_budget")
+        val dbOn = booleanPreferencesKey("daily_budget_on")
+        val db = longPreferencesKey("daily_budget")
+        val tbOn = booleanPreferencesKey("total_budget_on")
+        val tb = longPreferencesKey("total_budget")
+        val model = stringPreferencesKey("selected_model")
+        val effort = stringPreferencesKey("effort")
+    }
+
+    val flow: Flow<AppSettings> = context.dataStore.data.map { p ->
+        val d = AppSettings()
+        AppSettings(
+            sampling = SamplingParams(
+                temperature = p[K.temp] ?: d.sampling.temperature,
+                topK = p[K.topK] ?: d.sampling.topK,
+                topP = p[K.topP] ?: d.sampling.topP,
+                minP = p[K.minP] ?: d.sampling.minP,
+                repeatPenalty = p[K.rep] ?: d.sampling.repeatPenalty,
+                repeatLastN = p[K.repN] ?: d.sampling.repeatLastN,
+            ),
+            maxNewTokens = p[K.maxNew] ?: d.maxNewTokens,
+            contextSize = p[K.ctx] ?: d.contextSize,
+            threads = p[K.threads] ?: d.threads,
+            memoryEnabled = p[K.memOn] ?: d.memoryEnabled,
+            systemPrompt = p[K.sys] ?: d.systemPrompt,
+            sessionBudget = Budget(p[K.sbOn] ?: d.sessionBudget.enabled, p[K.sb] ?: d.sessionBudget.tokens),
+            dailyBudget = Budget(p[K.dbOn] ?: d.dailyBudget.enabled, p[K.db] ?: d.dailyBudget.tokens),
+            totalBudget = Budget(p[K.tbOn] ?: d.totalBudget.enabled, p[K.tb] ?: d.totalBudget.tokens),
+            selectedModelId = p[K.model] ?: d.selectedModelId,
+            effort = p[K.effort] ?: d.effort,
+        )
+    }
+
+    suspend fun current(): AppSettings = flow.first()
+
+    suspend fun update(block: (AppSettings) -> AppSettings) {
+        val n = block(current())
+        context.dataStore.edit { p ->
+            p[K.temp] = n.sampling.temperature
+            p[K.topK] = n.sampling.topK
+            p[K.topP] = n.sampling.topP
+            p[K.minP] = n.sampling.minP
+            p[K.rep] = n.sampling.repeatPenalty
+            p[K.repN] = n.sampling.repeatLastN
+            p[K.maxNew] = n.maxNewTokens.coerceIn(16, 8192)
+            p[K.ctx] = n.contextSize.coerceIn(512, 32768)
+            p[K.threads] = n.threads.coerceIn(0, 16)
+            p[K.memOn] = n.memoryEnabled
+            p[K.sys] = n.systemPrompt
+            p[K.sbOn] = n.sessionBudget.enabled
+            p[K.sb] = n.sessionBudget.tokens.coerceAtLeast(1)
+            p[K.dbOn] = n.dailyBudget.enabled
+            p[K.db] = n.dailyBudget.tokens.coerceAtLeast(1)
+            p[K.tbOn] = n.totalBudget.enabled
+            p[K.tb] = n.totalBudget.tokens.coerceAtLeast(1)
+            p[K.model] = n.selectedModelId
+            p[K.effort] = n.effort
+        }
+    }
+
+    suspend fun resetDefaults() {
+        context.dataStore.edit { it.clear() }
+    }
+}

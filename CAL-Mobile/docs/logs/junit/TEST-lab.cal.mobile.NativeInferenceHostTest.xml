@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="lab.cal.mobile.NativeInferenceHostTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-27T18:49:09.259Z" hostname="vm" time="3.721">
+  <properties/>
+  <testcase name="invalidGgufIsRejectedCleanly" classname="lab.cal.mobile.NativeInferenceHostTest" time="0.025"/>
+  <testcase name="otherGgufsLoadAndGenerate" classname="lab.cal.mobile.NativeInferenceHostTest" time="2.207"/>
+  <testcase name="loadTokenizeFormatStreamCancelReuseUnload" classname="lab.cal.mobile.NativeInferenceHostTest" time="1.487"/>
+  <system-out><![CDATA[GGUF inválido -> erro: llama.cpp recusou o arquivo (GGUF inválido, corrompido ou arquitetura não suportada)
+CAL-0.5-Q4_K_M.gguf: qwen3 1.7B Q4_K - Medium -> 24 tokens a 17.6 tok/s: .fillText: Um **algoritmo** é um conjunto de instruções passo-a-passo para resolver um problema
+modelo: qwen3 0.6B Q4_K - Medium arch=qwen3 params=751632384 ctx=2048 template=true load=357ms
+tokens da frase: 13
+prompt formatado:
+<|im_start|>system
+Responda em português, em uma frase.<|im_end|>
+<|im_start|>user
+Qual é a capital da França?<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+resposta: A capital da França é Paris.
+stats: GenerationStats(promptTokens=37, reusedTokens=0, generatedTokens=8, ttftMs=139, totalMs=326, tokensPerSecond=36.34717026943226, contextUsed=45, contextSize=2048, stopReason=END_OF_TURN)
+turno 2: prompt=61 reaproveitados=33 resposta=A capital da Itália é Roma.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

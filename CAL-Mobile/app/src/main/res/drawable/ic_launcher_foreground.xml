@@ -1,0 +1,8 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- "C" do CAL: arco roxo com ponto lilás -->
+    <path android:fillColor="#00000000" android:strokeColor="#FF8B5CF6" android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:pathData="M70,38 A22,22 0 1,0 70,70" />
+    <path android:fillColor="#FFC9A7FF" android:pathData="M74,54 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+</vector>
