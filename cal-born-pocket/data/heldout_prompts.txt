@@ -1,0 +1,31 @@
+me diga a capital do brasil	a capital do brasil é brasília.
+capital da itália?	a capital da itália é roma.
+me diga a capital da alemanha	a capital da alemanha é berlim.
+me diga a capital do chile	a capital do chile é santiago.
+me diga a capital do egito	a capital do egito é cairo.
+me diga a capital da colômbia	a capital da colômbia é bogotá.
+me diga a capital de cuba	a capital de cuba é havana.
+o céu é de que cor?	o céu é azul.
+a banana madura é de que cor?	a banana madura é amarela.
+o mar é de que cor?	o mar é azul.
+o morango é de que cor?	o morango é vermelho.
+fale sobre o cachorro	o cachorro é um mamífero. ele late e vive em casa.
+fale sobre o leão	o leão é um mamífero. ele ruge e vive na savana.
+fale sobre o sapo	o sapo é um anfíbio. ele coaxa e vive perto da água.
+fale sobre a cobra	a cobra é um réptil. ela sibila e vive no mato.
+qual o oposto de quente?	o contrário de quente é frio.
+qual o oposto de novo?	o contrário de novo é velho.
+qual o oposto de dentro?	o contrário de dentro é fora.
+qual o oposto de molhado?	o contrário de molhado é seco.
+me explique o que é um planeta	um planeta é um corpo grande que gira em torno de uma estrela.
+me explique o que é um computador	um computador é uma máquina que processa informações.
+me explique o que é a música	a música é a arte de combinar sons.
+me explique o que é um deserto	um deserto é uma região muito seca com pouca chuva.
+me explique o que é uma rede neural	uma rede neural é um modelo matemático inspirado nos neurônios que aprende com exemplos.
+quanto é 2 mais 6?	2 mais 6 é 8.
+quanto é 3 mais 4?	3 mais 4 é 7.
+quanto é 5 mais 2?	5 mais 2 é 7.
+quanto é 6 menos 3?	6 menos 3 é 3.
+quanto é 7 mais 1?	7 mais 1 é 8.
+quanto é 8 mais 3?	8 mais 3 é 11.
+quanto é 9 menos 4?	9 menos 4 é 5.

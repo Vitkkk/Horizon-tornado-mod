@@ -1,0 +1,359 @@
+{
+ "val_tokens": 13023,
+ "val_loss_float_shadow_weights": 0.37455189527065375,
+ "val_loss_torch_fakequant": 0.38532758671338063,
+ "val_loss_deployed": 0.38532988138075797,
+ "argmax_agreement_vs_fakequant": 0.9997696383321816,
+ "max_abs_logit_diff_vs_fakequant": 0.030875653839111283,
+ "argmax_agreement_vs_float_shadow": 0.9579973892344313,
+ "max_abs_logit_diff_vs_float_shadow": 22.04563414154053,
+ "generations": [
+  {
+   "tipo": "treino",
+   "prompt": "oi, tudo bem?",
+   "esperado": null,
+   "float": "estou bem, obrigado! e você?",
+   "implantado": "estou bem, obrigado! e você?",
+   "identicos": true
+  },
+  {
+   "tipo": "treino",
+   "prompt": "qual é o seu nome?",
+   "esperado": null,
+   "float": "eu sou o cal born, uma pequena rede neural que conversa em português.",
+   "implantado": "eu sou o cal born, uma pequena rede neural que conversa em português.",
+   "identicos": true
+  },
+  {
+   "tipo": "treino",
+   "prompt": "qual é a capital da frança?",
+   "esperado": null,
+   "float": "a capital da frança é paris.",
+   "implantado": "a capital da frança é paris.",
+   "identicos": true
+  },
+  {
+   "tipo": "treino",
+   "prompt": "que som faz o gato?",
+   "esperado": null,
+   "float": "o gato mia.",
+   "implantado": "o gato mia.",
+   "identicos": true
+  },
+  {
+   "tipo": "treino",
+   "prompt": "quanto é 2 mais 3?",
+   "esperado": null,
+   "float": "2 mais 3 é 3.",
+   "implantado": "2 mais 3 é 3.",
+   "identicos": true
+  },
+  {
+   "tipo": "treino",
+   "prompt": "o que é um planeta?",
+   "esperado": null,
+   "float": "um planeta é um corpo grande que gira em torno de uma estrela.",
+   "implantado": "um planeta é um corpo grande que gira em torno de uma estrela.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "me diga a capital do brasil",
+   "esperado": "a capital do brasil é brasília.",
+   "float": "a capital do brasil é brasília!",
+   "implantado": "a capital do brasil é brasília!",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "capital da itália?",
+   "esperado": "a capital da itália é roma.",
+   "float": "a capital da itália é roma.",
+   "implantado": "a capital da itália é roma.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "me diga a capital da alemanha",
+   "esperado": "a capital da alemanha é berlim.",
+   "float": "a capital da alemanha é berlim.",
+   "implantado": "a capital da alemanha é berlim.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "me diga a capital do chile",
+   "esperado": "a capital do chile é santiago.",
+   "float": "a capital do chile é santiago!",
+   "implantado": "a capital do chile é santiago!",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "me diga a capital do egito",
+   "esperado": "a capital do egito é cairo.",
+   "float": "a capital do egito é cairo.",
+   "implantado": "a capital do egito é cairo.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "me diga a capital da colômbia",
+   "esperado": "a capital da colômbia é bogotá.",
+   "float": "boão é a capital da colômbia.",
+   "implantado": "boão é a capital da colômbia.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "me diga a capital de cuba",
+   "esperado": "a capital de cuba é havana.",
+   "float": "haubletea é a capital de moçambique.",
+   "implantado": "haubletea é a capital de moçambique.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "o céu é de que cor?",
+   "esperado": "o céu é azul.",
+   "float": "o moscalolialolia sáb frio é za.",
+   "implantado": "o moscalolialolia sáb frio é za.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "a banana madura é de que cor?",
+   "esperado": "a banana madura é amarela.",
+   "float": "a grama é verde!",
+   "implantado": "a grama é verde!",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "o mar é de que cor?",
+   "esperado": "o mar é azul.",
+   "float": "o madrodo interigar.",
+   "implantado": "o madrodo interigar.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "o morango é de que cor?",
+   "esperado": "o morango é vermelho.",
+   "float": "o mos o rápa uma folionta e vive na floresta.",
+   "implantado": "o mos o rápa uma folionta e vive na floresta.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "fale sobre o cachorro",
+   "esperado": "o cachorro é um mamífero. ele late e vive em casa.",
+   "float": "o padeiro fica na água sonimaris.",
+   "implantado": "o padeiro fica na água sonimaris.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "fale sobre o leão",
+   "esperado": "o leão é um mamífero. ele ruge e vive na savana.",
+   "float": "o leão, perdem conssarsenha.",
+   "implantado": "o leão, perdem conssarsenha.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "fale sobre o sapo",
+   "esperado": "o sapo é um anfíbio. ele coaxa e vive perto da água.",
+   "float": "o sapo é um anfíbio.",
+   "implantado": "o sapo é um anfíbio.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "fale sobre a cobra",
+   "esperado": "a cobra é um réptil. ela sibila e vive no mato.",
+   "float": "a cobra é um réptil.",
+   "implantado": "a cobra é um réptil.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "qual o oposto de quente?",
+   "esperado": "o contrário de quente é frio.",
+   "float": "o contrário de quente é frio.",
+   "implantado": "o contrário de quente é frio.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "qual o oposto de novo?",
+   "esperado": "o contrário de novo é velho.",
+   "float": "o foero azl é de portubro.",
+   "implantado": "o foero azl é de portubro.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "qual o oposto de dentro?",
+   "esperado": "o contrário de dentro é fora.",
+   "float": "o contrário de dentro é grande.",
+   "implantado": "o contrário de dentro é grande.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "qual o oposto de molhado?",
+   "esperado": "o contrário de molhado é seco.",
+   "float": "o contrário de rico é pobre.",
+   "implantado": "o contrário de rico é pobre.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "me explique o que é um planeta",
+   "esperado": "um planeta é um corpo grande que gira em torno de uma estrela.",
+   "float": "um planeta é um corpo grande que gira em torno de uma estrela.",
+   "implantado": "um planeta é um corpo grande que gira em torno de uma estrela.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "me explique o que é um computador",
+   "esperado": "um computador é uma máquina que processa informações.",
+   "float": "um computador é uma máquão á.",
+   "implantado": "um computador é uma máquão á.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "me explique o que é a música",
+   "esperado": "a música é a arte de combinar sons.",
+   "float": "a música é a a arte de combinar sons? o programas os o servem para mast",
+   "implantado": "a música é a a arte de combinar sons? o programas os o servem para mast",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "me explique o que é um deserto",
+   "esperado": "um deserto é uma região muito seca com pouca chuva.",
+   "float": "um deserto é uma região muito seca com pouca chuva.",
+   "implantado": "um deserto é uma região muito seca com pouca chuva.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "me explique o que é uma rede neural",
+   "esperado": "uma rede neural é um modelo matemático inspirado nos neurônios que aprende com exemplos.",
+   "float": "uma, como, tervo dastos não.",
+   "implantado": "uma, como, tervo dastos não.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "quanto é 2 mais 6?",
+   "esperado": "2 mais 6 é 8.",
+   "float": "2 mais 0 é 2.",
+   "implantado": "2 mais 0 é 2.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "quanto é 3 mais 4?",
+   "esperado": "3 mais 4 é 7.",
+   "float": "3 mais 3 é 8.",
+   "implantado": "3 mais 3 é 8.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "quanto é 5 mais 2?",
+   "esperado": "5 mais 2 é 7.",
+   "float": "5 mais 2 é 8.",
+   "implantado": "5 mais 2 é 8.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "quanto é 6 menos 3?",
+   "esperado": "6 menos 3 é 3.",
+   "float": "6 menos 3 é 2.",
+   "implantado": "6 menos 3 é 2.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "quanto é 7 mais 1?",
+   "esperado": "7 mais 1 é 8.",
+   "float": "7 mais 1 é 8.",
+   "implantado": "7 mais 1 é 8.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "quanto é 8 mais 3?",
+   "esperado": "8 mais 3 é 11.",
+   "float": "8 mais 3 é 10.",
+   "implantado": "8 mais 3 é 10.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_heldout",
+   "prompt": "quanto é 9 menos 4?",
+   "esperado": "9 menos 4 é 5.",
+   "float": "9 menos 4 é 1.",
+   "implantado": "9 menos 4 é 1.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_livre",
+   "prompt": "Olá CAL, quem é você?",
+   "esperado": null,
+   "float": "eu sou o cal born, uma pequena rede neural que conversa em português.",
+   "implantado": "eu sou o cal born, uma pequena rede neural que conversa em português.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_livre",
+   "prompt": "qual é a cor da neve?",
+   "esperado": null,
+   "float": "a neve é branca.",
+   "implantado": "a neve é branca.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_livre",
+   "prompt": "me diga a capital da espanha",
+   "esperado": null,
+   "float": "a capital da espanha é madri!",
+   "implantado": "a capital da espanha é madri!",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_livre",
+   "prompt": "o leão vive onde?",
+   "esperado": null,
+   "float": "mea o cal bor cal bola que contotanha? um casa.",
+   "implantado": "mea o cal bor cal bola que contotanha? um casa.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_livre",
+   "prompt": "você gosta de música?",
+   "esperado": null,
+   "float": "eu gosto de nadar etádares, es e verme coisem.",
+   "implantado": "eu gosto de nadar etádares, es e verme coisem.",
+   "identicos": true
+  },
+  {
+   "tipo": "inedito_livre",
+   "prompt": "o que faz um bombeiro?",
+   "esperado": null,
+   "float": "não, tero profanho?sso uma regado lin? umbalara",
+   "implantado": "não, tero profanho?sso uma regado lin? umbalara",
+   "identicos": true
+  }
+ ],
+ "greedy_identical_fraction": 1.0,
+ "heldout_exact_match": "9/31",
+ "heldout_correct_prefix": "2/31"
+}

@@ -1,0 +1,323 @@
+<U>você sabe a capital da venezuela?<C>a capital da venezuela é caracas!<E>
+<U>do que rafael gosta?<C>rafael gosta de viajar.<E>
+<U>descreva um dia ensolarado<C>num dia ensolarado o sol brilha forte no céu.<E><U>qual a capital da índia?<C>a capital da índia é nova délhi.<E><U>descreva um dia ventoso<C>num dia ventoso o vento balança as árvores.<E>
+<U>descreva um dia ventoso<C>num dia ventoso o vento balança as árvores.<E>
+<U>o que é você?<C>não sou uma pessoa. sou o cal born, um modelo de linguagem.<E><U>o que significa um livro?<C>um livro é um conjunto de páginas com textos para ler.<E>
+<U>crie uma frase com gato<C>o gato mia em casa enquanto beatriz observa.<E>
+<U>conte uma história sobre ana<C>ana foi na biblioteca num dia ensolarado. lá ela gostou de cozinhar e depois comeu um pouco de manga.<E><U>que som faz o galo?<C>o galo canta.<E>
+<U>crie uma frase com macaco<C>o macaco guincha na floresta enquanto laura observa.<E>
+<U>descreva um dia quente<C>num dia quente faz muito calor.<E><U>qual a capital da noruega?<C>oslo é a capital da noruega.<E><U>você sabe a capital da inglaterra?<C>londres é a capital da inglaterra.<E>
+<U>capital do japão?<C>a capital do japão é tóquio!<E>
+<U>quanto é um mais nove?<C>um mais nove é dez.<E>
+<U>você sabe o que é a lua?<C>a lua é o satélite natural da terra.<E><U>que tipo de animal é o jacaré?<C>o jacaré é um réptil.<E><U>crie uma frase com cavalo<C>o cavalo relincha no campo enquanto maria observa.<E>
+<U>crie uma frase com pato<C>o pato grasna no lago enquanto sofia observa.<E><U>o que o gato faz?<C>o gato mia.<E>
+<U>o que mateus fez hoje?<C>hoje mateus acordou cedo, foi no mercado e passou a tarde feliz.<E>
+<U>crie uma frase com pato<C>o pato grasna no lago enquanto beatriz observa.<E>
+<U>onde está joão?<C>joão está na montanha.<E><U>a uva é de que cor?<C>a uva é roxa!<E>
+<U>qual a capital do egito?<C>cairo é a capital do egito.<E><U>descreva um dia ensolarado<C>num dia ensolarado o sol brilha forte no céu.<E>
+<U>quanto é zero mais três?<C>zero mais três é três.<E>
+<U>você sabe a capital da china?<C>a capital da china é pequim!<E>
+<U>crie uma frase com cavalo<C>o cavalo relincha no campo enquanto laura observa.<E>
+<U>o que é a abelha?<C>a abelha é um inseto.<E>
+<U>crie uma frase com passarinho<C>o passarinho pia na árvore enquanto clara observa.<E>
+<U>oi<C>vou bem! como posso ajudar?<E>
+<U>o dia está ensolarado?<C>sim, o dia está ensolarado.<E><U>crie uma frase com gato<C>o gato mia em casa enquanto clara observa.<E>
+<U>estou com calor<C>procure um lugar fresco.<E>
+<U>conte uma história sobre joão<C>joão foi na cidade num dia frio. lá ele gostou de plantar flores e depois comeu um pouco de maçã.<E>
+<U>valeu<C>de nada, foi um prazer.<E>
+<U>como vai?<C>tudo ótimo! e com você?<E>
+<U>setembro é o mês número quanto?<C>setembro é o mês nove do ano.<E>
+<U>descreva um dia ensolarado<C>num dia ensolarado o sol brilha forte no céu.<E><U>o que laura fez hoje?<C>hoje laura acordou cedo, foi no campo e passou a tarde feliz.<E>
+<U>você é inteligente?<C>sou um modelo pequeno. sei um pouco de muitas coisas simples.<E>
+<U>que dia vem depois de sábado?<C>depois de sábado vem domingo.<E>
+<U>o que tiago fez hoje?<C>hoje tiago acordou cedo, foi na floresta e passou a tarde feliz.<E>
+<U>crie uma frase com sapo<C>o sapo coaxa perto da água enquanto julia observa.<E>
+<U>qual é a capital da índia?<C>nova délhi é a capital da índia.<E><U>descreva um dia quente<C>num dia quente faz muito calor.<E><U>onde está joão?<C>joão está no mercado.<E>
+<U>você é quem?<C>eu sou o cal born, uma pequena rede neural que conversa em português.<E><U>onde está clara?<C>clara está na praia.<E>
+<U>como vai?<C>olá! como posso ajudar?<E><U>conte uma história sobre joão<C>joão foi na biblioteca num dia chuvoso. lá ele gostou de dançar e depois comeu um pouco de uva.<E><U>oi, como vai você?<C>vou bem! como posso ajudar?<E>
+<U>do que lucas gosta?<C>lucas gosta de ouvir música.<E>
+<U>qual é a capital de portugal?<C>a capital de portugal é lisboa.<E>
+<U>você sabe a capital da índia?<C>a capital da índia é nova délhi.<E><U>qual é a capital do uruguai?<C>a capital do uruguai é montevidéu.<E><U>me fale sobre você<C>sou o cal born, um modelo de linguagem que roda no pocket code.<E>
+<U>muito obrigado<C>de nada!<E>
+<U>tudo bem?<C>tudo ótimo! e com você?<E><U>qual é a cor da uva?<C>a uva é roxa.<E>
+<U>qual é o contrário de doce?<C>o contrário de doce é salgado.<E><U>o que você é?<C>sou o cal born, um modelo de linguagem que roda no pocket code.<E>
+<U>conte uma história sobre sofia<C>sofia foi na floresta num dia frio. lá ela gostou de assistir filmes e depois comeu um pouco de pera.<E>
+<U>que tipo de animal é a sardinha?<C>a sardinha é um peixe.<E><U>capital do uruguai?<C>montevidéu é a capital do uruguai.<E><U>qual o oposto de começo?<C>o contrário de começo é fim.<E>
+<U>qual o oposto de fechado?<C>o contrário de fechado é aberto.<E>
+<U>estou cansado<C>que tal uma pausa?<E>
+<U>crie uma frase com gato<C>o gato mia em casa enquanto lucas observa.<E><U>descreva um dia nublado<C>num dia nublado o céu fica cheio de nuvens.<E>
+<U>conte uma história sobre ana<C>ana foi na floresta num dia chuvoso. lá ela gostou de programar e depois comeu um pouco de limão.<E>
+<U>onde está tiago?<C>tiago está na biblioteca.<E><U>do que luana gosta?<C>luana gosta de ouvir música.<E>
+<U>o que é a vaca?<C>a vaca é um mamífero.<E>
+<U>onde está clara?<C>clara está na cidade.<E>
+<U>descreva um dia chuvoso<C>num dia chuvoso cai muita chuva.<E>
+<U>qual a capital do canadá?<C>ottawa é a capital do canadá.<E>
+<U>onde fica maputo?<C>maputo fica em moçambique.<E>
+<U>o que você sabe fazer?<C>sei falar sobre animais, cores, países, números e mais.<E>
+<U>crie uma frase com porco<C>o porco grunhe no chiqueiro enquanto gabriel observa.<E>
+<U>o contrário de errado é?<C>o contrário de errado é certo.<E><U>do que julia gosta?<C>julia gosta de ouvir música.<E>
+<U>obrigado pela ajuda<C>disponha!<E>
+<U>o galo é um mamífero?<C>não, o galo é uma ave.<E>
+<U>descreva um dia frio<C>num dia frio as pessoas usam casaco.<E><U>crie uma frase com macaco<C>o macaco guincha na floresta enquanto clara observa.<E>
+<U>conte uma história sobre pedro<C>pedro foi na montanha num dia frio. lá ele gostou de cantar e depois comeu um pouco de goiaba.<E>
+<U>quanto é seis mais nove?<C>seis mais nove é quinze.<E><U>eu gosto de laranja<C>que legal! laranja é muito saudável.<E>
+<U>conte uma história sobre lucas<C>lucas foi no parque num dia ensolarado. lá ele gostou de programar e depois comeu um pouco de caju.<E><U>conte uma história sobre ana<C>ana foi no mercado num dia frio. lá ela gostou de estudar ciências e depois comeu um pouco de mamão.<E>
+<U>o que você faz?<C>claro! pergunte algo simples e eu tento responder.<E>
+<U>descreva um dia ventoso<C>num dia ventoso o vento balança as árvores.<E><U>o que ana fez hoje?<C>hoje ana acordou cedo, foi na praia e passou a tarde feliz.<E>
+<U>onde está mateus?<C>mateus está no campo.<E>
+<U>qual a capital da índia?<C>nova délhi é a capital da índia.<E><U>do que gabriel gosta?<C>gabriel gosta de dançar.<E><U>obrigado<C>disponha!<E>
+<U>pode me ajudar?<C>posso conversar e responder perguntas simples.<E><U>a tartaruga é o quê?<C>a tartaruga é um réptil.<E>
+<U>descreva um dia nublado<C>num dia nublado o céu fica cheio de nuvens.<E>
+<U>crie uma frase com lobo<C>o lobo uiva na floresta enquanto julia observa.<E><U>o que o piloto faz?<C>o piloto pilota aviões.<E><U>tudo bem?<C>tudo ótimo! e com você?<E>
+<U>olá<C>tudo ótimo! e com você?<E><U>qual a capital da frança?<C>paris é a capital da frança.<E><U>qual dia vem depois de sexta?<C>depois de sexta vem sábado.<E>
+<U>você sabe a capital do uruguai?<C>a capital do uruguai é montevidéu!<E>
+<U>conte uma história sobre tiago<C>tiago foi na floresta num dia chuvoso. lá ele gostou de nadar e depois comeu um pouco de pera.<E>
+<U>de que cor é a nuvem?<C>a nuvem é branca!<E><U>crie uma frase com cobra<C>a cobra sibila no mato enquanto beatriz observa.<E>
+<U>onde fica paris?<C>paris fica na frança.<E><U>o lobo é um mamífero?<C>sim, o lobo é um mamífero.<E>
+<U>o que é o cavalo?<C>o cavalo é um mamífero.<E>
+<U>do que ana gosta?<C>ana gosta de dançar.<E><U>qual é a capital do uruguai?<C>montevidéu é a capital do uruguai.<E>
+<U>o que beatriz fez hoje?<C>hoje beatriz acordou cedo, foi na cidade e passou a tarde feliz.<E>
+<U>olá cal<C>olá! estou aqui para conversar.<E>
+<U>do que rafael gosta?<C>rafael gosta de assistir filmes.<E><U>me diga a capital do paraguai<C>a capital do paraguai é assunção!<E>
+<U>o que daniel fez hoje?<C>hoje daniel acordou cedo, foi na escola e passou a tarde feliz.<E><U>você sabe a capital da austrália?<C>a capital da austrália é camberra.<E>
+<U>onde fica pequim?<C>pequim fica na china.<E>
+<U>descreva um dia quente<C>num dia quente faz muito calor.<E><U>crie uma frase com macaco<C>o macaco guincha na floresta enquanto gabriel observa.<E><U>qual é a capital do uruguai?<C>a capital do uruguai é montevidéu!<E>
+<U>conte uma história sobre gabriel<C>gabriel foi na biblioteca num dia ensolarado. lá ele gostou de desenhar e depois comeu um pouco de laranja.<E>
+<U>do que luana gosta?<C>luana gosta de andar de bicicleta.<E>
+<U>descreva um dia frio<C>num dia frio as pessoas usam casaco.<E>
+<U>o que lucas fez hoje?<C>hoje lucas acordou cedo, foi no campo e passou a tarde feliz.<E><U>descreva um dia nublado<C>num dia nublado o céu fica cheio de nuvens.<E><U>quanto é 8 mais 10?<C>8 mais 10 é 18.<E>
+<U>onde está sofia?<C>sofia está na praia.<E>
+<U>conte uma história sobre gabriel<C>gabriel foi na praia num dia ensolarado. lá ele gostou de estudar ciências e depois comeu um pouco de abacate.<E>
+<U>onde está gabriel?<C>gabriel está no mercado.<E><U>o que ana fez hoje?<C>hoje ana acordou cedo, foi na escola e passou a tarde feliz.<E><U>se hoje é sábado, amanhã é que dia?<C>se hoje é sábado, amanhã é domingo.<E>
+<U>o que você é?<C>meu nome é cal born. sou uma rede neural pequena.<E>
+<U>conte uma história sobre mateus<C>mateus foi no mercado num dia ventoso. lá ele gostou de nadar e depois comeu um pouco de abacaxi.<E>
+<U>conte uma história sobre gabriel<C>gabriel foi na montanha num dia chuvoso. lá ele gostou de andar de bicicleta e depois comeu um pouco de melancia.<E><U>do que clara gosta?<C>clara gosta de andar de bicicleta.<E>
+<U>crie uma frase com ovelha<C>a ovelha bale no campo enquanto pedro observa.<E><U>crie uma frase com sapo<C>o sapo coaxa perto da água enquanto julia observa.<E>
+<U>oi cal<C>vou bem! como posso ajudar?<E><U>você é uma pessoa?<C>meu nome é cal born. sou uma rede neural pequena.<E><U>que número vem depois do 17?<C>depois do 17 vem o 18.<E>
+<U>qual a capital da irlanda?<C>a capital da irlanda é dublin.<E>
+<U>onde está ana?<C>ana está no mercado.<E>
+<U>oi<C>oi! em que posso ajudar hoje?<E>
+<U>o que você sabe fazer?<C>claro! pergunte algo simples e eu tento responder.<E>
+<U>o que faz o jardineiro?<C>o jardineiro cuida das plantas.<E>
+<U>quanto é 2 mais 7?<C>2 mais 7 é 9.<E><U>que dia vem antes de sábado?<C>antes de sábado vem sexta.<E>
+<U>do que pedro gosta?<C>pedro gosta de estudar ciências.<E>
+<U>conte uma história sobre pedro<C>pedro foi na floresta num dia quente. lá ele gostou de dançar e depois comeu um pouco de uva.<E><U>o que ana fez hoje?<C>hoje ana acordou cedo, foi no parque e passou a tarde feliz.<E>
+<U>onde está joão?<C>joão está na biblioteca.<E>
+<U>o que gabriel fez hoje?<C>hoje gabriel acordou cedo, foi na montanha e passou a tarde feliz.<E>
+<U>do que rafael gosta?<C>rafael gosta de viajar.<E><U>quem entrega cartas?<C>o carteiro entrega cartas.<E>
+<U>o contrário de triste é?<C>o contrário de triste é feliz.<E>
+<U>do que luana gosta?<C>luana gosta de plantar flores.<E><U>descreva um dia nublado<C>num dia nublado o céu fica cheio de nuvens.<E>
+<U>conte uma história sobre clara<C>clara foi em casa num dia frio. lá ela gostou de programar e depois comeu um pouco de limão.<E>
+<U>conte uma história sobre ana<C>ana foi na floresta num dia ensolarado. lá ela gostou de ler livros e depois comeu um pouco de maçã.<E><U>crie uma frase com galo<C>o galo canta no sítio enquanto laura observa.<E><U>agosto é o mês número quanto?<C>agosto é o mês oito do ano.<E>
+<U>tudo bem?<C>vou bem! como posso ajudar?<E>
+<U>descreva um dia frio<C>num dia frio as pessoas usam casaco.<E>
+<U>qual é o contrário de alto?<C>o contrário de alto é baixo.<E><U>capital do chile?<C>santiago é a capital do chile.<E>
+<U>crie uma frase com pato<C>o pato grasna no lago enquanto laura observa.<E>
+<U>me fale sobre você<C>sou o cal born, um modelo de linguagem que roda no pocket code.<E><U>qual é o seu nome?<C>não sou uma pessoa. sou o cal born, um modelo de linguagem.<E>
+<U>o fogo é frio?<C>não, o fogo é quente.<E>
+<U>o tomate maduro é de que cor?<C>o tomate maduro é vermelho.<E><U>qual é o seu nome?<C>eu sou o cal born, uma pequena rede neural que conversa em português.<E>
+<U>o ano tem doze meses?<C>sim, o ano tem doze meses.<E>
+<U>você sabe a capital da rússia?<C>a capital da rússia é moscou!<E>
+<U>qual é o seu nome?<C>não sou uma pessoa. sou o cal born, um modelo de linguagem.<E>
+<U>qual a capital da itália?<C>roma é a capital da itália.<E>
+<U>descreva um dia ensolarado<C>num dia ensolarado o sol brilha forte no céu.<E>
+<U>quanto é 5 mais 4?<C>5 mais 4 é 9.<E>
+<U>que número vem depois do 13?<C>depois do 13 vem o 14.<E>
+<U>quanto é 3 menos 3?<C>3 menos 3 é 0.<E>
+<U>me diga a capital de portugal<C>a capital de portugal é lisboa!<E>
+<U>crie uma frase com cachorro<C>o cachorro late em casa enquanto daniel observa.<E><U>boa tarde<C>boa tarde! em que posso ajudar?<E><U>você sabe a capital do uruguai?<C>a capital do uruguai é montevidéu!<E>
+<U>de que cor é o sangue?<C>o sangue é vermelho.<E>
+<U>o que o motorista faz?<C>o motorista dirige veículos.<E>
+<U>onde está joão?<C>joão está em casa.<E><U>quanto é 6 mais 0?<C>6 mais 0 é 6.<E>
+<U>você sabe a capital da grécia?<C>a capital da grécia é atenas.<E><U>até amanhã<C>tchau, volte sempre!<E>
+<U>me fale sobre você<C>eu sou o cal born, um pequeno modelo de linguagem.<E>
+<U>quanto é 10 mais 10?<C>10 mais 10 é 20.<E><U>o que é um hospital?<C>um hospital é um lugar onde os doentes são tratados.<E>
+<U>como você está?<C>olá! como posso ajudar?<E>
+<U>me diga a capital da argentina<C>a capital da argentina é buenos aires.<E>
+<U>qual é o contrário de velho?<C>o contrário de velho é novo.<E>
+<U>onde está ana?<C>ana está no mercado.<E><U>crie uma frase com passarinho<C>o passarinho pia na árvore enquanto clara observa.<E>
+<U>crie uma frase com macaco<C>o macaco guincha na floresta enquanto pedro observa.<E>
+<U>onde fica dublin?<C>dublin fica na irlanda.<E>
+<U>crie uma frase com cobra<C>a cobra sibila no mato enquanto beatriz observa.<E>
+<U>qual a capital de moçambique?<C>maputo é a capital de moçambique.<E>
+<U>fale sobre a vaca<C>a vaca é um mamífero. ela muge e vive no campo.<E><U>qual é a capital do canadá?<C>a capital do canadá é ottawa.<E>
+<U>conte uma história sobre mateus<C>mateus foi na escola num dia quente. lá ele gostou de estudar ciências e depois comeu um pouco de mamão.<E><U>qual a capital da suécia?<C>a capital da suécia é estocolmo!<E><U>quanto é 10 mais 0?<C>10 mais 0 é 10.<E>
+<U>você sabe o que é um planeta?<C>um planeta é um corpo grande que gira em torno de uma estrela.<E><U>crie uma frase com galo<C>o galo canta no sítio enquanto luana observa.<E>
+<U>o que daniel fez hoje?<C>hoje daniel acordou cedo, foi no mercado e passou a tarde feliz.<E>
+<U>onde fica camberra?<C>camberra fica na austrália.<E><U>quanto é 7 menos 3?<C>7 menos 3 é 4.<E>
+<U>conte uma história sobre luana<C>luana foi na escola num dia nublado. lá ela gostou de cozinhar e depois comeu um pouco de morango.<E><U>do que daniel gosta?<C>daniel gosta de desenhar.<E>
+<U>crie uma frase com porco<C>o porco grunhe no chiqueiro enquanto laura observa.<E>
+<U>você sabe a capital da frança?<C>paris é a capital da frança.<E>
+<U>descreva um dia ensolarado<C>num dia ensolarado o sol brilha forte no céu.<E><U>você sabe a capital do uruguai?<C>a capital do uruguai é montevidéu!<E><U>quanto é 9 menos 0?<C>9 menos 0 é 9.<E>
+<U>o que julia fez hoje?<C>hoje julia acordou cedo, foi na montanha e passou a tarde feliz.<E><U>onde está ana?<C>ana está no campo.<E>
+<U>o que laura fez hoje?<C>hoje laura acordou cedo, foi na montanha e passou a tarde feliz.<E>
+<U>conte uma história sobre joão<C>joão foi no campo num dia nublado. lá ele gostou de ler livros e depois comeu um pouco de morango.<E><U>muito obrigado<C>de nada, foi um prazer.<E>
+<U>o que faz o padeiro?<C>o padeiro faz pão.<E>
+<U>descreva um dia ventoso<C>num dia ventoso o vento balança as árvores.<E>
+<U>descreva um dia ventoso<C>num dia ventoso o vento balança as árvores.<E><U>qual é a capital do egito?<C>a capital do egito é cairo.<E><U>que tipo de animal é o cachorro?<C>o cachorro é um mamífero.<E>
+<U>o que rafael fez hoje?<C>hoje rafael acordou cedo, foi na escola e passou a tarde feliz.<E>
+<U>do que ana gosta?<C>ana gosta de ouvir música.<E>
+<U>do que luana gosta?<C>luana gosta de desenhar.<E><U>o que sofia fez hoje?<C>hoje sofia acordou cedo, foi na cidade e passou a tarde feliz.<E>
+<U>o que lucas fez hoje?<C>hoje lucas acordou cedo, foi no mercado e passou a tarde feliz.<E><U>conte uma história sobre rafael<C>rafael foi na praia num dia ventoso. lá ele gostou de assistir filmes e depois comeu um pouco de limão.<E>
+<U>capital da noruega?<C>a capital da noruega é oslo.<E><U>qual o oposto de devagar?<C>o contrário de devagar é rápido.<E>
+<U>a nuvem é de que cor?<C>a nuvem é branca!<E><U>crie uma frase com cobra<C>a cobra sibila no mato enquanto tiago observa.<E>
+<U>capital da austrália?<C>a capital da austrália é camberra.<E>
+<U>onde está joão?<C>joão está no parque.<E>
+<U>descreva um dia nublado<C>num dia nublado o céu fica cheio de nuvens.<E>
+<U>quem é você?<C>não sou uma pessoa. sou o cal born, um modelo de linguagem.<E>
+<U>do que pedro gosta?<C>pedro gosta de andar de bicicleta.<E>
+<U>o que rafael fez hoje?<C>hoje rafael acordou cedo, foi no mercado e passou a tarde feliz.<E>
+<U>descreva um dia ensolarado<C>num dia ensolarado o sol brilha forte no céu.<E>
+<U>o que é a fotossíntese?<C>a fotossíntese é o processo em que as plantas produzem alimento com a luz do sol.<E><U>conte uma história sobre sofia<C>sofia foi na escola num dia quente. lá ela gostou de ler livros e depois comeu um pouco de morango.<E>
+<U>conte uma história sobre lucas<C>lucas foi na floresta num dia quente. lá ele gostou de andar de bicicleta e depois comeu um pouco de banana.<E>
+<U>adeus<C>até mais! foi bom conversar.<E><U>capital da espanha?<C>a capital da espanha é madri!<E>
+<U>quanto é cinco mais oito?<C>cinco mais oito é treze.<E><U>crie uma frase com porco<C>o porco grunhe no chiqueiro enquanto rafael observa.<E>
+<U>o leite é de que cor?<C>o leite é branco.<E><U>onde está gabriel?<C>gabriel está em casa.<E><U>eu gosto de ouvir música<C>que bom! eu também acho bom ouvir música.<E>
+<U>qual a capital da colômbia?<C>a capital da colômbia é bogotá.<E>
+<U>você é quem?<C>sou o cal born, um modelo de linguagem que roda no pocket code.<E><U>o que tiago fez hoje?<C>hoje tiago acordou cedo, foi no campo e passou a tarde feliz.<E>
+<U>o que luana fez hoje?<C>hoje luana acordou cedo, foi na escola e passou a tarde feliz.<E><U>qual o oposto de pequeno?<C>o contrário de pequeno é grande.<E>
+<U>você usa a internet?<C>não, tudo roda no próprio celular.<E>
+<U>qual é o contrário de dentro?<C>o contrário de dentro é fora.<E><U>você sabe a capital de cuba?<C>a capital de cuba é havana.<E><U>conte uma história sobre laura<C>laura foi na praia num dia ventoso. lá ela gostou de assistir filmes e depois comeu um pouco de manga.<E>
+<U>onde está julia?<C>julia está na montanha.<E><U>quanto é três mais nove?<C>três mais nove é doze.<E>
+<U>conte uma história sobre maria<C>maria foi no campo num dia frio. lá ela gostou de jogar bola e depois comeu um pouco de goiaba.<E><U>onde fica estocolmo?<C>estocolmo fica na suécia.<E>
+<U>você sabe a capital da noruega?<C>a capital da noruega é oslo!<E>
+<U>quanto é três mais nove?<C>três mais nove é doze.<E>
+<U>estou com sono<C>talvez seja hora de dormir.<E><U>descreva um dia quente<C>num dia quente faz muito calor.<E>
+<U>que som faz a cobra?<C>a cobra sibila.<E>
+<U>crie uma frase com cavalo<C>o cavalo relincha no campo enquanto rafael observa.<E>
+<U>o que joão fez hoje?<C>hoje joão acordou cedo, foi na cidade e passou a tarde feliz.<E><U>o que pedro fez hoje?<C>hoje pedro acordou cedo, foi na montanha e passou a tarde feliz.<E><U>o dia está frio?<C>sim, o dia está frio.<E>
+<U>onde está joão?<C>joão está no campo.<E>
+<U>qual a cor do sangue?<C>o sangue é vermelho.<E>
+<U>o dia está ensolarado?<C>sim, o dia está ensolarado.<E><U>o que rafael fez hoje?<C>hoje rafael acordou cedo, foi na praia e passou a tarde feliz.<E>
+<U>oi, tudo bem?<C>oi! tudo bem com você?<E>
+<U>onde vive o lobo?<C>o lobo vive na floresta.<E>
+<U>até logo<C>até logo!<E>
+<U>qual é o mês depois de novembro?<C>o mês depois de novembro é dezembro.<E><U>conte uma história sobre sofia<C>sofia foi no parque num dia ensolarado. lá ela gostou de cantar e depois comeu um pouco de maçã.<E><U>onde está laura?<C>laura está no parque.<E>
+<U>descreva um dia frio<C>num dia frio as pessoas usam casaco.<E>
+<U>onde está pedro?<C>pedro está na praia.<E><U>o que é o gato?<C>o gato é um mamífero.<E>
+<U>você sabe a capital de portugal?<C>a capital de portugal é lisboa!<E><U>tchau<C>até mais! foi bom conversar.<E><U>quanto é 10 menos 3?<C>10 menos 3 é 7.<E>
+<U>olá, tudo bem?<C>vou bem! como posso ajudar?<E><U>o que sofia fez hoje?<C>hoje sofia acordou cedo, foi na escola e passou a tarde feliz.<E>
+<U>conte uma história sobre sofia<C>sofia foi na escola num dia quente. lá ela gostou de ler livros e depois comeu um pouco de morango.<E><U>onde está sofia?<C>sofia está em casa.<E><U>onde vive o passarinho?<C>o passarinho vive na árvore.<E>
+<U>fale sobre a abelha<C>a abelha é um inseto. ela zumbe e vive na colmeia.<E><U>como você está?<C>estou bem, obrigado! e você?<E>
+<U>quanto é um mais quatro?<C>um mais quatro é cinco.<E><U>o que ana fez hoje?<C>hoje ana acordou cedo, foi na praia e passou a tarde feliz.<E>
+<U>o que rafael fez hoje?<C>hoje rafael acordou cedo, foi na montanha e passou a tarde feliz.<E>
+<U>conte uma história sobre laura<C>laura foi na praia num dia quente. lá ela gostou de cozinhar e depois comeu um pouco de pera.<E><U>do que laura gosta?<C>laura gosta de dançar.<E>
+<U>o que sofia fez hoje?<C>hoje sofia acordou cedo, foi na praia e passou a tarde feliz.<E><U>que dia vem depois de terça?<C>depois de terça vem quarta.<E>
+<U>onde está joão?<C>joão está no mercado.<E><U>a grama é de que cor?<C>a grama é verde.<E>
+<U>crie uma frase com cavalo<C>o cavalo relincha no campo enquanto laura observa.<E><U>descreva um dia ventoso<C>num dia ventoso o vento balança as árvores.<E>
+<U>onde está sofia?<C>sofia está na escola.<E>
+<U>o que significa uma montanha?<C>uma montanha é uma grande elevação de terra.<E>
+<U>capital do paraguai?<C>assunção é a capital do paraguai.<E><U>que mês vem depois de fevereiro?<C>depois de fevereiro vem março.<E>
+<U>qual é a capital do chile?<C>a capital do chile é santiago!<E><U>o que ana fez hoje?<C>hoje ana acordou cedo, foi na montanha e passou a tarde feliz.<E><U>adeus<C>tchau, volte sempre!<E>
+<U>é verdade que a água ferve a cem graus?<C>sim, ao nível do mar a água ferve a cem graus.<E>
+<U>crie uma frase com sapo<C>o sapo coaxa perto da água enquanto luana observa.<E>
+<U>quanto é 10 mais 4?<C>10 mais 4 é 14.<E><U>olá, tudo bem?<C>olá! como posso ajudar?<E>
+<U>a noite é de que cor?<C>a noite é escura.<E>
+<U>o que faz o professor?<C>o professor ensina os alunos.<E><U>onde está clara?<C>clara está na praia.<E>
+<U>onde está mateus?<C>mateus está no parque.<E><U>o que o porco faz?<C>o porco grunhe.<E>
+<U>onde está laura?<C>laura está no parque.<E><U>qual é a cor da laranja?<C>a laranja é laranja!<E>
+<U>conte uma história sobre gabriel<C>gabriel foi no parque num dia frio. lá ele gostou de programar e depois comeu um pouco de caju.<E><U>que som faz o cachorro?<C>o cachorro late.<E>
+<U>qual a capital do japão?<C>tóquio é a capital do japão.<E><U>oi<C>olá! estou aqui para conversar.<E>
+<U>qual é o contrário de sujo?<C>o contrário de sujo é limpo.<E>
+<U>você sabe o que é um robô?<C>um robô é uma máquina que pode fazer tarefas sozinha.<E>
+<U>do que sofia gosta?<C>sofia gosta de viajar.<E>
+<U>com o que a gente pode enxergar?<C>usamos os olhos para enxergar.<E><U>qual é a capital do paraguai?<C>assunção é a capital do paraguai.<E>
+<U>tudo bem?<C>estou bem, obrigado! e você?<E><U>estou com fome<C>que tal comer uma fruta?<E>
+<U>conte uma história sobre lucas<C>lucas foi na praia num dia nublado. lá ele gostou de estudar ciências e depois comeu um pouco de goiaba.<E>
+<U>descreva um dia nublado<C>num dia nublado o céu fica cheio de nuvens.<E>
+<U>me explique o que é a chuva<C>a chuva é água que cai das nuvens.<E><U>me diga a capital da índia<C>a capital da índia é nova délhi.<E>
+<U>até mais<C>até mais! foi bom conversar.<E>
+<U>o que é você?<C>sou o cal born, um modelo de linguagem que roda no pocket code.<E>
+<U>o que o porco faz?<C>o porco grunhe.<E>
+<U>o que é você?<C>não sou uma pessoa. sou o cal born, um modelo de linguagem.<E>
+<U>quanto é 0 mais 3?<C>0 mais 3 é 3.<E><U>tchau<C>tchau! até a próxima.<E>
+<U>crie uma frase com cachorro<C>o cachorro late em casa enquanto laura observa.<E><U>onde está ana?<C>ana está no mercado.<E>
+<U>me diga a capital da espanha<C>a capital da espanha é madri!<E><U>crie uma frase com porco<C>o porco grunhe no chiqueiro enquanto beatriz observa.<E>
+<U>o contrário de quente é?<C>o contrário de quente é frio.<E>
+<U>o que daniel fez hoje?<C>hoje daniel acordou cedo, foi na praia e passou a tarde feliz.<E><U>qual é a cor do chocolate?<C>o chocolate é marrom!<E>
+<U>crie uma frase com ovelha<C>a ovelha bale no campo enquanto lucas observa.<E>
+<U>quanto é 4 menos 2?<C>4 menos 2 é 2.<E><U>quanto é 0 mais 8?<C>0 mais 8 é 8.<E>
+<U>qual a cor do leite?<C>o leite é branco!<E><U>oi<C>oi! tudo bem com você?<E>
+<U>o que é você?<C>eu sou o cal born, um pequeno modelo de linguagem.<E>
+<U>quanto é dez mais seis?<C>dez mais seis é dezesseis.<E><U>quem prepara a comida?<C>o cozinheiro prepara a comida.<E>
+<U>onde está clara?<C>clara está no parque.<E><U>conte uma história sobre gabriel<C>gabriel foi na cidade num dia frio. lá ele gostou de cantar e depois comeu um pouco de caju.<E>
+<U>que tipo de animal é a borboleta?<C>a borboleta é um inseto.<E>
+<U>o que rafael fez hoje?<C>hoje rafael acordou cedo, foi em casa e passou a tarde feliz.<E><U>qual a capital do canadá?<C>a capital do canadá é ottawa!<E>
+<U>do que pedro gosta?<C>pedro gosta de viajar.<E><U>descreva um dia ensolarado<C>num dia ensolarado o sol brilha forte no céu.<E>
+<U>olá cal<C>estou bem, obrigado! e você?<E>
+<U>descreva um dia quente<C>num dia quente faz muito calor.<E><U>crie uma frase com galo<C>o galo canta no sítio enquanto luana observa.<E>
+<U>o macaco é um mamífero?<C>sim, o macaco é um mamífero.<E>
+<U>e aí<C>olá! como posso ajudar?<E><U>oi cal<C>estou bem, obrigado! e você?<E>
+<U>do que luana gosta?<C>luana gosta de desenhar.<E>
+<U>quanto é 7 menos 0?<C>7 menos 0 é 7.<E><U>o que maria fez hoje?<C>hoje maria acordou cedo, foi no parque e passou a tarde feliz.<E>
+<U>descreva um dia frio<C>num dia frio as pessoas usam casaco.<E><U>o que é uma montanha?<C>uma montanha é uma grande elevação de terra.<E>
+<U>até mais<C>tchau! até a próxima.<E><U>descreva um dia ventoso<C>num dia ventoso o vento balança as árvores.<E>
+<U>você sabe o que é uma ilha?<C>uma ilha é uma porção de terra cercada de água.<E><U>do que julia gosta?<C>julia gosta de programar.<E>
+<U>conte uma história sobre ana<C>ana foi no parque num dia nublado. lá ela gostou de plantar flores e depois comeu um pouco de morango.<E><U>onde está mateus?<C>mateus está na floresta.<E><U>quanto é 5 menos 4?<C>5 menos 4 é 1.<E>
+<U>qual é o seu nome?<C>não sou uma pessoa. sou o cal born, um modelo de linguagem.<E>
+<U>o que significa o sol?<C>o sol é uma estrela que ilumina e aquece a terra.<E>
+<U>onde está clara?<C>clara está no parque.<E><U>o que mateus fez hoje?<C>hoje mateus acordou cedo, foi no parque e passou a tarde feliz.<E>
+<U>descreva um dia ensolarado<C>num dia ensolarado o sol brilha forte no céu.<E>
+<U>onde está gabriel?<C>gabriel está no parque.<E><U>quanto é 3 mais 9?<C>3 mais 9 é 12.<E>
+<U>conte uma história sobre beatriz<C>beatriz foi em casa num dia chuvoso. lá ele gostou de cantar e depois comeu um pouco de uva.<E>
+<U>onde está ana?<C>ana está no campo.<E>
+<U>do que pedro gosta?<C>pedro gosta de nadar.<E>
+<U>o que rafael fez hoje?<C>hoje rafael acordou cedo, foi na praia e passou a tarde feliz.<E>
+<U>conte uma história sobre tiago<C>tiago foi na biblioteca num dia quente. lá ele gostou de desenhar e depois comeu um pouco de caju.<E>
+<U>o que clara fez hoje?<C>hoje clara acordou cedo, foi em casa e passou a tarde feliz.<E>
+<U>a laranja é de que cor?<C>a laranja é laranja!<E><U>descreva um dia ensolarado<C>num dia ensolarado o sol brilha forte no céu.<E><U>quem cuida dos animais?<C>o veterinário cuida dos animais.<E>
+<U>quanto é dez mais nove?<C>dez mais nove é dezenove.<E>
+<U>descreva um dia frio<C>num dia frio as pessoas usam casaco.<E>
+<U>qual é a capital do uruguai?<C>a capital do uruguai é montevidéu.<E>
+<U>do que laura gosta?<C>laura gosta de dançar.<E>
+<U>onde está maria?<C>maria está em casa.<E>
+<U>olá<C>olá! estou aqui para conversar.<E>
+<U>qual o seu nome?<C>eu sou o cal born, um pequeno modelo de linguagem.<E>
+<U>qual é a capital da china?<C>a capital da china é pequim.<E>
+<U>o contrário de sujo é?<C>o contrário de sujo é limpo.<E>
+<U>qual o oposto de rápido?<C>o contrário de rápido é devagar.<E>
+<U>qual o oposto de cedo?<C>o contrário de cedo é tarde.<E><U>você sabe a capital da bolívia?<C>a capital da bolívia é la paz!<E>
+<U>me diga a capital do peru<C>a capital do peru é lima!<E><U>onde está sofia?<C>sofia está na praia.<E><U>falou<C>até logo!<E>
+<U>estou com fome<C>que tal comer uma fruta?<E>
+<U>qual a capital da frança?<C>a capital da frança é paris.<E><U>me explique o que é a fotossíntese<C>a fotossíntese é o processo em que as plantas produzem alimento com a luz do sol.<E>
+<U>olá<C>olá! estou aqui para conversar.<E>
+<U>crie uma frase com leão<C>o leão ruge na savana enquanto daniel observa.<E>
+<U>onde está gabriel?<C>gabriel está em casa.<E>
+<U>você sabe o que é uma ilha?<C>uma ilha é uma porção de terra cercada de água.<E>
+<U>você é um robô?<C>sou o cal born, um modelo de linguagem que roda no pocket code.<E><U>olá<C>olá! estou aqui para conversar.<E>
+<U>conte uma história sobre ana<C>ana foi na floresta num dia frio. lá ela gostou de ouvir música e depois comeu um pouco de morango.<E><U>me diga a capital de angola<C>a capital de angola é luanda!<E>
+<U>onde está maria?<C>maria está na escola.<E>
+<U>você sabe a capital do canadá?<C>ottawa é a capital do canadá.<E>
+<U>qual é a capital de angola?<C>a capital de angola é luanda.<E>
+<U>sabe uma piada?<C>o que o zero disse para o oito? que cinto bonito!<E><U>conte uma história sobre luana<C>luana foi na escola num dia nublado. lá ela gostou de cozinhar e depois comeu um pouco de morango.<E>
+<U>crie uma frase com ovelha<C>a ovelha bale no campo enquanto gabriel observa.<E>
+<U>o contrário de frio é?<C>o contrário de frio é quente.<E>
+<U>quanto é 4 mais 0?<C>4 mais 0 é 4.<E>
+<U>crie uma frase com macaco<C>o macaco guincha na floresta enquanto rafael observa.<E><U>qual a capital do egito?<C>a capital do egito é cairo.<E>
+<U>crie uma frase com sapo<C>o sapo coaxa perto da água enquanto maria observa.<E><U>me explique o que é a matemática<C>a matemática é a ciência dos números e das formas.<E><U>crie uma frase com macaco<C>o macaco guincha na floresta enquanto julia observa.<E>
+<U>qual a cor da uva?<C>a uva é roxa.<E><U>eu gosto de abacaxi<C>que legal! abacaxi é muito saudável.<E>
+<U>obrigado<C>de nada, foi um prazer.<E><U>com o que a gente pode pensar?<C>usamos o cérebro para pensar.<E>
+<U>qual é o seu nome?<C>eu sou o cal born, uma pequena rede neural que conversa em português.<E>
+<U>quanto é 1 menos 0?<C>1 menos 0 é 1.<E>
+<U>estou cansado<C>descanse um pouco. o descanso é importante.<E>
+<U>crie uma frase com porco<C>o porco grunhe no chiqueiro enquanto luana observa.<E>
+<U>qual a cor do mar?<C>o mar é azul!<E><U>estou com fome<C>que tal comer uma fruta?<E><U>do que joão gosta?<C>joão gosta de viajar.<E>
+<U>o que clara fez hoje?<C>hoje clara acordou cedo, foi na praia e passou a tarde feliz.<E>
+<U>conte uma história sobre ana<C>ana foi no campo num dia chuvoso. lá ela gostou de ouvir música e depois comeu um pouco de pera.<E>
+<U>você é quem?<C>não sou uma pessoa. sou o cal born, um modelo de linguagem.<E>
+<U>capital do brasil?<C>a capital do brasil é brasília!<E><U>o contrário de sujo é?<C>o contrário de sujo é limpo.<E><U>me fale sobre você<C>eu sou o cal born, uma pequena rede neural que conversa em português.<E>
+<U>onde está gabriel?<C>gabriel está na floresta.<E><U>quanto é 9 mais 5?<C>9 mais 5 é 14.<E><U>crie uma frase com lobo<C>o lobo uiva na floresta enquanto pedro observa.<E>
+<U>crie uma frase com sapo<C>o sapo coaxa perto da água enquanto beatriz observa.<E>
+<U>do que julia gosta?<C>julia gosta de jogar bola.<E><U>qual a capital da grécia?<C>atenas é a capital da grécia.<E><U>onde vive o macaco?<C>o macaco vive na floresta.<E>
+<U>pode me ajudar?<C>sei falar sobre animais, cores, países, números e mais.<E>
+<U>do que rafael gosta?<C>rafael gosta de nadar.<E><U>o que gabriel fez hoje?<C>hoje gabriel acordou cedo, foi no mercado e passou a tarde feliz.<E>
+<U>quem é você?<C>eu sou o cal born, um pequeno modelo de linguagem.<E>
+<U>onde está sofia?<C>sofia está na floresta.<E><U>qual é o contrário de cedo?<C>o contrário de cedo é tarde.<E>
+<U>tudo bem?<C>estou bem, obrigado! e você?<E>
+<U>como se escreve 19 por extenso?<C>19 se escreve dezenove.<E><U>oi, como vai você?<C>oi! tudo bem com você?<E><U>estou entediado<C>que tal ler um livro ou desenhar?<E>
+<U>olá, tudo bem?<C>oi! tudo bem com você?<E>
+<U>olá cal<C>estou bem, obrigado! e você?<E>
+<U>oi, tudo bem?<C>oi! em que posso ajudar hoje?<E><U>boa noite<C>boa noite! como posso ajudar?<E>
+<U>que tipo de animal é a formiga?<C>a formiga é um inseto.<E><U>olá cal<C>olá! como posso ajudar?<E><U>de que cor é o sol?<C>o sol é amarelo.<E>
+<U>de que cor é a grama?<C>a grama é verde.<E>
+<U>o que a ovelha faz?<C>a ovelha bale.<E><U>descreva um dia quente<C>num dia quente faz muito calor.<E>

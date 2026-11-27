@@ -1,0 +1,84 @@
+{
+ "dot_product_power_trick_max_rel_err": 2.0916088567472954e-13,
+ "softmax_stable_vs_direct_max_err": 1.1102230246251565e-16,
+ "softmax_naive_overflows_on_large_scores": true,
+ "softmax_stable_ok_on_large_scores": true,
+ "gelu_formula_max_err": 8.881784197001252e-16,
+ "topk_string_insertion_matches_sort": true,
+ "code_roundtrip_max_err": 4.9988013955726274e-05,
+ "codes_always_7_digits": true,
+ "tokenizer": [
+  {
+   "texto": "Olá, CAL! Qual é a CAPITAL da França?",
+   "normalizado": "olá, cal! qual é a capital da frança?",
+   "ids": [
+    32,
+    29,
+    43,
+    5,
+    239,
+    4,
+    205,
+    66,
+    57,
+    103,
+    126,
+    183,
+    31,
+    46,
+    18,
+    17
+   ],
+   "decodificado": "olá, cal! qual é a capital da frança?",
+   "ida_e_volta_ok": true
+  },
+  {
+   "texto": "ÁGUA, ação, pão... 123",
+   "normalizado": "água, ação, pão... 123",
+   "ids": [
+    43,
+    224,
+    5,
+    57,
+    46,
+    144,
+    5,
+    68,
+    144,
+    6,
+    6,
+    6,
+    3,
+    8,
+    9,
+    10
+   ],
+   "decodificado": "água, ação, pão... 123",
+   "ida_e_volta_ok": true
+  },
+  {
+   "texto": "emoji 🙂 fora do alfabeto",
+   "normalizado": "emoji  fora do alfabeto",
+   "ids": [
+    132,
+    32,
+    27,
+    26,
+    56,
+    23,
+    32,
+    76,
+    114,
+    57,
+    29,
+    23,
+    174,
+    22,
+    71
+   ],
+   "decodificado": "emoji  fora do alfabeto",
+   "ida_e_volta_ok": true
+  }
+ ],
+ "ok": true
+}

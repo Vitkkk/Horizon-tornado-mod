@@ -1,0 +1,252 @@
+{
+ "config": {
+  "vocab_size": 256,
+  "d_model": 32,
+  "n_layers": 2,
+  "n_heads": 2,
+  "d_ff": 128,
+  "ctx": 64,
+  "act": "relu",
+  "cla": true,
+  "tied": false,
+  "ln_eps": 1e-05,
+  "qlevels": 99,
+  "qoff": 49
+ },
+ "args": {
+  "out": "/tmp/claude-0/-home-user-Horizon-tornado-mod/c64e7361-88f1-555f-ab68-13c7f74f9263/scratchpad/exps/D_ff128",
+  "vocab": 256,
+  "d": 32,
+  "layers": 2,
+  "heads": 2,
+  "ff": 128,
+  "ctx": 64,
+  "act": "relu",
+  "cla": 1,
+  "tied": 0,
+  "steps": 12000,
+  "bs": 64,
+  "lr": 0.004,
+  "wd": 0.01,
+  "qat_frac": 0.25,
+  "seed": 1234,
+  "threads": 1,
+  "eval_every": 500
+ },
+ "n_params": 42048,
+ "points": [
+  {
+   "step": 0,
+   "train_loss": null,
+   "val_loss": 5.66816161790678,
+   "qat": false,
+   "lr": 1.3333333333333333e-05,
+   "elapsed_s": 0.1
+  },
+  {
+   "step": 500,
+   "train_loss": 1.0950885847421938,
+   "val_loss": 0.995535730354469,
+   "qat": false,
+   "lr": 0.003997260904071869,
+   "elapsed_s": 19.2
+  },
+  {
+   "step": 1000,
+   "train_loss": 0.6790134970125009,
+   "val_loss": 0.6917706237432091,
+   "qat": false,
+   "lr": 0.003966536701089763,
+   "elapsed_s": 38.1
+  },
+  {
+   "step": 1500,
+   "train_loss": 0.5760496436465455,
+   "val_loss": 0.5779836297740056,
+   "qat": false,
+   "lr": 0.0039022192396995763,
+   "elapsed_s": 57.0
+  },
+  {
+   "step": 2000,
+   "train_loss": 0.5244172212404579,
+   "val_loss": 0.5255763128515415,
+   "qat": false,
+   "lr": 0.003805466082514127,
+   "elapsed_s": 76.0
+  },
+  {
+   "step": 2500,
+   "train_loss": 0.48312368589565063,
+   "val_loss": 0.5030853897161512,
+   "qat": false,
+   "lr": 0.0036780185581712223,
+   "elapsed_s": 95.0
+  },
+  {
+   "step": 3000,
+   "train_loss": 0.46286586745429753,
+   "val_loss": 0.47764353886513283,
+   "qat": false,
+   "lr": 0.0035221704215250924,
+   "elapsed_s": 113.4
+  },
+  {
+   "step": 3500,
+   "train_loss": 0.44514949281085553,
+   "val_loss": 0.4614592350582863,
+   "qat": false,
+   "lr": 0.0033407265714688115,
+   "elapsed_s": 133.0
+  },
+  {
+   "step": 4000,
+   "train_loss": 0.4292222963775423,
+   "val_loss": 0.4446656576345696,
+   "qat": false,
+   "lr": 0.0031369525693695586,
+   "elapsed_s": 150.6
+  },
+  {
+   "step": 4500,
+   "train_loss": 0.40699214254049537,
+   "val_loss": 0.4260484586614787,
+   "qat": false,
+   "lr": 0.002914515866665803,
+   "elapsed_s": 167.9
+  },
+  {
+   "step": 5000,
+   "train_loss": 0.39598077413194444,
+   "val_loss": 0.4269090248382669,
+   "qat": false,
+   "lr": 0.002677419799391069,
+   "elapsed_s": 185.9
+  },
+  {
+   "step": 5500,
+   "train_loss": 0.3859307840335564,
+   "val_loss": 0.41345574783855965,
+   "qat": false,
+   "lr": 0.002429931537567168,
+   "elapsed_s": 204.4
+  },
+  {
+   "step": 6000,
+   "train_loss": 0.3752605072864525,
+   "val_loss": 0.39248205661077995,
+   "qat": false,
+   "lr": 0.0021765052862078886,
+   "elapsed_s": 222.9
+  },
+  {
+   "step": 6500,
+   "train_loss": 0.36601244408603534,
+   "val_loss": 0.39005157979212257,
+   "qat": false,
+   "lr": 0.0019217021201339596,
+   "elapsed_s": 241.5
+  },
+  {
+   "step": 7000,
+   "train_loss": 0.35762960549097556,
+   "val_loss": 0.38739157554182985,
+   "qat": false,
+   "lr": 0.0016701078953835283,
+   "elapsed_s": 259.3
+  },
+  {
+   "step": 7500,
+   "train_loss": 0.3477990088301701,
+   "val_loss": 0.37634169549187013,
+   "qat": false,
+   "lr": 0.0014262507146191822,
+   "elapsed_s": 276.6
+  },
+  {
+   "step": 8000,
+   "train_loss": 0.3399797939112675,
+   "val_loss": 0.37811668763317785,
+   "qat": false,
+   "lr": 0.001194519431959515,
+   "elapsed_s": 294.4
+  },
+  {
+   "step": 8500,
+   "train_loss": 0.33147356444398346,
+   "val_loss": 0.37112806147807004,
+   "qat": false,
+   "lr": 0.000979084663956067,
+   "elapsed_s": 311.1
+  },
+  {
+   "step": 9000,
+   "train_loss": 0.32731306695477325,
+   "val_loss": 0.370819056646474,
+   "qat": true,
+   "lr": 0.0007838237283317611,
+   "elapsed_s": 328.3
+  },
+  {
+   "step": 9500,
+   "train_loss": 0.3287338133182502,
+   "val_loss": 0.37184239261336915,
+   "qat": true,
+   "lr": 0.0006122508614065179,
+   "elapsed_s": 346.4
+  },
+  {
+   "step": 10000,
+   "train_loss": 0.3224878568992935,
+   "val_loss": 0.3689891314585253,
+   "qat": true,
+   "lr": 0.00046745397013178805,
+   "elapsed_s": 364.8
+  },
+  {
+   "step": 10500,
+   "train_loss": 0.320081611553756,
+   "val_loss": 0.364557607926541,
+   "qat": true,
+   "lr": 0.00035203905704823404,
+   "elapsed_s": 383.4
+  },
+  {
+   "step": 11000,
+   "train_loss": 0.31787942375088657,
+   "val_loss": 0.36466134847661347,
+   "qat": true,
+   "lr": 0.0002680833183862316,
+   "elapsed_s": 402.3
+  },
+  {
+   "step": 11500,
+   "train_loss": 0.3151977399278483,
+   "val_loss": 0.36442911680746326,
+   "qat": true,
+   "lr": 0.00021709775943277394,
+   "elapsed_s": 420.3
+  },
+  {
+   "step": 12000,
+   "train_loss": 0.3131490214884255,
+   "val_loss": 0.3632732497687385,
+   "qat": true,
+   "lr": 0.0002,
+   "elapsed_s": 438.3
+  }
+ ],
+ "final_val_loss_float": 0.3582357801911762,
+ "final_val_loss_fakequant": 0.3632732497687385,
+ "train_time_s": 438.5,
+ "greedy_samples": {
+  "oi, tudo bem?": "olá! como posso ajudar?",
+  "qual é o seu nome?": "eu sou o cal born, um pequeno modelo de linguagem.",
+  "qual é a capital da frança?": "a capital da frança é paris.",
+  "que som faz o gato?": "o gato mia.",
+  "quanto é 2 mais 3?": "2 mais 2 é 4.",
+  "o que é um planeta?": "um planeta é um corpo grande que gira em torno de uma estrela.",
+  "me diga a capital do brasil": "a capital do brasil é brasília!",
+  "fale sobre o cachorro": "o cachorro é um mamífero. ele uiva e vive na floresta."
+ }
+}

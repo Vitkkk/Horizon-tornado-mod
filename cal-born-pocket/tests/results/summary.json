@@ -1,0 +1,87 @@
+{
+ "act_calls_prefill_token_median": 64.0,
+ "act_calls_generated_token_median": 435,
+ "jvm_ms_per_generated_token_median": 97.6,
+ "heap_mb_per_kv_clone": 0.498,
+ "heap_mb_intercept": 48.3,
+ "heap_mb_estimated_full_context_64": 80.2,
+ "heap_points": [
+  [
+   25,
+   61
+  ],
+  [
+   42,
+   69
+  ],
+  [
+   25,
+   61
+  ],
+  [
+   19,
+   58
+  ],
+  [
+   42,
+   69
+  ],
+  [
+   18,
+   57
+  ],
+  [
+   29,
+   63
+  ],
+  [
+   28,
+   62
+  ],
+  [
+   25,
+   61
+  ],
+  [
+   23,
+   60
+  ],
+  [
+   43,
+   70
+  ],
+  [
+   40,
+   68
+  ],
+  [
+   18,
+   57
+  ],
+  [
+   44,
+   70
+  ],
+  [
+   41,
+   69
+  ],
+  [
+   51,
+   74
+  ]
+ ],
+ "jvm_load_ms": 2004,
+ "heap_mb_before_after_load_init": {
+  "before": 15,
+  "after_load": 47,
+  "after_init": 48
+ },
+ "bricks_counted_by_catroid": 1539,
+ "scripts": 136,
+ "jvm_vs_reference": {
+  "tokenizacao": "12/12",
+  "geracao": "12/12",
+  "max_abs_diff_x": 4.440892098500626e-16
+ }
+}

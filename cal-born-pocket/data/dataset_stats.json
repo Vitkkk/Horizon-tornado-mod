@@ -1,0 +1,9 @@
+{
+  "seed": 20261127,
+  "train_samples": 6140,
+  "val_samples": 323,
+  "train_chars": 640137,
+  "val_chars": 34248,
+  "unique_pairs": 2613,
+  "heldout_prompts": 31
+}
