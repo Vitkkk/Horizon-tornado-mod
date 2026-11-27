@@ -1,0 +1,276 @@
+{
+ "prompts": 38,
+ "tokenizacao_identica": "38/38",
+ "geracao_identica": "38/38",
+ "teacher_forcing_max_diff_codigos": 0,
+ "posicoes_teacher_forcing": 1564,
+ "node_ms_por_token_gerado": 0.218,
+ "linhas": [
+  {
+   "prompt": "oi, tudo bem?",
+   "js": "estou bem, obrigado! e você?",
+   "python": "estou bem, obrigado! e você?",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "Qual é o seu nome?",
+   "js": "eu sou o cal born, uma pequena rede neural que conversa em português.",
+   "python": "eu sou o cal born, uma pequena rede neural que conversa em português.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "qual é a capital da frança?",
+   "js": "a capital da frança é paris.",
+   "python": "a capital da frança é paris.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "que som faz o gato?",
+   "js": "o gato mia.",
+   "python": "o gato mia.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "Olá CAL, quem é você?",
+   "js": "eu sou o cal born, uma pequena rede neural que conversa em português.",
+   "python": "eu sou o cal born, uma pequena rede neural que conversa em português.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "você precisa de internet?",
+   "js": "não, eu funciono sem internet.",
+   "python": "não, eu funciono sem internet.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "ÁGUA e PÃO, 123!",
+   "js": "eder em sou um ler. sou um mode num um dia ensolarado. lá ela gostou de nadar e depois comeu um pouco de mamão.",
+   "python": "eder em sou um ler. sou um mode num um dia ensolarado. lá ela gostou de nadar e depois comeu um pouco de mamão.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "me diga a capital do brasil",
+   "js": "a capital do brasil é brasília!",
+   "python": "a capital do brasil é brasília!",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "capital da itália?",
+   "js": "a capital da itália é roma.",
+   "python": "a capital da itália é roma.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "me diga a capital da alemanha",
+   "js": "a capital da alemanha é berlim.",
+   "python": "a capital da alemanha é berlim.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "me diga a capital do chile",
+   "js": "a capital do chile é santiago!",
+   "python": "a capital do chile é santiago!",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "me diga a capital do egito",
+   "js": "a capital do egito é cairo.",
+   "python": "a capital do egito é cairo.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "me diga a capital da colômbia",
+   "js": "boão é a capital da colômbia.",
+   "python": "boão é a capital da colômbia.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "me diga a capital de cuba",
+   "js": "haubletea é a capital de moçambique.",
+   "python": "haubletea é a capital de moçambique.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "o céu é de que cor?",
+   "js": "o moscalolialolia sáb frio é za.",
+   "python": "o moscalolialolia sáb frio é za.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "a banana madura é de que cor?",
+   "js": "a grama é verde!",
+   "python": "a grama é verde!",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "o mar é de que cor?",
+   "js": "o madrodo interigar.",
+   "python": "o madrodo interigar.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "o morango é de que cor?",
+   "js": "o mos o rápa uma folionta e vive na floresta.",
+   "python": "o mos o rápa uma folionta e vive na floresta.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "fale sobre o cachorro",
+   "js": "o padeiro fica na água sonimaris.",
+   "python": "o padeiro fica na água sonimaris.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "fale sobre o leão",
+   "js": "o leão, perdem conssarsenha.",
+   "python": "o leão, perdem conssarsenha.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "fale sobre o sapo",
+   "js": "o sapo é um anfíbio.",
+   "python": "o sapo é um anfíbio.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "fale sobre a cobra",
+   "js": "a cobra é um réptil.",
+   "python": "a cobra é um réptil.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "qual o oposto de quente?",
+   "js": "o contrário de quente é frio.",
+   "python": "o contrário de quente é frio.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "qual o oposto de novo?",
+   "js": "o foero azl é de portubro.",
+   "python": "o foero azl é de portubro.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "qual o oposto de dentro?",
+   "js": "o contrário de dentro é grande.",
+   "python": "o contrário de dentro é grande.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "qual o oposto de molhado?",
+   "js": "o contrário de rico é pobre.",
+   "python": "o contrário de rico é pobre.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "me explique o que é um planeta",
+   "js": "um planeta é um corpo grande que gira em torno de uma estrela.",
+   "python": "um planeta é um corpo grande que gira em torno de uma estrela.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "me explique o que é um computador",
+   "js": "um computador é uma máquão á.",
+   "python": "um computador é uma máquão á.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "me explique o que é a música",
+   "js": "a música é a a arte de combinar sons? o programas os o servem para mast",
+   "python": "a música é a a arte de combinar sons? o programas os o servem para mast",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "me explique o que é um deserto",
+   "js": "um deserto é uma região muito seca com pouca chuva.",
+   "python": "um deserto é uma região muito seca com pouca chuva.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "me explique o que é uma rede neural",
+   "js": "uma, como, tervo dastos não.",
+   "python": "uma, como, tervo dastos não.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "quanto é 2 mais 6?",
+   "js": "2 mais 0 é 2.",
+   "python": "2 mais 0 é 2.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "quanto é 3 mais 4?",
+   "js": "3 mais 3 é 8.",
+   "python": "3 mais 3 é 8.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "quanto é 5 mais 2?",
+   "js": "5 mais 2 é 8.",
+   "python": "5 mais 2 é 8.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "quanto é 6 menos 3?",
+   "js": "6 menos 3 é 2.",
+   "python": "6 menos 3 é 2.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "quanto é 7 mais 1?",
+   "js": "7 mais 1 é 8.",
+   "python": "7 mais 1 é 8.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "quanto é 8 mais 3?",
+   "js": "8 mais 3 é 10.",
+   "python": "8 mais 3 é 10.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  },
+  {
+   "prompt": "quanto é 9 menos 4?",
+   "js": "9 menos 4 é 1.",
+   "python": "9 menos 4 é 1.",
+   "tokens_iguais": true,
+   "geracao_igual": true
+  }
+ ]
+}

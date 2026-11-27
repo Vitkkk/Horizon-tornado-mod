@@ -20,6 +20,20 @@ funciona offline. O treinamento foi feito em PyTorch e os pesos foram incorporad
 > mesmo XStream, mesmas classes de blocos/fórmulas/ações) rodando na JVM, sem a parte gráfica.
 > Velocidade em celular é **estimativa** (seção "Desempenho").
 
+## Versão web (rápida, abre no celular)
+
+`dist/CAL-Born-Pocket-0.1-web.html` — um único arquivo HTML (110 KB, funciona offline):
+copie para o celular e abra no navegador. É o **mesmo modelo, com os mesmos textos de pesos do
+`.catrobat` e as mesmas contas** (`web/cal_engine.js`, porta de `deploy_reference.py`), só que em
+JavaScript: ~0,2 ms por token (milhares de tokens/s) em vez de ~1 token/s no Pocket Code.
+Conferido no Node contra a referência: tokenização e geração gulosa idênticas em 38/38 prompts e
+códigos da projeção final idênticos em 1.564 posições (`tests/test_web_engine.py`).
+
+Extras para testar o modelo: toque em qualquer token da resposta para ver as 8 (ou até 20)
+alternativas com a probabilidade do modelo e a chance no sorteio; a mensagem do usuário aparece
+quebrada nos tokens que o modelo leu; sliders de temperatura, top-k e tamanho; contexto contínuo
+ou isolado. Gerar de novo: `python3 build_web.py`.
+
 ---
 
 ## Como usar no Pocket Code
@@ -43,7 +57,9 @@ alfabeto (emoji etc.) são descartados.
 ```
 cal-born-pocket/
 ├── dist/CAL-Born-Pocket-0.1.catrobat     ← projeto Pocket Code pronto para importar
+├── dist/CAL-Born-Pocket-0.1-web.html     ← versão web (HTML único, offline, mesmo modelo)
 ├── dist/CAL-Born-Pocket-0.1-projeto-completo.zip
+├── build_web.py / web/     ← motor JavaScript + interface da versão web
 ├── train.py                ← treinamento (PyTorch): tokenizer + Transformer + QAT
 ├── export_weights.py       ← dobra LayerNorm, quantiza, gera os textos de pesos
 ├── build_catrobat.py       ← gera o projeto .catrobat (motor de inferência + interface)

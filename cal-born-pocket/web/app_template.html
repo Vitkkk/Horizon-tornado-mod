@@ -1,0 +1,227 @@
+<title>CAL Born Web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: um laboratório de bolso para cutucar um modelo minúsculo
+   IDEA o mesmo chat do CAL Born do Pocket Code, mas cada token da resposta é tocável
+   PICTURE a conversa ao vivo + o inspetor de alternativas com barras de probabilidade
+   COLOUR preto #07060b, tinta lilás #e9ddff, roxo #8b5cf6, lilás forte #c9a7ff
+   TYPE Space Grotesk (título) + Inter (texto) + JetBrains Mono (tokens)
+   LAYOUT laptop: chat à esquerda, inspetor à direita; celular: chat, compositor fixo embaixo, inspetor em folha */
+:root{color-scheme:dark;--bg:#07060b;--panel:#0f0c17;--panel2:#161122;--line:#2a2140;--ink:#ece4ff;--mute:#9a90b3;--lil:#c9a7ff;--pur:#8b5cf6;--pur2:#6d3ff0;--you:#f4f1fa}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);padding-top:env(safe-area-inset-top,0px)}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 18px;padding:14px max(4vw,16px,env(safe-area-inset-right,0px)) 12px max(4vw,16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+h1{margin:0;font:700 clamp(26px,4vw,36px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--lil)}
+.sub{color:var(--mute);font-size:13px;margin-top:2px}
+.stats{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 10px;font-size:13px;white-space:nowrap;color:var(--mute)}
+.pill b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:0}
+.chatcol{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;border-right:1px solid var(--line)}
+.log{overflow-y:auto;padding:18px max(4vw,16px);display:flex;flex-direction:column;gap:14px}
+.msg{max-width:720px}
+.who{font-size:12px;color:var(--mute);margin-bottom:3px}
+.you .txt{color:var(--you);background:var(--panel2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:9px 13px;display:inline-block}
+.toks{margin-top:5px;display:flex;flex-wrap:wrap;gap:3px}
+.toks span{font:12px/1.4 "JetBrains Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 4px;white-space:pre}
+.cal .txt{font-size:17px;color:var(--lil);line-height:1.6}
+.t{cursor:pointer;border-radius:4px;white-space:pre-wrap;transition:background .12s}
+.t:hover{background:#2a1f45}
+.t.sel{background:var(--pur2);color:#fff}
+.t.alt{text-decoration:underline dotted #8b5cf6;text-underline-offset:4px}
+.note{font-size:13px;color:var(--mute);border-left:2px solid var(--pur);padding-left:10px}
+.comp{border-top:1px solid var(--line);background:var(--panel);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px))}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 11px;font:13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chip i{font-style:normal;color:var(--lil)}
+.chip:hover{border-color:var(--pur)}
+form{display:flex;gap:8px}
+#q{flex:1;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
+#q:focus{border-color:var(--pur)}
+.btn{font:600 15px Inter,sans-serif;border-radius:12px;border:1px solid var(--line);padding:0 16px;min-height:46px;cursor:pointer;color:var(--ink);background:var(--panel2)}
+.btn.go{background:var(--pur);border-color:var(--pur);color:#fff}
+.btn.go.stop{background:#1d1530;border-color:var(--lil);color:var(--lil)}
+.btn:active{transform:translateY(1px)}
+.set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px;margin-top:9px;align-items:center}
+.set label{font-size:12px;color:var(--mute);display:grid;gap:2px}
+.set label b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--pur);height:22px}
+.tog{display:flex!important;align-items:center;gap:8px;grid-template-columns:none}
+.tog input{width:18px;height:18px;accent-color:var(--pur)}
+.insp{overflow-y:auto;padding:18px;background:var(--panel)}
+.insp h2{margin:0 0 4px;font:700 20px/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
+.insp .k{font-size:13px;color:var(--mute);margin-bottom:12px}
+.cand{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em;gap:4px 8px;align-items:center;font-size:13px;margin:3px 0}
+.cand .tk{font:13px "JetBrains Mono",monospace;white-space:pre;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.cand.ch .tk{color:var(--lil);font-weight:600}
+.bar{height:16px;background:var(--panel2);border-radius:4px;overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--pur);border-radius:4px}
+.bar u{position:absolute;inset:auto auto 0 0;height:3px;background:var(--lil)}
+.cand.ch .bar i{background:var(--lil)}
+.pv{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:10px 0 14px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--pur)}
+.legend span+span::before{height:3px;vertical-align:2px;background:var(--lil)}
+.about{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+.about p{margin:0 0 8px}
+.close{display:none}
+@media(max-width:900px){
+.main{grid-template-columns:minmax(0,1fr)}
+.chatcol{border-right:0}
+.insp{position:fixed;left:0;right:0;bottom:0;max-height:62%;border-top:1px solid var(--pur);border-radius:16px 16px 0 0;padding:16px max(5vw,16px) calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px #000a;z-index:5}
+.insp.off{display:none}
+.close{display:block;position:absolute;right:12px;top:10px;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer;width:44px;height:44px}
+.set{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats{margin-left:0;width:100%}
+}
+@media(max-width:600px){
+header{padding-top:10px;padding-bottom:8px;gap:6px 12px}
+.wide,#sStatus{display:none}
+.pill{font-size:12px;padding:3px 8px}
+.log{padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.t{transition:none}}
+</style>
+
+<div class="app">
+  <header>
+    <div><h1>CAL Born</h1><div class="sub">Pocket Edition 0.1 · versão web<span class="wide"> · mesmo modelo e mesmos pesos do .catrobat</span></div></div>
+    <div class="stats">
+      <span class="pill"><b id="sParams">33.728</b> parâmetros</span>
+      <span class="pill">contexto <b id="sCtx">0/64</b></span>
+      <span class="pill"><b id="sTps">–</b> tok/s</span>
+      <span class="pill" id="sStatus">carregando…</span>
+    </div>
+  </header>
+  <div class="main">
+    <section class="chatcol">
+      <div class="log" id="log"></div>
+      <div class="comp">
+        <div class="chips" id="chips"></div>
+        <form id="f" autocomplete="off">
+          <input id="q" maxlength="200" placeholder="Pergunte algo ao CAL…" aria-label="Mensagem">
+          <button class="btn go" id="go" type="submit">Gerar</button>
+          <button class="btn" id="clr" type="button">Limpar</button>
+        </form>
+        <div class="set">
+          <label>temperatura <b id="vT">0.00</b><input type="range" id="temp" min="0" max="1.5" step="0.05" value="0"></label>
+          <label>top-k <b id="vK">8</b><input type="range" id="topk" min="1" max="20" step="1" value="8"></label>
+          <label>máx. tokens <b id="vM">32</b><input type="range" id="maxr" min="4" max="60" step="1" value="32"></label>
+          <label class="tog"><input type="checkbox" id="cont" checked> contexto contínuo</label>
+        </div>
+      </div>
+    </section>
+    <aside class="insp off" id="insp">
+      <button class="close" id="cls" aria-label="Fechar">×</button>
+      <div id="ip"></div>
+      <div class="about">
+        <p>Transformer decoder-only: 2 camadas, d=32, 2 cabeças, FFN 64 (GELU), contexto 64, vocabulário BPE 256. Treinado do zero em ~6 min de CPU com um dataset pequeno em português.</p>
+        <p>Este motor JavaScript lê os mesmos textos de pesos do projeto Pocket Code e faz as mesmas contas; a geração gulosa foi conferida token a token contra a referência que bate com o interpretador oficial do Catroid.</p>
+        <p>Temperatura 0 = sempre o token mais provável. Tokens <u>&lt;U&gt;</u> e <u>&lt;C&gt;</u> nunca são sorteados.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+/*__ENGINE__*/
+</script>
+<script id="weights" type="application/json">__WEIGHTS__</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const W = JSON.parse($("weights").textContent);
+const E = new CalEngine(W);
+const st = {busy: false, stop: false, sel: null, steps: {}, nextKey: 1};
+const SUG = [["oi, tudo bem?", ""], ["qual é o seu nome?", ""], ["me diga a capital do chile", "inédito"], ["que som faz o gato?", ""],
+  ["quanto é 3 mais 4?", "inédito"], ["conte uma piada", ""], ["fale sobre o sapo", "inédito"], ["o que é uma rede neural?", ""],
+  ["qual o oposto de quente?", "inédito"], ["você precisa de internet?", ""]];
+$("sParams").textContent = E.nParams.toLocaleString("pt-BR");
+$("chips").innerHTML = SUG.map((s, i) => `<button type="button" class="chip" data-i="${i}">${s[0]}${s[1] ? ` <i>${s[1]}</i>` : ""}</button>`).join("");
+$("chips").addEventListener("click", ev => { const b = ev.target.closest(".chip"); if (!b || st.busy) return; $("q").value = SUG[+b.dataset.i][0]; run(); });
+const vis = t => t.replace(/ /g, "·");
+const fmtP = p => p >= 0.995 ? "100%" : p >= 0.1 ? (100 * p).toFixed(0) + "%" : p >= 0.001 ? (100 * p).toFixed(1) + "%" : "<0,1%";
+function ui() {
+  $("vT").textContent = (+$("temp").value).toFixed(2); $("vK").textContent = $("topk").value; $("vM").textContent = $("maxr").value;
+  $("sCtx").textContent = `${E.T()}/${E.ctx}`;
+}
+["temp", "topk", "maxr"].forEach(id => $(id).addEventListener("input", ui));
+function add(cls, html) { const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html; $("log").appendChild(d); $("log").scrollTop = 1e9; return d; }
+function userMsg(text, ids) {
+  const d = add("you", `<div class="who">você</div><div class="txt"></div><div class="toks" title="como o modelo leu a mensagem"></div>`);
+  d.querySelector(".txt").textContent = text;
+  d.querySelector(".toks").innerHTML = ids.map(() => "<span></span>").join("");
+  d.querySelectorAll(".toks span").forEach((s, i) => s.textContent = vis(E.vocab[ids[i]]));
+}
+function inspect(key) {
+  const s = st.steps[key]; if (!s) return;
+  document.querySelectorAll(".t.sel").forEach(e => e.classList.remove("sel"));
+  const el = document.querySelector(`.t[data-k="${key}"]`); if (el) el.classList.add("sel");
+  st.sel = key;
+  const rows = s.top.map((c, j) => `<div class="cand${c.id === s.id ? " ch" : ""}"><span class="tk"></span><div class="bar"><i style="width:${(100 * s.mp[j]).toFixed(1)}%"></i><u style="width:${(100 * s.sw[j]).toFixed(1)}%"></u></div><span class="pv">${fmtP(s.mp[j])}</span></div>`).join("");
+  $("ip").innerHTML = `<h2>token <span id="ipTok"></span></h2><div class="k">posição ${s.T} · temperatura ${s.temp.toFixed(2)} · top-k ${s.top.length}${s.id === s.top[0].id ? " · era o mais provável" : " · sorteado entre as alternativas"}</div>
+    <div class="legend"><span>probabilidade do modelo</span><span>chance no sorteio</span></div>${rows}`;
+  $("ipTok").textContent = "“" + vis(E.vocab[s.id]) + "”";
+  $("ip").querySelectorAll(".cand .tk").forEach((e, j) => e.textContent = vis(E.vocab[s.top[j].id]));
+  $("insp").classList.remove("off");
+}
+$("log").addEventListener("click", ev => { const t = ev.target.closest(".t"); if (t) inspect(t.dataset.k); });
+$("cls").addEventListener("click", () => $("insp").classList.add("off"));
+function emptyInsp() { $("ip").innerHTML = `<h2>Inspetor</h2><div class="k">Toque em qualquer pedaço da resposta do CAL para ver quais tokens ele considerou e com que probabilidade.</div>`; }
+const tick = () => new Promise(r => setTimeout(r, 0));
+async function run() {
+  if (st.busy) { st.stop = true; return; }
+  const text = $("q").value.trim(); if (!text) return;
+  const temp = +$("temp").value, k = +$("topk").value, maxr = +$("maxr").value;
+  let ids = E.encode(text);
+  if (!ids.length) { add("note", "<div class='note'>Nenhum caractere reconhecido (o vocabulário é minúsculo, sem emoji).</div>"); return; }
+  st.busy = true; st.stop = false; $("go").textContent = "Parar"; $("go").classList.add("stop"); $("q").value = "";
+  if (!$("cont").checked && E.T() > 0) E.reset();
+  if (E.T() + ids.length + 3 + maxr > E.ctx) {
+    if (E.T() > 0) add("note", "<div class='note'>Janela de 64 tokens cheia: contexto reiniciado (igual ao Pocket Code).</div>");
+    E.reset();
+    if (ids.length + 3 + maxr > E.ctx) ids = ids.slice(-(E.ctx - 3 - maxr));
+  }
+  userMsg(text, ids);
+  const feed = (E.T() > 0 ? [2] : []).concat([0], ids, [1]);
+  for (const t of feed.slice(0, -1)) E.step(t, false);
+  const d = add("cal", `<div class="who">cal</div><div class="txt"></div>`), box = d.querySelector(".txt");
+  $("sStatus").textContent = "gerando…";
+  let tid = 1, n = 0, ms = 0;
+  while (!st.stop && n < maxr && E.T() < E.ctx) {
+    const t0 = performance.now();
+    const T = E.T(), hc = E.step(tid, true), top = E.topk(hc, k), pr = E.probs(hc), smp = E.sample(top, temp, Math.random());
+    ms += performance.now() - t0;
+    tid = smp.id;
+    if (tid === 2) break;
+    const key = st.nextKey++;
+    st.steps[key] = {id: tid, T, temp, top, mp: top.map(c => pr[c.id]), sw: smp.weights};
+    const sp = document.createElement("span");
+    sp.className = "t" + (tid !== top[0].id ? " alt" : ""); sp.dataset.k = key; sp.textContent = E.vocab[tid];
+    box.appendChild(sp); n++;
+    $("sTps").textContent = Math.round(n / (ms / 1000)).toLocaleString("pt-BR"); ui();
+    $("log").scrollTop = 1e9;
+    await tick();
+  }
+  if (!n) box.textContent = "(resposta vazia)";
+  if (st.stop) add("note", "<div class='note'>Geração interrompida.</div>");
+  st.busy = false; $("go").textContent = "Gerar"; $("go").classList.remove("stop");
+  $("sStatus").textContent = "pronto"; ui();
+  if (st.sel === null && n && innerWidth > 900) inspect(st.nextKey - 1);
+}
+$("f").addEventListener("submit", ev => { ev.preventDefault(); run(); });
+$("clr").addEventListener("click", () => { if (st.busy) return; E.reset(); st.steps = {}; st.sel = null; $("log").innerHTML = ""; emptyInsp(); add("note", "<div class='note'>Contexto e conversa limpos.</div>"); ui(); });
+async function boot() {
+  emptyInsp(); ui();
+  add("note", "<div class='note'>Exemplos gerados agora mesmo, no seu aparelho, com temperatura 0. Toque nos tokens.</div>");
+  for (const p of ["oi, tudo bem?", "me diga a capital do brasil"]) { E.reset(); $("q").value = p; await run(); }
+  $("sStatus").textContent = "pronto";
+  if (innerWidth <= 900) $("insp").classList.add("off");
+}
+boot();
+}
+</script>
