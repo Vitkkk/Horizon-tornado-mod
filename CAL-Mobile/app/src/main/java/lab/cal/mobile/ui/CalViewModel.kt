@@ -74,6 +74,7 @@ class CalViewModel(app: Application) : AndroidViewModel(app) {
     // ---------------------------------------------------------------- modelos
     val backendState: StateFlow<BackendState> = c.backend.state
     val loadedModel = c.models.loaded
+    val lastEnding = c.backend.lastEnding
     val importedModels: StateFlow<List<ModelEntity>> = c.library.imported.state(emptyList())
     val modelOptions: StateFlow<List<ModelOption>> = c.library.imported.map { list ->
         val cal05 = list.firstOrNull { it.slot == BuiltinModels.CAL05 }

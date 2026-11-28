@@ -78,7 +78,19 @@ struct Session {
     int n_reused = 0;
     int stop_reason = STOP_NONE;
     std::string pending;               // bytes UTF-8 incompletos
+    std::vector<llama_token> tail;     // últimos tokens gerados (depuração do fim da resposta)
 };
+
+constexpr size_t TAIL_MAX = 24;
+
+void remember(Session *s, llama_token tok) {
+    s->tail.push_back(tok);
+    if (s->tail.size() > TAIL_MAX) s->tail.erase(s->tail.begin());
+}
+
+bool is_control(const llama_vocab *vocab, llama_token tok) {
+    return (llama_vocab_get_attr(vocab, tok) & LLAMA_TOKEN_ATTR_CONTROL) != 0;
+}
 
 std::string jstr(JNIEnv *env, jstring s) {
     if (!s) return {};
@@ -371,8 +383,15 @@ JNIEXPORT jint JNICALL JNI_FN(prefill)(JNIEnv *env, jclass, jlong h, jstring jpr
     s->n_prompt = (int) toks.size();
     s->n_reused = (int) common_n;
     common_sampler_reset(s->sampler);
+    s->tail.clear();
+    // Histórico da penalidade de repetição: só texto. Os tokens de controle do template
+    // (<|im_start|>, <|im_end|> ...) ficam de fora; senão o próprio token de fim de turno,
+    // presente no prompt, era penalizado e o modelo seguia escrevendo até o limite.
+    const llama_vocab *vocab = llama_model_get_vocab(s->model);
     size_t hist = std::min(toks.size(), (size_t) std::max(0, s->sparams.penalty_last_n));
-    for (size_t i = toks.size() - hist; i < toks.size(); i++) common_sampler_accept(s->sampler, toks[i], false);
+    for (size_t i = toks.size() - hist; i < toks.size(); i++) {
+        if (!is_control(vocab, toks[i])) common_sampler_accept(s->sampler, toks[i], false);
+    }
     return (jint) toks.size();
 }
 
@@ -387,16 +406,21 @@ JNIEXPORT jstring JNICALL JNI_FN(nextToken)(JNIEnv *env, jclass, jlong h) {
     llama_token tok;
     try {
         tok = common_sampler_sample(s->sampler, s->ctx, -1);
-        common_sampler_accept(s->sampler, tok, true);
     } catch (const std::exception &e) {
         set_error(std::string("falha na amostragem: ") + e.what());
         s->stop_reason = STOP_ERROR;
         return nullptr;
     }
-    if (llama_vocab_is_eog(llama_model_get_vocab(s->model), tok)) {
+    remember(s, tok);
+    // Fim do turno: qualquer token EOG (<|im_end|>, <|endoftext|> ...) ou qualquer outro token de
+    // controle (ex.: <|im_start|> abrindo um turno novo). Tokens de controle nunca são texto da
+    // resposta (seriam exibidos vazios), então parar neles não perde nada.
+    const llama_vocab *vocab = llama_model_get_vocab(s->model);
+    if (llama_vocab_is_eog(vocab, tok) || is_control(vocab, tok)) {
         s->stop_reason = STOP_EOG;
         return nullptr;
     }
+    common_sampler_accept(s->sampler, tok, true);
     s->batch.clear();
     s->batch.add(tok, (llama_pos) s->cached.size(), 0, true);
     if (llama_process(s->ctx, LLAMA_PROCESS_TYPE_DECODE, s->batch.get()) != 0) {
@@ -410,6 +434,25 @@ JNIEXPORT jstring JNICALL JNI_FN(nextToken)(JNIEnv *env, jclass, jlong h) {
     std::string ready = s->pending.substr(0, s->pending.size() - tail);
     s->pending.erase(0, s->pending.size() - tail);
     return to_jstring(env, ready);
+}
+
+// Últimos tokens da geração mais recente, com os especiais visíveis: "texto⟨151645 <|im_end|>⟩".
+JNIEXPORT jstring JNICALL JNI_FN(debugTail)(JNIEnv *env, jclass, jlong h) {
+    auto *s = (Session *) h;
+    if (!s) return to_jstring(env, "");
+    const llama_vocab *vocab = llama_model_get_vocab(s->model);
+    std::string out;
+    for (llama_token t : s->tail) {
+        std::string piece = common_token_to_piece(s->ctx, t, true);
+        if (is_control(vocab, t) || llama_vocab_is_eog(vocab, t)) out += "⟨" + std::to_string(t) + " " + piece + "⟩";
+        else out += piece;
+    }
+    // não devolve UTF-8 cortado (o início da janela pode cair no meio de um caractere)
+    size_t start = 0;
+    while (start < out.size() && (((unsigned char) out[start]) & 0xC0) == 0x80) start++;
+    out = out.substr(start);
+    out.resize(out.size() - incomplete_utf8_tail(out));
+    return to_jstring(env, out);
 }
 
 JNIEXPORT jint JNICALL JNI_FN(stopReason)(JNIEnv *, jclass, jlong h) {

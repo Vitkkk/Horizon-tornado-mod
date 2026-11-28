@@ -40,7 +40,7 @@ data class SamplingParams(
     val topK: Int = 40,
     val topP: Float = 0.9f,
     val minP: Float = 0.05f,
-    val repeatPenalty: Float = 1.1f,
+    val repeatPenalty: Float = 1.0f,     // 1,0 = desligada (padrão do llama.cpp e do PocketPal)
     val repeatLastN: Int = 64,
     val seed: Int = -1,
 )
@@ -140,3 +140,6 @@ fun ChatTurn.toPlainText(caps: ModelCapabilities): String = buildString {
 fun sanitizeUserText(s: String): String =
     s.replace("<|im_start|>", "<​|im_start|>").replace("<|im_end|>", "<​|im_end|>")
         .replace("<|endoftext|>", "<​|endoftext|>")
+
+/** Depuração do fim da resposta: motivo da parada, tokens gerados e os últimos tokens. */
+data class GenerationEnding(val stopReason: StopReason, val generatedTokens: Int, val tail: String)

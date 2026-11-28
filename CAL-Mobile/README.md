@@ -1,4 +1,4 @@
-# CAL Mobile 0.1 alpha
+# CAL Mobile 0.1.1 alpha
 
 App Android nativo (Kotlin + Jetpack Compose + C++/JNI) que roda modelos de linguagem **no próprio
 celular**, sem servidor e sem internet. Inferência do CAL 0.5 feita pelo **llama.cpp** (commit fixado
@@ -21,8 +21,8 @@ Capturas da interface real (renderizadas no Robolectric, com resposta gerada de 
 
 ## Instalar
 
-1. Baixe `dist/CAL-Mobile-0.1-alpha-debug.apk` (arm64‑v8a, Android 10+; assinado com a chave de debug;
-   SHA‑256 em `dist/CAL-Mobile-0.1-alpha-debug.apk.sha256`).
+1. Baixe `dist/CAL-Mobile-0.1.1-alpha-debug.apk` (arm64‑v8a, Android 10+; assinado com a chave de debug;
+   SHA‑256 em `dist/CAL-Mobile-0.1.1-alpha-debug.apk.sha256`).
 2. No celular, permita "instalar apps desconhecidos" para o navegador/gerenciador de arquivos e abra o APK.
 3. O app **não pede nenhuma permissão** (nem internet).
 
@@ -70,6 +70,15 @@ python3 tools/export_cal05/export_cal05.py --adapter /caminho/best_adapter \
 Para o REDMAGIC 9S Pro (Snapdragon 8 Gen 3) o padrão é CPU, contexto 4096 e
 `threads = núcleos − 2` (entre 2 e 6). Estimativa para o CAL 0.5 Q4_K_M com contexto 4096:
 arquivo 1,03 GiB (mmap) + KV cache 448 MiB (112 KiB/token) + margem ≈ 1,9 GB.
+
+### Se a resposta não terminar
+
+O app para no token de fim de turno (`<|im_end|>` e outros EOG), em qualquer outro token de controle
+(ex.: `<|im_start|>` abrindo um turno novo) e nas palavras de parada escritas como texto. Se uma
+resposta ainda seguir até o limite, o rótulo dela mostra "cortada no limite de tokens" e
+**Diagnóstico → Fim da última resposta** mostra o motivo e os últimos tokens gerados, com os especiais
+visíveis como `⟨id texto⟩`. Esse texto mostra exatamente como o modelo terminou.
+Para reproduzir o formato de apps que não mandam prompt de sistema, apague o prompt em **Ajustes**.
 
 ## Compilar
 

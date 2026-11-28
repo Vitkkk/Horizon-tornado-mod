@@ -1,4 +1,35 @@
-# CAL Mobile 0.1 alpha — Relatório de testes
+# CAL Mobile — Relatório de testes
+
+## 0.1.1 alpha (2026‑11‑28): resposta que não terminava
+
+Relato: com o mesmo GGUF, o PocketPal encerra a resposta no ponto certo; o CAL Mobile seguia até o
+limite de tokens. Diferenças encontradas no caminho de parada do app, todas corrigidas:
+
+1. **Penalidade de repetição aplicada ao próprio token de fim de turno.** Os últimos 64 tokens do
+   prompt entravam no histórico da penalidade, e eles contêm o `<|im_end|>` que fecha a mensagem do
+   usuário. Agora tokens de controle do template não entram nesse histórico. O padrão da penalidade
+   passou de 1,1 para **1,0** (desligada, como no llama.cpp e no PocketPal), e ajustes já salvos com o
+   padrão antigo 1,1 migram para 1,0; valores escolhidos pelo usuário ficam.
+2. **Parada só em tokens EOG.** Agora qualquer token de controle (ex.: `<|im_start|>` iniciando um turno
+   novo) também encerra a resposta. Esses tokens eram exibidos como texto vazio, então a checagem de
+   palavras de parada no texto nunca os via.
+3. **Palavra de parada escrita como texto** ("<", "|im", "_end", "|>") podia aparecer parcialmente na
+   tela antes de ser reconhecida; agora o trecho que pode ser o começo de uma palavra de parada fica
+   retido até ser confirmado ou descartado.
+4. Prompt de sistema vazio não gera mais um turno de sistema vazio.
+5. Novo: **Diagnóstico → Fim da última resposta** (motivo + últimos 24 tokens com especiais visíveis) e
+   o rótulo "cortada no limite de tokens" nas mensagens que batem no limite.
+
+Testes: 32 de 32 passaram (4 novos: filtro de palavras de parada, migração do ajuste, fim de resposta
+registrado como `A capital da França é Paris.⟨151645 <|im_end|>⟩` pelo motor real, prompt sem turno de
+sistema). **Limite desta verificação:** o problema não foi reproduzido aqui, porque o GGUF real do
+CAL 0.5 não está neste ambiente. Num modelo de chat bem treinado (Qwen3‑0.6B) a parada já funcionava
+mesmo com penalidade 1,6, então a confirmação precisa ser feita no aparelho com o seu GGUF; se ainda
+falhar, o texto de "Fim da última resposta" mostra o que o modelo gerou no fim.
+
+---
+
+# 0.1 alpha
 
 Data: 2026‑11‑27. Ambiente: contêiner Linux x86‑64 na nuvem, 4 núcleos, 15 GB de RAM, JDK 21,
 Android SDK 35, NDK 29.0.13113456, CMake 3.31.6, Gradle 8.13.
@@ -13,7 +44,7 @@ Velocidades medidas aqui são do processador x86 do contêiner, **não** do REDM
 
 | Item | Resultado |
 |---|---|
-| APK de debug (`assembleDebug`) | ✅ compilado — `CAL-Mobile-0.1-alpha-debug.apk`, SHA‑256 em `dist/` |
+| APK de debug (`assembleDebug`) | ✅ compilado (na 0.1.1: `CAL-Mobile-0.1.1-alpha-debug.apk`, SHA‑256 em `dist/`) |
 | APK de testes instrumentados (`assembleDebugAndroidTest`) | ✅ compilado; **não executado** (sem aparelho) |
 | Testes JVM (`testDebugUnitTest`) | ✅ **28 de 28 passaram**, 0 pulados (6 classes; `docs/logs/unit_tests_full.log`, `docs/logs/junit/`) |
 | Android Lint (`lintDebug`) | ✅ 0 erros; avisos tratados ou justificados (seção 6) |

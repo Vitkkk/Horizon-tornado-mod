@@ -311,6 +311,7 @@ private fun MessageItem(
             val label = if (isUser) "Você" else buildString {
                 append(model.ifBlank { "CAL" })
                 stats?.get("tps")?.let { append(" · ").append(it.replace('.', ',')).append(" tok/s") }
+                if (stats?.get("stop") == "MAX_TOKENS") append(" · cortada no limite de tokens")
                 when (m.status) {
                     MessageStatus.CANCELLED -> append(" · interrompida")
                     MessageStatus.INTERRUPTED -> append(" · incompleta (app encerrado)")

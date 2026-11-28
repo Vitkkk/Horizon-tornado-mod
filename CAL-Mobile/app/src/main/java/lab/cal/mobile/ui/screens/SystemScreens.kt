@@ -45,6 +45,7 @@ fun DiagnosticsScreen(vm: CalViewModel, snack: SnackbarHostState, onBack: () -> 
     val latest by vm.latestUsage.collectAsState()
     val imported by vm.importedModels.collectAsState()
     val settings by vm.settings.collectAsState()
+    val ending by vm.lastEnding.collectAsState()
     var sysInfo by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { while (true) { vm.refreshDevice(); delay(2000) } }
     CalScreen("Diagnóstico", snack, onBack) {
@@ -81,6 +82,22 @@ fun DiagnosticsScreen(vm: CalViewModel, snack: SnackbarHostState, onBack: () -> 
                 val a = vm.assess(e05, settings.contextSize)
                 Stat("CAL 0.5 com ctx ${fmtInt(settings.contextSize)} (estimativa)", "~${mb(a.estimate.totalBytes)} de ${mb(a.availableBytes)} livres",
                     if (a.estimate.totalBytes > a.availableBytes * 0.6) CalColors.Warning else CalColors.Ink)
+            }
+        }
+        Section("Fim da última resposta", "Como a geração terminou e os últimos tokens, com os especiais visíveis como ⟨id texto⟩") {
+            val e = ending
+            if (e == null) Text("Ainda não houve geração nesta sessão.", color = CalColors.Muted) else {
+                Stat("Motivo", when (e.stopReason) {
+                    lab.cal.mobile.inference.StopReason.END_OF_TURN -> "token de fim de turno"
+                    lab.cal.mobile.inference.StopReason.STOP_STRING -> "palavra de parada no texto"
+                    lab.cal.mobile.inference.StopReason.MAX_TOKENS -> "limite de tokens da resposta"
+                    lab.cal.mobile.inference.StopReason.CONTEXT_FULL -> "contexto cheio"
+                    lab.cal.mobile.inference.StopReason.CANCELLED -> "interrompida"
+                    lab.cal.mobile.inference.StopReason.ERROR -> "erro"
+                }, if (e.stopReason == lab.cal.mobile.inference.StopReason.MAX_TOKENS) CalColors.Warning else CalColors.Ink)
+                Stat("Tokens gerados", fmtInt(e.generatedTokens))
+                Text(e.tail.ifEmpty { "(vazio)" }, color = CalColors.Muted, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
             }
         }
         Section("llama.cpp") {

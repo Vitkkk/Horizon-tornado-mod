@@ -80,6 +80,15 @@ class NativeInferenceHostTest {
         assertTrue(text.isNotBlank())
         assertTrue(fin.tokensPerSecond > 0)
         assertTrue(fin.ttftMs > 0)
+        // a resposta terminou pelo token de fim de turno, registrado no fim da geração
+        assertEquals(StopReason.END_OF_TURN, fin.stopReason)
+        val ending = backend.lastEnding.value!!
+        println("fim da resposta: ${ending.tail}")
+        assertTrue(ending.tail.endsWith("⟨151645 <|im_end|>⟩"))
+
+        // prompt de sistema vazio = sem turno de sistema
+        val noSys = backend.formatPrompt(listOf(ChatTurn(Role.SYSTEM, ""), ChatTurn(Role.USER, "Oi")))
+        assertTrue(noSys, noSys.startsWith("<|im_start|>user\nOi<|im_end|>"))
 
         // segundo turno: prefixo do KV cache reaproveitado
         val turns2 = turns + ChatTurn(Role.ASSISTANT, text) + ChatTurn(Role.USER, "E da Itália?")

@@ -29,6 +29,10 @@ class LlamaBackend(
     private val _state = MutableStateFlow<BackendState>(BackendState.Unloaded)
     override val state: StateFlow<BackendState> = _state.asStateFlow()
 
+    private val _lastEnding = MutableStateFlow<GenerationEnding?>(null)
+    /** Como terminou a última geração (motivo + últimos tokens com os especiais visíveis). */
+    val lastEnding: StateFlow<GenerationEnding?> = _lastEnding.asStateFlow()
+
     private var model = 0L
     private var session = 0L
     private var info = LoadedModelInfo()
@@ -90,8 +94,10 @@ class LlamaBackend(
     }
 
     private fun format(turns: List<ChatTurn>, addGenerationPrompt: Boolean): String {
-        val roles = turns.map { it.role.wire }.toTypedArray()
-        val contents = turns.map { t ->
+        // prompt de sistema vazio = sem turno de sistema (mesmo formato de apps que não enviam um)
+        val kept = turns.filterNot { it.role == Role.SYSTEM && it.toPlainText(caps).isBlank() }
+        val roles = kept.map { it.role.wire }.toTypedArray()
+        val contents = kept.map { t ->
             val txt = t.toPlainText(caps)
             if (t.role == Role.USER) sanitizeUserText(txt) else txt
         }.toTypedArray()
@@ -131,7 +137,7 @@ class LlamaBackend(
             var generated = 0
             var ttft = -1L
             var stop = StopReason.MAX_TOKENS
-            val text = StringBuilder()
+            val filter = StopStringFilter(STOP_STRINGS)
             while (generated < request.maxNewTokens) {
                 if (cancelRequested || !currentCoroutineContext().isActive) {
                     stop = StopReason.CANCELLED
@@ -149,16 +155,15 @@ class LlamaBackend(
                 }
                 generated++
                 if (ttft < 0) ttft = (System.nanoTime() - t0) / 1_000_000
-                text.append(piece)
-                val cut = STOP_STRINGS.mapNotNull { s -> text.indexOf(s).takeIf { it >= 0 } }.minOrNull()
-                if (cut != null) {
-                    val already = text.length - piece.length
-                    if (cut > already) emit(GenerationEvent.Token(text.substring(already, cut)))
+                val visible = filter.push(piece)
+                if (visible.isNotEmpty()) emit(GenerationEvent.Token(visible))
+                if (filter.stopped) {
                     stop = StopReason.STOP_STRING
                     break
                 }
-                if (piece.isNotEmpty()) emit(GenerationEvent.Token(piece))
             }
+            filter.flush().takeIf { it.isNotEmpty() }?.let { emit(GenerationEvent.Token(it)) }
+            _lastEnding.value = GenerationEnding(stop, generated, LlamaNative.debugTail(session))
             val t1 = System.nanoTime()
             val genSeconds = (t1 - tPrompt) / 1e9
             emit(GenerationEvent.Finished(GenerationStats(

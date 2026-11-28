@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lab.cal.mobile.ChatPersistenceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-27T18:49:02.756Z" hostname="vm" time="5.237">
+<testsuite name="lab.cal.mobile.ChatPersistenceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T15:30:34.901Z" hostname="vm" time="5.201">
   <properties/>
-  <testcase name="memoriesGoToSystemPrompt" classname="lab.cal.mobile.ChatPersistenceTest" time="4.502"/>
-  <testcase name="sendCreatesConversationAndSurvivesReopen" classname="lab.cal.mobile.ChatPersistenceTest" time="0.127"/>
-  <testcase name="regenerateAndEditLastUser" classname="lab.cal.mobile.ChatPersistenceTest" time="0.115"/>
-  <testcase name="truncationIsAnnouncedNotSilent" classname="lab.cal.mobile.ChatPersistenceTest" time="0.21"/>
-  <testcase name="recoversInterruptedGeneration" classname="lab.cal.mobile.ChatPersistenceTest" time="0.066"/>
-  <testcase name="budgetBlocksAndCaps" classname="lab.cal.mobile.ChatPersistenceTest" time="0.118"/>
-  <testcase name="separateConversationsSearchRenameDelete" classname="lab.cal.mobile.ChatPersistenceTest" time="0.096"/>
+  <testcase name="memoriesGoToSystemPrompt" classname="lab.cal.mobile.ChatPersistenceTest" time="4.425"/>
+  <testcase name="sendCreatesConversationAndSurvivesReopen" classname="lab.cal.mobile.ChatPersistenceTest" time="0.17"/>
+  <testcase name="regenerateAndEditLastUser" classname="lab.cal.mobile.ChatPersistenceTest" time="0.132"/>
+  <testcase name="truncationIsAnnouncedNotSilent" classname="lab.cal.mobile.ChatPersistenceTest" time="0.201"/>
+  <testcase name="recoversInterruptedGeneration" classname="lab.cal.mobile.ChatPersistenceTest" time="0.059"/>
+  <testcase name="budgetBlocksAndCaps" classname="lab.cal.mobile.ChatPersistenceTest" time="0.099"/>
+  <testcase name="separateConversationsSearchRenameDelete" classname="lab.cal.mobile.ChatPersistenceTest" time="0.114"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

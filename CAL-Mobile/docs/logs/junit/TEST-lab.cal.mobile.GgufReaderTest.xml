@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lab.cal.mobile.GgufReaderTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-27T18:49:08.595Z" hostname="vm" time="0.194">
+<testsuite name="lab.cal.mobile.GgufReaderTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T15:30:40.661Z" hostname="vm" time="0.128">
   <properties/>
-  <testcase name="readsRealGgufWhenAvailable" classname="lab.cal.mobile.GgufReaderTest" time="0.16"/>
-  <testcase name="rejectsUnsupportedVersion" classname="lab.cal.mobile.GgufReaderTest" time="0.015"/>
-  <testcase name="detectsTruncatedData" classname="lab.cal.mobile.GgufReaderTest" time="0.005"/>
-  <testcase name="readsSyntheticQwen3" classname="lab.cal.mobile.GgufReaderTest" time="0.011"/>
-  <testcase name="rejectsBadMagic" classname="lab.cal.mobile.GgufReaderTest" time="0.0"/>
-  <testcase name="detectsTruncatedHeader" classname="lab.cal.mobile.GgufReaderTest" time="0.001"/>
+  <testcase name="readsRealGgufWhenAvailable" classname="lab.cal.mobile.GgufReaderTest" time="0.104"/>
+  <testcase name="rejectsUnsupportedVersion" classname="lab.cal.mobile.GgufReaderTest" time="0.009"/>
+  <testcase name="detectsTruncatedData" classname="lab.cal.mobile.GgufReaderTest" time="0.004"/>
+  <testcase name="readsSyntheticQwen3" classname="lab.cal.mobile.GgufReaderTest" time="0.009"/>
+  <testcase name="rejectsBadMagic" classname="lab.cal.mobile.GgufReaderTest" time="0.001"/>
+  <testcase name="detectsTruncatedHeader" classname="lab.cal.mobile.GgufReaderTest" time="0.0"/>
   <system-out><![CDATA[GGUF real: Qwen3-0.6B-Q4_K_M.gguf arch=qwen3 quant=Q4_K_M params=751632384 ctx=40960 vocab=151936 kv/token=114688 expected=484219840 size=484219840
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>

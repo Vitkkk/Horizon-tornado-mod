@@ -49,6 +49,8 @@ object LlamaNative {
     @JvmStatic external fun prefill(session: Long, prompt: String): Int
     @JvmStatic external fun nextToken(session: Long): String?
     @JvmStatic external fun stopReason(session: Long): Int
+    /** Últimos tokens gerados, com os especiais visíveis (⟨id texto⟩), para depurar o fim da resposta. */
+    @JvmStatic external fun debugTail(session: Long): String
     @JvmStatic external fun tokensInContext(session: Long): Int
     @JvmStatic external fun reusedTokens(session: Long): Int
     @JvmStatic external fun contextSize(session: Long): Int

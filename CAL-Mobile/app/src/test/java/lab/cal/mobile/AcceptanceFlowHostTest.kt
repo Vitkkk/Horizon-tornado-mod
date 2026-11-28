@@ -168,6 +168,8 @@ class AcceptanceFlowHostTest {
         waitFor("diagnóstico") { vm.device.value != null }
         compose.onNodeWithText("RAM total").assertExists()
         compose.onNodeWithText("Memória estimada do modelo (estimativa)").assertExists()
+        compose.onNodeWithText("Fim da última resposta").assertExists()
+        assertTrue(compose.onAllNodesWithText("interrompida").fetchSemanticsNodes().isNotEmpty())
         Shots.save(compose, compose.activity, "05b_diagnostico")
         compose.onNodeWithContentDescription("Voltar").performClick()
 

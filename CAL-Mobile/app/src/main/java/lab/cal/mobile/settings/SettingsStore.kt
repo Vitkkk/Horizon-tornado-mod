@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import lab.cal.mobile.inference.SamplingParams
 
-private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "cal_settings")
+internal val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "cal_settings")
 
 const val DEFAULT_SYSTEM_PROMPT =
     "Você é o CAL, assistente do laboratório CAL (Coding Agents Locally). Responda em português, " +
@@ -59,6 +59,13 @@ class SettingsStore(private val context: Context) {
         val tb = longPreferencesKey("total_budget")
         val model = stringPreferencesKey("selected_model")
         val effort = stringPreferencesKey("effort")
+        val version = intPreferencesKey("settings_version")
+    }
+
+    private companion object {
+        /** 2: penalidade de repetição padrão passou de 1,1 para 1,0. */
+        const val VERSION = 2
+        const val OLD_DEFAULT_REPEAT = 1.1f
     }
 
     val flow: Flow<AppSettings> = context.dataStore.data.map { p ->
@@ -69,7 +76,10 @@ class SettingsStore(private val context: Context) {
                 topK = p[K.topK] ?: d.sampling.topK,
                 topP = p[K.topP] ?: d.sampling.topP,
                 minP = p[K.minP] ?: d.sampling.minP,
-                repeatPenalty = p[K.rep] ?: d.sampling.repeatPenalty,
+                // ajustes gravados antes da versão 2 com o padrão antigo (1,1) passam ao novo padrão;
+                // um valor escolhido pelo usuário é mantido
+                repeatPenalty = p[K.rep]?.takeUnless { (p[K.version] ?: 1) < VERSION && it == OLD_DEFAULT_REPEAT }
+                    ?: d.sampling.repeatPenalty,
                 repeatLastN = p[K.repN] ?: d.sampling.repeatLastN,
             ),
             maxNewTokens = p[K.maxNew] ?: d.maxNewTokens,
@@ -109,6 +119,7 @@ class SettingsStore(private val context: Context) {
             p[K.tb] = n.totalBudget.tokens.coerceAtLeast(1)
             p[K.model] = n.selectedModelId
             p[K.effort] = n.effort
+            p[K.version] = VERSION
         }
     }
 

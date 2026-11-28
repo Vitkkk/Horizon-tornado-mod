@@ -1,0 +1,198 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:configureCMakeRelease[arm64-v8a]
+> Task :app:kspDebugKotlin
+> Task :app:buildCMakeRelease[arm64-v8a]
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :app:processDebugUnitTestManifest UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig UP-TO-DATE
+> Task :app:mergeDebugNativeLibs
+> Task :app:stripDebugDebugSymbols
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugJavaResource UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleDebug
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+AcceptanceFlowHostTest > installOpenImportAskNewChatReopenSwitchToBorn STANDARD_OUT
+    captura: 01_inicio.png 1233x2700
+    importado: Qwen3 0.6B arch=qwen3 quant=Q4_K_M bytes=484219840
+    captura: 02_modelos_importado.png 1233x2700
+
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+[CAL I] sessão criada: n_ctx=4096 threads=2
+
+> Task :app:testDebugUnitTest
+    pergunta: Em uma frase curta: por que o céu parece azul durante o dia?
+    resposta (cal-0.5): Porque a luz solar entra através do céu, refletindo a luz azul do Sol.
+    stats: {"prompt":79,"reused":0,"generated":21,"ttft_ms":320,"total_ms":1066,"tps":26.57,"ctx":100,"ctx_size":4096,"stop":"END_OF_TURN"}
+    rótulo: CAL 0.5 · 26,57 tok/sPorque a luz solar entra através do céu, refletindo a luz azul do Sol. | medidor: Contexto: 100 / 4.096 tokens
+    captura: 03_resposta_real.png 1233x2700
+    interrompida: {"prompt":132,"reused":75,"generated":10,"ttft_ms":232,"total_ms":530,"tps":30.23,"ctx":142,"ctx_size":4096,"stop":"CANCELLED"} :: A história da computação é uma jornada cont
+    captura: 04_interrompida.png 1233x2700
+    uso: entrada=132 gerados=10 tok/s=30.225173096468247 ttft=232ms contexto=142/4096
+    captura: 05_cal_usage.png 1233x2700
+    captura: 05b_diagnostico.png 1233x2700
+    captura: 06_gaveta_conversas.png 1233x2700
+    captura: 07_born.png 1233x2700
+    modelo descarregado; estado=Unloaded
+
+AcceptanceFlowHostTest > installOpenImportAskNewChatReopenSwitchToBorn PASSED
+
+BudgetAndMiscTest > parsesNativeModelInfo PASSED
+
+BudgetAndMiscTest > userTextCannotInjectControlTokens PASSED
+
+BudgetAndMiscTest > attachmentRejectsBinaryAndTruncates PASSED
+
+BudgetAndMiscTest > textModelRefusesImages PASSED
+
+BudgetAndMiscTest > memoryEstimateAndSuggestion PASSED
+
+BudgetAndMiscTest > budgetsCapAndBlock PASSED
+
+ChatPersistenceTest > memoriesGoToSystemPrompt PASSED
+
+ChatPersistenceTest > sendCreatesConversationAndSurvivesReopen PASSED
+
+ChatPersistenceTest > regenerateAndEditLastUser PASSED
+
+ChatPersistenceTest > truncationIsAnnouncedNotSilent PASSED
+
+ChatPersistenceTest > recoversInterruptedGeneration PASSED
+
+ChatPersistenceTest > budgetBlocksAndCaps PASSED
+
+ChatPersistenceTest > separateConversationsSearchRenameDelete PASSED
+
+GgufReaderTest > readsRealGgufWhenAvailable STANDARD_OUT
+    GGUF real: Qwen3-0.6B-Q4_K_M.gguf arch=qwen3 quant=Q4_K_M params=751632384 ctx=40960 vocab=151936 kv/token=114688 expected=484219840 size=484219840
+
+GgufReaderTest > readsRealGgufWhenAvailable PASSED
+
+GgufReaderTest > rejectsUnsupportedVersion PASSED
+
+GgufReaderTest > detectsTruncatedData PASSED
+
+GgufReaderTest > readsSyntheticQwen3 PASSED
+
+GgufReaderTest > rejectsBadMagic PASSED
+
+GgufReaderTest > detectsTruncatedHeader PASSED
+
+gguf_init_from_reader: invalid magic characters: '??>]', expected 'GGUF'
+llama_model_load: error loading model: llama_model_loader: failed to load model from /tmp/invalido12473626286625585303.gguf
+llama_model_load_from_file_impl: failed to load model
+[CAL E] llama.cpp recusou o arquivo (GGUF inválido, corrompido ou arquitetura não suportada)
+[CAL E] arquivo de modelo inacessível: /caminho/inexistente.gguf
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+[CAL I] sessão criada: n_ctx=1024 threads=4
+
+> Task :app:testDebugUnitTest
+
+NativeInferenceHostTest > invalidGgufIsRejectedCleanly STANDARD_OUT
+    GGUF inválido -> erro: llama.cpp recusou o arquivo (GGUF inválido, corrompido ou arquitetura não suportada)
+
+NativeInferenceHostTest > invalidGgufIsRejectedCleanly PASSED
+
+NativeInferenceHostTest > otherGgufsLoadAndGenerate STANDARD_OUT
+    CAL-0.5-Q4_K_M.gguf: qwen3 1.7B Q4_K - Medium -> 24 tokens a 17.4 tok/s: .fillText: Um **algoritmo** é um conjunto de instruções passo-a-passo para resolver um problema
+
+NativeInferenceHostTest > otherGgufsLoadAndGenerate PASSED
+
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+[CAL I] sessão criada: n_ctx=2048 threads=4
+
+> Task :app:testDebugUnitTest
+
+NativeInferenceHostTest > loadTokenizeFormatStreamCancelReuseUnload STANDARD_OUT
+    modelo: qwen3 0.6B Q4_K - Medium arch=qwen3 params=751632384 ctx=2048 template=true load=334ms
+    tokens da frase: 13
+    prompt formatado:
+    <|im_start|>system
+    Responda em português, em uma frase.<|im_end|>
+    <|im_start|>user
+    Qual é a capital da França?<|im_end|>
+    <|im_start|>assistant
+    <think>
+
+    </think>
+
+
+    resposta: A capital da França é Paris.
+    stats: GenerationStats(promptTokens=37, reusedTokens=0, generatedTokens=8, ttftMs=193, totalMs=553, tokensPerSecond=19.2515902884448, contextUsed=45, contextSize=2048, stopReason=END_OF_TURN)
+    fim da resposta: A capital da França é Paris.⟨151645 <|im_end|>⟩
+    turno 2: prompt=61 reaproveitados=33 resposta=A capital da Itália é Roma.
+
+NativeInferenceHostTest > loadTokenizeFormatStreamCancelReuseUnload PASSED
+
+PromptBuilderTest > dropsOldestPairsAndReportsThem PASSED
+
+PromptBuilderTest > keepsEverythingWhenItFits PASSED
+
+PromptBuilderTest > disabledMemoryIsNotSent PASSED
+
+PromptBuilderTest > memoriesRespectBudgetAndAreReported PASSED
+
+PromptBuilderTest > tooLongSingleMessageThrows PASSED
+
+SettingsMigrationTest > oldDefaultRepeatPenaltyMovesToNewDefaultButUserChoicesStay PASSED
+
+StopStringFilterTest > stopInsideOnePiece PASSED
+
+StopStringFilterTest > falseAlarmIsReleased PASSED
+
+StopStringFilterTest > stopWrittenAsTextInPiecesIsCutAndNeverShown PASSED
+
+BUILD SUCCESSFUL in 2m 9s
+52 actionable tasks: 14 executed, 38 up-to-date

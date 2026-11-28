@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="lab.cal.mobile.SettingsMigrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-28T15:30:47.182Z" hostname="vm" time="2.445">
+  <properties/>
+  <testcase name="oldDefaultRepeatPenaltyMovesToNewDefaultButUserChoicesStay" classname="lab.cal.mobile.SettingsMigrationTest" time="2.445"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
