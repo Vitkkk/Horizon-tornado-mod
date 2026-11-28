@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import lab.cal.mobile.CalApplication
 import lab.cal.mobile.chat.MemoryItem
 import lab.cal.mobile.chat.PromptBuilder
+import lab.cal.mobile.chat.SendOptions
 import lab.cal.mobile.chat.TextAttachments
 import lab.cal.mobile.diagnostics.DeviceSnapshot
 import lab.cal.mobile.inference.BackendState
@@ -178,6 +179,16 @@ class CalViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Ferramentas ligadas nos botões do compositor e suportadas pelo modelo escolhido. */
+    private fun options(): SendOptions {
+        val s = settings.value
+        val caps = modelOptions.value.firstOrNull { it.id == s.selectedModelId }?.capabilities
+        return SendOptions(web = s.webEnabled && caps?.webSearch == true, agent = s.agentEnabled && caps?.codeAgent == true)
+    }
+
+    fun toggleWeb() = updateSettings { it.copy(webEnabled = !it.webEnabled) }
+    fun toggleAgent() = updateSettings { it.copy(agentEnabled = !it.agentEnabled) }
+
     fun send(text: String) {
         val trimmed = text.trim()
         val att = pendingAttachment.value
@@ -186,7 +197,7 @@ class CalViewModel(app: Application) : AndroidViewModel(app) {
         genJob = scope.launch {
             ensureModel({
                 pendingAttachment.value = null
-                val cid = c.chat.send(currentConversation.value, trimmed, att, settings.value.selectedModelId, c.settings.current())
+                val cid = c.chat.send(currentConversation.value, trimmed, att, settings.value.selectedModelId, c.settings.current(), options())
                 currentConversation.value = cid
                 refreshContextEstimate()
             })
@@ -198,13 +209,13 @@ class CalViewModel(app: Application) : AndroidViewModel(app) {
     fun regenerate() {
         val cid = currentConversation.value ?: return
         if (genJob?.isActive == true) return
-        genJob = scope.launch { ensureModel({ c.chat.regenerate(cid, settings.value.selectedModelId, c.settings.current()) }) }
+        genJob = scope.launch { ensureModel({ c.chat.regenerate(cid, settings.value.selectedModelId, c.settings.current(), options()) }) }
     }
 
     fun editLast(newText: String) {
         val cid = currentConversation.value ?: return
         if (genJob?.isActive == true || newText.isBlank()) return
-        genJob = scope.launch { ensureModel({ c.chat.editLastUser(cid, newText.trim(), settings.value.selectedModelId, c.settings.current()) }) }
+        genJob = scope.launch { ensureModel({ c.chat.editLastUser(cid, newText.trim(), settings.value.selectedModelId, c.settings.current(), options()) }) }
     }
 
     /** Tokens que a conversa atual ocuparia no contexto (tokenizador real do modelo carregado). */

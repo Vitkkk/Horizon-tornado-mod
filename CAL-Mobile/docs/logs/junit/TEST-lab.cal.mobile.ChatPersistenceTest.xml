@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lab.cal.mobile.ChatPersistenceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T15:30:34.901Z" hostname="vm" time="5.201">
+<testsuite name="lab.cal.mobile.ChatPersistenceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:51:49.595Z" hostname="vm" time="4.219">
   <properties/>
-  <testcase name="memoriesGoToSystemPrompt" classname="lab.cal.mobile.ChatPersistenceTest" time="4.425"/>
-  <testcase name="sendCreatesConversationAndSurvivesReopen" classname="lab.cal.mobile.ChatPersistenceTest" time="0.17"/>
-  <testcase name="regenerateAndEditLastUser" classname="lab.cal.mobile.ChatPersistenceTest" time="0.132"/>
-  <testcase name="truncationIsAnnouncedNotSilent" classname="lab.cal.mobile.ChatPersistenceTest" time="0.201"/>
-  <testcase name="recoversInterruptedGeneration" classname="lab.cal.mobile.ChatPersistenceTest" time="0.059"/>
-  <testcase name="budgetBlocksAndCaps" classname="lab.cal.mobile.ChatPersistenceTest" time="0.099"/>
-  <testcase name="separateConversationsSearchRenameDelete" classname="lab.cal.mobile.ChatPersistenceTest" time="0.114"/>
+  <testcase name="memoriesGoToSystemPrompt" classname="lab.cal.mobile.ChatPersistenceTest" time="3.694"/>
+  <testcase name="sendCreatesConversationAndSurvivesReopen" classname="lab.cal.mobile.ChatPersistenceTest" time="0.095"/>
+  <testcase name="regenerateAndEditLastUser" classname="lab.cal.mobile.ChatPersistenceTest" time="0.071"/>
+  <testcase name="truncationIsAnnouncedNotSilent" classname="lab.cal.mobile.ChatPersistenceTest" time="0.117"/>
+  <testcase name="recoversInterruptedGeneration" classname="lab.cal.mobile.ChatPersistenceTest" time="0.052"/>
+  <testcase name="budgetBlocksAndCaps" classname="lab.cal.mobile.ChatPersistenceTest" time="0.092"/>
+  <testcase name="separateConversationsSearchRenameDelete" classname="lab.cal.mobile.ChatPersistenceTest" time="0.094"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

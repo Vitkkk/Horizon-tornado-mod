@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Nenhuma permissão: sem INTERNET (inferência e WebView 100% offline), sem acesso amplo ao
-         armazenamento (arquivos entram só pelo seletor do sistema / Storage Access Framework). -->
+    <!-- INTERNET existe só para a busca na web, que fica DESLIGADA até o usuário tocar no botão 🌐
+         de uma mensagem; mesmo ligada, só a consulta e as páginas das fontes trafegam (a conversa e a
+         inferência continuam no aparelho). Sem acesso amplo ao armazenamento: arquivos entram só pelo
+         seletor do sistema (Storage Access Framework). Tráfego HTTP sem TLS continua bloqueado (padrão). -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:name=".CalApplication"
         android:allowBackup="false"

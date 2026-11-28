@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="lab.cal.mobile.WebLogicTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:52:37.918Z" hostname="vm" time="0.214">
+  <properties/>
+  <testcase name="wikipediaBraveAndSearxngParsers" classname="lab.cal.mobile.WebLogicTest" time="0.062"/>
+  <testcase name="promptBlockNumbersSourcesAndMarksThemAsData" classname="lab.cal.mobile.WebLogicTest" time="0.014"/>
+  <testcase name="pageReaderExtractsArticleTextFromRealGovPage" classname="lab.cal.mobile.WebLogicTest" time="0.074"/>
+  <testcase name="duckDuckGoParserSkipsAdsAndDecodesRedirects" classname="lab.cal.mobile.WebLogicTest" time="0.005"/>
+  <testcase name="trustRanksOfficialAboveGeneralAboveSocial" classname="lab.cal.mobile.WebLogicTest" time="0.002"/>
+  <testcase name="rankingPutsTrustedFirstDropsWeakAndDuplicates" classname="lab.cal.mobile.WebLogicTest" time="0.01"/>
+  <testcase name="localAddressesAreBlocked" classname="lab.cal.mobile.WebLogicTest" time="0.041"/>
+  <testcase name="injectionSentencesAreRemovedFromExcerpts" classname="lab.cal.mobile.WebLogicTest" time="0.004"/>
+  <testcase name="queryStripsRequestWords" classname="lab.cal.mobile.WebLogicTest" time="0.001"/>
+  <system-out><![CDATA[gov.br extraído (1167 chars): A dengue faz parte de um grupo de doenças denominadas arboviroses, que se caracterizam por serem causadas por vírus transmitidos por vetores artrópodes. No Brasil, o vetor da dengue é a fêmea do mosquito Aedes aegypti (significa "odioso do Egito"). Os vírus dengue (DENV) estão classificados cientifi
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

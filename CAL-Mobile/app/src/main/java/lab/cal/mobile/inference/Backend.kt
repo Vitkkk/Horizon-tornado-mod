@@ -13,9 +13,11 @@ data class ModelCapabilities(
     val reasoningEffort: Boolean = false,
     val tokenAccounting: Boolean = true,
     val runsInWebView: Boolean = false,
+    val webSearch: Boolean = false,       // pode receber trechos de busca na web no prompt
+    val codeAgent: Boolean = false,       // modo agente (escrever, executar e corrigir código)
 ) {
     companion object {
-        val TEXT_ONLY = ModelCapabilities()
+        val TEXT_ONLY = ModelCapabilities(webSearch = true, codeAgent = true)
         val WEBVIEW_EXPERIMENT = ModelCapabilities(textFiles = false, tokenAccounting = false, runsInWebView = true)
         val NONE = ModelCapabilities(text = false, textFiles = false, tokenAccounting = false)
     }

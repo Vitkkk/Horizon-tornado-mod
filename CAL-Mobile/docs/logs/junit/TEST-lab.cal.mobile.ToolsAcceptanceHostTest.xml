@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="lab.cal.mobile.ToolsAcceptanceHostTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:52:14.242Z" hostname="vm" time="23.165">
+  <properties/>
+  <testcase name="agentCodeBoxAndWebSourcesThroughTheUi" classname="lab.cal.mobile.ToolsAcceptanceHostTest" time="23.165"/>
+  <system-out><![CDATA[captura: 09_botoes_web_agente.png 1233x2700
+fases do agente vistas na tela: [agente: escrevendo código e testes, agente: executando os testes (tentativa 1 de 3)]
+resposta do agente:
+```javascript
+function somaPares(lista) {
+  let soma = 0;
+  for (let num of lista) {
+    if (num % 2 === 0) {
+      soma += num;
+    }
+  }
+  return soma;
+}
+```
+
+O código faz a soma dos números pares de uma lista fornecida. Para testar, use os seguintes valores pequenos:
+
+```javascript
+test("somaPares([2, 4, 6, 8, 10])", () => assertEqual(somaPares([2, 4, 6, 8, 10]), 30));
+test("somaPares([1, 3, 5, 7, 9])", () => assertEqual(somaPares([1, 3, 5, 7, 9]), 0));
+```
+
+---
+✅ **Testado automaticamente:** 2 de 2 testes passaram na tentativa 1 de 3 (JavaScript, sandbox isolada).
+captura: 10_agente_codigo.png 1233x2700
+captura: 11_agente_etapas.png 1233x2700
+resposta com web: A prevenção da dengue, conforme mencionado nas fontes, é eliminar água parada em vasos, pneus e calhas. Isso é uma forma eficaz de evitar a reprodução do mosquito transmissor. Para mais informações, consulte as fontes fornecidas.
+fontes: [{"n":1,"title":"Dengue — Ministério","url":"https://www.dengue.exemplo-inexistente.gov.br/a","domain":"dengue.exemplo-inexistente.gov.br","trust":"HIGH","published":null},{"n":2,"title":"Artigo local","url":"http://127.0.0.1:33127/artigo","domain":"127.0.0.1","trust":"MEDIUM","published":null}]
+captura: 12_web_fontes.png 1233x2700
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

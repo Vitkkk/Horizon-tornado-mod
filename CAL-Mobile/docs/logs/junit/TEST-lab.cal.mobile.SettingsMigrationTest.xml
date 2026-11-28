@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lab.cal.mobile.SettingsMigrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-28T15:30:47.182Z" hostname="vm" time="2.445">
+<testsuite name="lab.cal.mobile.SettingsMigrationTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:52:10.057Z" hostname="vm" time="2.732">
   <properties/>
-  <testcase name="oldDefaultRepeatPenaltyMovesToNewDefaultButUserChoicesStay" classname="lab.cal.mobile.SettingsMigrationTest" time="2.445"/>
+  <testcase name="oldDefaultRepeatPenaltyMovesToNewDefaultButUserChoicesStay" classname="lab.cal.mobile.SettingsMigrationTest" time="2.63"/>
+  <testcase name="concurrentTogglesDoNotOverwriteEachOther" classname="lab.cal.mobile.SettingsMigrationTest" time="0.102"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

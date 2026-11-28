@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
+import androidx.compose.ui.unit.dp
+import androidx.compose.material3.RadioButton
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -123,11 +126,54 @@ fun SettingsScreen(vm: CalViewModel, snack: SnackbarHostState, onBack: () -> Uni
             SliderRow("Contexto (tokens)", s.contextSize.toFloat(), 512f..16384f, "%.0f") { v -> vm.updateSettings { it.copy(contextSize = (v / 256).roundToInt() * 256) } }
             SliderRow("Threads (0 = automático)", s.threads.toFloat(), 0f..8f, "%.0f") { v -> vm.updateSettings { it.copy(threads = v.roundToInt()) } }
         }
+        Section("Busca na web", "Só funciona nas mensagens com o botão Web ligado. Só a consulta e as páginas das fontes trafegam; " +
+            "a conversa nunca sai do aparelho.") {
+            listOf(
+                "ddg" to "DuckDuckGo (sem chave)",
+                "brave" to "Brave Search API (sua chave)",
+                "searxng" to "SearXNG (sua instância)",
+            ).forEach { (id, label) ->
+                Row(Modifier.fillMaxWidth().clickable { vm.updateSettings { it.copy(webProvider = id) } }, verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(selected = s.webProvider == id, onClick = { vm.updateSettings { it.copy(webProvider = id) } })
+                    Text(label)
+                }
+            }
+            if (s.webProvider == "brave") {
+                var key by remember(s.braveKey) { mutableStateOf(s.braveKey) }
+                OutlinedTextField(key, { key = it; vm.updateSettings { st -> st.copy(braveKey = it.trim()) } }, Modifier.fillMaxWidth(),
+                    label = { Text("Chave da Brave Search API") }, singleLine = true,
+                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation())
+            }
+            if (s.webProvider == "searxng") {
+                var url by remember(s.searxngUrl) { mutableStateOf(s.searxngUrl) }
+                OutlinedTextField(url, { url = it; vm.updateSettings { st -> st.copy(searxngUrl = it.trim()) } }, Modifier.fillMaxWidth(),
+                    label = { Text("Endereço (https://…)") }, singleLine = true)
+            }
+            SwitchRow("Incluir Wikipedia como fonte complementar", s.webWikipedia) { v -> vm.updateSettings { it.copy(webWikipedia = v) } }
+            SwitchRow("Usar só fontes confiáveis (oficiais, acadêmicas, imprensa, documentação)", s.webTrustedOnly) { v ->
+                vm.updateSettings { it.copy(webTrustedOnly = v) } }
+            SliderRow("Fontes por resposta", s.webSources.toFloat(), 1f..5f, "%.0f") { v -> vm.updateSettings { it.copy(webSources = v.roundToInt()) } }
+            Text("Mesmo sem o filtro, fontes confiáveis vêm primeiro e redes sociais/fóruns abertos ficam por último.",
+                style = androidx.compose.material3.MaterialTheme.typography.bodySmall, color = CalColors.Muted)
+        }
+        Section("Modo agente (experimental)", "Com o botão Agente ligado, o modelo escreve código JavaScript com testes, o app executa " +
+            "numa sandbox isolada (processo separado, sem rede e sem arquivos), devolve os erros ao modelo e ele corrige antes de entregar. " +
+            "O controle de esforço define as tentativas: Baixo 1, Padrão 3, Alto 5. Outras linguagens são escritas, mas não executadas.") {
+            SliderRow("Tempo limite por execução (s)", s.agentTimeoutSec.toFloat(), 1f..15f, "%.0f") { v -> vm.updateSettings { it.copy(agentTimeoutSec = v.roundToInt()) } }
+        }
         Section("Prompt de sistema") {
             var sys by remember(s.systemPrompt) { mutableStateOf(s.systemPrompt) }
             OutlinedTextField(sys, { sys = it; vm.updateSettings { st -> st.copy(systemPrompt = it) } }, Modifier.fillMaxWidth(), minLines = 3)
         }
         TextButton({ vm.resetSettings() }) { Text("Restaurar padrões", color = CalColors.Danger) }
+    }
+}
+
+@Composable
+private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, Modifier.weight(1f).padding(end = 8.dp))
+        androidx.compose.material3.Switch(checked, onChange)
     }
 }
 

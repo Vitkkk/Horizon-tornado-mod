@@ -52,6 +52,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
@@ -161,7 +164,8 @@ fun ChatScreen(vm: CalViewModel, snack: SnackbarHostState, onMenu: () -> Unit, g
                         }
                     }
                 }
-                Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     var modelMenu by remember { mutableStateOf(false) }
                     Box {
                         AssistChip(onClick = { modelMenu = true }, label = { Text(option.title) }, trailingIcon = { Icon(Icons.Outlined.KeyboardArrowDown, null) })
@@ -179,8 +183,22 @@ fun ChatScreen(vm: CalViewModel, snack: SnackbarHostState, onMenu: () -> Unit, g
                             }
                         }
                     }
+                    val webOn = settings.webEnabled && option.capabilities.webSearch
+                    val agentOn = settings.agentEnabled && option.capabilities.codeAgent
+                    FilterChip(selected = webOn, onClick = { vm.toggleWeb() }, enabled = option.capabilities.webSearch,
+                        label = { Text("Web") }, leadingIcon = { Icon(Icons.Outlined.Public, "Busca na web", Modifier.size(16.dp)) })
+                    FilterChip(selected = agentOn, onClick = { vm.toggleAgent() }, enabled = option.capabilities.codeAgent,
+                        label = { Text("Agente") }, leadingIcon = { Icon(Icons.Outlined.Build, "Modo agente", Modifier.size(16.dp)) })
+                }
+                val agentOn = settings.agentEnabled && option.capabilities.codeAgent
+                Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Spacer(Modifier.weight(1f))
-                    EffortControl(enabled = option.capabilities.reasoningEffort, value = settings.effort) { v -> vm.updateSettings { it.copy(effort = v) } }
+                    EffortControl(enabled = option.capabilities.reasoningEffort || agentOn, value = settings.effort,
+                        note = when {
+                            agentOn -> "agente: até ${settings.agentAttempts()} tentativa(s) de corrigir o código"
+                            !option.capabilities.reasoningEffort -> "esforço: indisponível neste modelo"
+                            else -> null
+                        }) { v -> vm.updateSettings { it.copy(effort = v) } }
                 }
             }
         },
@@ -196,7 +214,7 @@ fun ChatScreen(vm: CalViewModel, snack: SnackbarHostState, onMenu: () -> Unit, g
             ContextMeter(
                 used = if (generating || stream.lastStats != null && stream.conversationId == currentId) stream.contextUsed else estimate,
                 size = loaded?.contextSize ?: settings.contextSize,
-                status = when (val b = backend) {
+                status = if (generating && stream.phase.isNotBlank()) stream.phase else when (val b = backend) {
                     is BackendState.Loading -> "carregando ${option.title}…"
                     is BackendState.Failed -> "falha: ${b.message}"
                     is BackendState.Generating -> stream.phase
@@ -273,7 +291,7 @@ private fun ContextMeter(used: Int?, size: Int, status: String) {
 }
 
 @Composable
-private fun EffortControl(enabled: Boolean, value: String, onChange: (String) -> Unit) {
+private fun EffortControl(enabled: Boolean, value: String, note: String?, onChange: (String) -> Unit) {
     val opts = listOf("baixo" to "Baixo", "padrao" to "Padrão", "alto" to "Alto")
     Column(horizontalAlignment = Alignment.End) {
         SingleChoiceSegmentedButtonRow {
@@ -282,7 +300,7 @@ private fun EffortControl(enabled: Boolean, value: String, onChange: (String) ->
                     shape = SegmentedButtonDefaults.itemShape(i, opts.size)) { Text(label, style = MaterialTheme.typography.labelMedium) }
             }
         }
-        if (!enabled) Text("esforço: indisponível neste modelo", style = MaterialTheme.typography.labelMedium, color = CalColors.Muted)
+        note?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = CalColors.Muted) }
     }
 }
 
@@ -327,7 +345,11 @@ private fun MessageItem(
                     m.attachmentName?.let { Text("📎 $it", style = MaterialTheme.typography.labelMedium, color = CalColors.Lilac) }
                 }
             } else {
-                Text(shown.ifEmpty { if (streaming) "…" else "" }, style = MaterialTheme.typography.bodyLarge, color = CalColors.Ink)
+                MarkdownContent(shown, streaming)
+                if (!streaming) {
+                    SourcesList(m.sourcesJson)
+                    AgentSteps(m.agentJson)
+                }
                 AnimatedVisibility(streaming, enter = fadeIn(), exit = fadeOut()) {
                     LinearProgressIndicator(Modifier.padding(top = 6.dp).size(width = 48.dp, height = 2.dp), color = CalColors.Lilac, trackColor = CalColors.Outline)
                 }

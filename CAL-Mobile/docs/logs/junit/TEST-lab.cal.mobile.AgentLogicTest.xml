@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="lab.cal.mobile.AgentLogicTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:51:05.077Z" hostname="vm" time="0.068">
+  <properties/>
+  <testcase name="picksJavaScriptBlockAndDescribesFailures" classname="lab.cal.mobile.AgentLogicTest" time="0.062"/>
+  <testcase name="languageDetection" classname="lab.cal.mobile.AgentLogicTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="lab.cal.mobile.ChatToolsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:51:54.654Z" hostname="vm" time="4.619">
+  <properties/>
+  <testcase name="webFailureIsAnnouncedAndAnswerStillComes" classname="lab.cal.mobile.ChatToolsTest" time="3.782"/>
+  <testcase name="agentModeRunsTestsFixesAndRecordsSteps" classname="lab.cal.mobile.ChatToolsTest" time="0.162"/>
+  <testcase name="webAnswerGetsSourcesInPromptAndOnMessage" classname="lab.cal.mobile.ChatToolsTest" time="0.594"/>
+  <testcase name="migrationFromVersion1KeepsConversations" classname="lab.cal.mobile.ChatToolsTest" time="0.081"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

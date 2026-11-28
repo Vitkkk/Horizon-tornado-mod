@@ -6,7 +6,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import lab.cal.mobile.agent.SandboxCodeRunner
 import lab.cal.mobile.chat.ChatController
+import lab.cal.mobile.web.HttpFetcher
+import lab.cal.mobile.web.WebSearch
 import lab.cal.mobile.diagnostics.DeviceMonitor
 import lab.cal.mobile.inference.LlamaBackend
 import lab.cal.mobile.models.ModelLibrary
@@ -25,7 +28,10 @@ class AppContainer(context: Context) {
     val library = ModelLibrary(db.models(), File(appContext.filesDir, "models"))
     val backend = LlamaBackend(appContext.applicationInfo.nativeLibraryDir)
     val models = ModelManager(backend) { monitor.availRam() }
-    val chat = ChatController(db, backend, sessionStart)
+    val chat = ChatController(db, backend, sessionStart).apply {
+        webSearch = WebSearch(HttpFetcher())
+        codeRunner = SandboxCodeRunner(appContext)
+    }
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     init {

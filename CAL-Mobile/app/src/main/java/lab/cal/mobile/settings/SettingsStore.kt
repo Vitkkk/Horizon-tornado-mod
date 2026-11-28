@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import lab.cal.mobile.inference.SamplingParams
+import lab.cal.mobile.web.WebConfig
 
 internal val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "cal_settings")
 
@@ -36,7 +37,23 @@ data class AppSettings(
     val totalBudget: Budget = Budget(false, 1_000_000),
     val selectedModelId: String = "cal-0.5",
     val effort: String = "padrao",
-)
+    // busca na web (desligada por padrão; só a consulta sai do aparelho)
+    val webEnabled: Boolean = false,
+    val webProvider: String = "ddg",
+    val braveKey: String = "",
+    val searxngUrl: String = "",
+    val webSources: Int = 3,
+    val webTrustedOnly: Boolean = false,
+    val webWikipedia: Boolean = true,
+    // modo agente de programação
+    val agentEnabled: Boolean = false,
+    val agentTimeoutSec: Int = 5,
+) {
+    fun webConfig() = WebConfig(webProvider, braveKey.trim(), searxngUrl.trim(), webSources, webTrustedOnly, webWikipedia)
+
+    /** No modo agente, o controle de esforço define quantas tentativas de corrigir o código o modelo tem. */
+    fun agentAttempts(): Int = when (effort) { "baixo" -> 1; "alto" -> 5; else -> 3 }
+}
 
 class SettingsStore(private val context: Context) {
     private object K {
@@ -60,6 +77,15 @@ class SettingsStore(private val context: Context) {
         val model = stringPreferencesKey("selected_model")
         val effort = stringPreferencesKey("effort")
         val version = intPreferencesKey("settings_version")
+        val webOn = booleanPreferencesKey("web_enabled")
+        val webProvider = stringPreferencesKey("web_provider")
+        val braveKey = stringPreferencesKey("brave_key")
+        val searxng = stringPreferencesKey("searxng_url")
+        val webSources = intPreferencesKey("web_sources")
+        val webTrusted = booleanPreferencesKey("web_trusted_only")
+        val webWiki = booleanPreferencesKey("web_wikipedia")
+        val agentOn = booleanPreferencesKey("agent_enabled")
+        val agentTimeout = intPreferencesKey("agent_timeout")
     }
 
     private companion object {
@@ -68,9 +94,11 @@ class SettingsStore(private val context: Context) {
         const val OLD_DEFAULT_REPEAT = 1.1f
     }
 
-    val flow: Flow<AppSettings> = context.dataStore.data.map { p ->
+    val flow: Flow<AppSettings> = context.dataStore.data.map { p -> read(p) }
+
+    private fun read(p: Preferences): AppSettings {
         val d = AppSettings()
-        AppSettings(
+        return AppSettings(
             sampling = SamplingParams(
                 temperature = p[K.temp] ?: d.sampling.temperature,
                 topK = p[K.topK] ?: d.sampling.topK,
@@ -92,14 +120,24 @@ class SettingsStore(private val context: Context) {
             totalBudget = Budget(p[K.tbOn] ?: d.totalBudget.enabled, p[K.tb] ?: d.totalBudget.tokens),
             selectedModelId = p[K.model] ?: d.selectedModelId,
             effort = p[K.effort] ?: d.effort,
+            webEnabled = p[K.webOn] ?: d.webEnabled,
+            webProvider = p[K.webProvider] ?: d.webProvider,
+            braveKey = p[K.braveKey] ?: d.braveKey,
+            searxngUrl = p[K.searxng] ?: d.searxngUrl,
+            webSources = p[K.webSources] ?: d.webSources,
+            webTrustedOnly = p[K.webTrusted] ?: d.webTrustedOnly,
+            webWikipedia = p[K.webWiki] ?: d.webWikipedia,
+            agentEnabled = p[K.agentOn] ?: d.agentEnabled,
+            agentTimeoutSec = p[K.agentTimeout] ?: d.agentTimeoutSec,
         )
     }
 
     suspend fun current(): AppSettings = flow.first()
 
+    /** Leitura, alteração e gravação na MESMA transação: dois toques seguidos não se sobrescrevem. */
     suspend fun update(block: (AppSettings) -> AppSettings) {
-        val n = block(current())
         context.dataStore.edit { p ->
+            val n = block(read(p))
             p[K.temp] = n.sampling.temperature
             p[K.topK] = n.sampling.topK
             p[K.topP] = n.sampling.topP
@@ -119,6 +157,15 @@ class SettingsStore(private val context: Context) {
             p[K.tb] = n.totalBudget.tokens.coerceAtLeast(1)
             p[K.model] = n.selectedModelId
             p[K.effort] = n.effort
+            p[K.webOn] = n.webEnabled
+            p[K.webProvider] = n.webProvider
+            p[K.braveKey] = n.braveKey
+            p[K.searxng] = n.searxngUrl
+            p[K.webSources] = n.webSources.coerceIn(1, 6)
+            p[K.webTrusted] = n.webTrustedOnly
+            p[K.webWiki] = n.webWikipedia
+            p[K.agentOn] = n.agentEnabled
+            p[K.agentTimeout] = n.agentTimeoutSec.coerceIn(1, 30)
             p[K.version] = VERSION
         }
     }

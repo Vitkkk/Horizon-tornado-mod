@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import lab.cal.mobile.inference.SamplingParams
 import lab.cal.mobile.inference.StopStringFilter
@@ -74,5 +75,26 @@ class SettingsMigrationTest {
         // depois de salvar na versão nova, 1,1 escolhido de propósito continua 1,1
         store.update { it.copy(sampling = it.sampling.copy(repeatPenalty = 1.1f)) }
         assertEquals(1.1f, store.current().sampling.repeatPenalty)
+    }
+
+    @Test
+    fun concurrentTogglesDoNotOverwriteEachOther() = runBlocking {
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        ctx.dataStore.edit { it.clear() }
+        val store = SettingsStore(ctx)
+        store.update { it.copy(agentEnabled = true) }
+        // desligar o agente e ligar a web ao mesmo tempo (dois toques seguidos na tela)
+        kotlinx.coroutines.coroutineScope {
+            repeat(20) { i ->
+                launch(kotlinx.coroutines.Dispatchers.Default) {
+                    if (i == 0) store.update { it.copy(agentEnabled = false) }
+                    else if (i == 1) store.update { it.copy(webEnabled = true) }
+                    else store.update { it.copy(webSources = 3) }
+                }
+            }
+        }
+        val s = store.current()
+        assertFalse(s.agentEnabled)
+        assertTrue(s.webEnabled)
     }
 }

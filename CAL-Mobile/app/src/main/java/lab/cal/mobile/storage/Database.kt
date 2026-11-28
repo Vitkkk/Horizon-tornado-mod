@@ -14,6 +14,8 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Update
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "conversations", indices = [Index("modelId"), Index("updatedAt")])
@@ -56,6 +58,8 @@ data class MessageEntity(
     val attachmentName: String? = null,
     val attachmentText: String? = null,
     val statsJson: String? = null,
+    val sourcesJson: String? = null,     // fontes da busca na web usadas nesta resposta (v2)
+    val agentJson: String? = null,       // etapas do modo agente: código, execução, testes (v2)
 )
 
 @Entity(tableName = "memories")
@@ -247,7 +251,7 @@ interface UsageDao {
 
 @Database(
     entities = [ConversationEntity::class, MessageEntity::class, MemoryEntity::class, ModelEntity::class, UsageEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class CalDatabase : RoomDatabase() {
@@ -258,7 +262,15 @@ abstract class CalDatabase : RoomDatabase() {
     abstract fun usage(): UsageDao
 
     companion object {
+        /** v1 -> v2: fontes da web e etapas do agente nas mensagens. Nada é apagado. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `messages` ADD COLUMN `sourcesJson` TEXT")
+                db.execSQL("ALTER TABLE `messages` ADD COLUMN `agentJson` TEXT")
+            }
+        }
+
         fun open(context: Context, name: String = "cal.db"): CalDatabase =
-            Room.databaseBuilder(context, CalDatabase::class.java, name).build()
+            Room.databaseBuilder(context, CalDatabase::class.java, name).addMigrations(MIGRATION_1_2).build()
     }
 }

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lab.cal.mobile.NativeInferenceHostTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T15:30:41.372Z" hostname="vm" time="4.592">
+<testsuite name="lab.cal.mobile.NativeInferenceHostTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:52:03.755Z" hostname="vm" time="4.992">
   <properties/>
-  <testcase name="invalidGgufIsRejectedCleanly" classname="lab.cal.mobile.NativeInferenceHostTest" time="0.024"/>
-  <testcase name="otherGgufsLoadAndGenerate" classname="lab.cal.mobile.NativeInferenceHostTest" time="2.321"/>
-  <testcase name="loadTokenizeFormatStreamCancelReuseUnload" classname="lab.cal.mobile.NativeInferenceHostTest" time="2.245"/>
+  <testcase name="invalidGgufIsRejectedCleanly" classname="lab.cal.mobile.NativeInferenceHostTest" time="0.03"/>
+  <testcase name="otherGgufsLoadAndGenerate" classname="lab.cal.mobile.NativeInferenceHostTest" time="2.972"/>
+  <testcase name="loadTokenizeFormatStreamCancelReuseUnload" classname="lab.cal.mobile.NativeInferenceHostTest" time="1.987"/>
   <system-out><![CDATA[GGUF inválido -> erro: llama.cpp recusou o arquivo (GGUF inválido, corrompido ou arquitetura não suportada)
-CAL-0.5-Q4_K_M.gguf: qwen3 1.7B Q4_K - Medium -> 24 tokens a 17.4 tok/s: .fillText: Um **algoritmo** é um conjunto de instruções passo-a-passo para resolver um problema
-modelo: qwen3 0.6B Q4_K - Medium arch=qwen3 params=751632384 ctx=2048 template=true load=334ms
+CAL-0.5-Q4_K_M.gguf: qwen3 1.7B Q4_K - Medium -> 24 tokens a 11.9 tok/s: .fillText: Um **algoritmo** é um conjunto de instruções passo-a-passo para resolver um problema
+modelo: qwen3 0.6B Q4_K - Medium arch=qwen3 params=751632384 ctx=2048 template=true load=515ms
 tokens da frase: 13
 prompt formatado:
 <|im_start|>system
@@ -20,7 +20,7 @@ Qual é a capital da França?<|im_end|>
 
 
 resposta: A capital da França é Paris.
-stats: GenerationStats(promptTokens=37, reusedTokens=0, generatedTokens=8, ttftMs=193, totalMs=553, tokensPerSecond=19.2515902884448, contextUsed=45, contextSize=2048, stopReason=END_OF_TURN)
+stats: GenerationStats(promptTokens=37, reusedTokens=0, generatedTokens=8, ttftMs=277, totalMs=498, tokensPerSecond=31.796316232218558, contextUsed=45, contextSize=2048, stopReason=END_OF_TURN)
 fim da resposta: A capital da França é Paris.⟨151645 <|im_end|>⟩
 turno 2: prompt=61 reaproveitados=33 resposta=A capital da Itália é Roma.
 ]]></system-out>

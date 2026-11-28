@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lab.cal.mobile.BudgetAndMiscTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T15:30:34.058Z" hostname="vm" time="0.033">
+<testsuite name="lab.cal.mobile.BudgetAndMiscTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:51:48.739Z" hostname="vm" time="0.058">
   <properties/>
-  <testcase name="parsesNativeModelInfo" classname="lab.cal.mobile.BudgetAndMiscTest" time="0.019"/>
-  <testcase name="userTextCannotInjectControlTokens" classname="lab.cal.mobile.BudgetAndMiscTest" time="0.002"/>
-  <testcase name="attachmentRejectsBinaryAndTruncates" classname="lab.cal.mobile.BudgetAndMiscTest" time="0.005"/>
+  <testcase name="parsesNativeModelInfo" classname="lab.cal.mobile.BudgetAndMiscTest" time="0.034"/>
+  <testcase name="userTextCannotInjectControlTokens" classname="lab.cal.mobile.BudgetAndMiscTest" time="0.005"/>
+  <testcase name="attachmentRejectsBinaryAndTruncates" classname="lab.cal.mobile.BudgetAndMiscTest" time="0.008"/>
   <testcase name="textModelRefusesImages" classname="lab.cal.mobile.BudgetAndMiscTest" time="0.001"/>
-  <testcase name="memoryEstimateAndSuggestion" classname="lab.cal.mobile.BudgetAndMiscTest" time="0.001"/>
-  <testcase name="budgetsCapAndBlock" classname="lab.cal.mobile.BudgetAndMiscTest" time="0.002"/>
+  <testcase name="memoryEstimateAndSuggestion" classname="lab.cal.mobile.BudgetAndMiscTest" time="0.002"/>
+  <testcase name="budgetsCapAndBlock" classname="lab.cal.mobile.BudgetAndMiscTest" time="0.005"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

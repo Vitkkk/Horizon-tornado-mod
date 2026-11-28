@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lab.cal.mobile.AcceptanceFlowHostTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-28T15:30:11.117Z" hostname="vm" time="22.494">
+<testsuite name="lab.cal.mobile.AcceptanceFlowHostTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:50:50.203Z" hostname="vm" time="14.259">
   <properties/>
-  <testcase name="installOpenImportAskNewChatReopenSwitchToBorn" classname="lab.cal.mobile.AcceptanceFlowHostTest" time="22.494"/>
+  <testcase name="installOpenImportAskNewChatReopenSwitchToBorn" classname="lab.cal.mobile.AcceptanceFlowHostTest" time="14.259"/>
   <system-out><![CDATA[captura: 01_inicio.png 1233x2700
 importado: Qwen3 0.6B arch=qwen3 quant=Q4_K_M bytes=484219840
 captura: 02_modelos_importado.png 1233x2700
 pergunta: Em uma frase curta: por que o céu parece azul durante o dia?
-resposta (cal-0.5): Porque a luz solar entra através do céu, refletindo a luz azul do Sol.
-stats: {"prompt":79,"reused":0,"generated":21,"ttft_ms":320,"total_ms":1066,"tps":26.57,"ctx":100,"ctx_size":4096,"stop":"END_OF_TURN"}
-rótulo: CAL 0.5 · 26,57 tok/sPorque a luz solar entra através do céu, refletindo a luz azul do Sol. | medidor: Contexto: 100 / 4.096 tokens
+resposta (cal-0.5): Porque a luz solar atinge o céu de forma uniforme, criando um brilho azul que reflete as cores do ar.
+stats: {"prompt":79,"reused":0,"generated":31,"ttft_ms":376,"total_ms":1929,"tps":19.22,"ctx":110,"ctx_size":4096,"stop":"END_OF_TURN"}
+rótulo: CAL 0.5 · 19,22 tok/sPorque a luz solar atinge o céu de forma uniforme, criando um brilho azul que reflete as cores do ar. | medidor: Contexto: 110 / 4.096 tokens
 captura: 03_resposta_real.png 1233x2700
-interrompida: {"prompt":132,"reused":75,"generated":10,"ttft_ms":232,"total_ms":530,"tps":30.23,"ctx":142,"ctx_size":4096,"stop":"CANCELLED"} :: A história da computação é uma jornada cont
+interrompida: {"prompt":142,"reused":75,"generated":9,"ttft_ms":356,"total_ms":715,"tps":22.26,"ctx":151,"ctx_size":4096,"stop":"CANCELLED"} :: A história da computação é uma evolu
 captura: 04_interrompida.png 1233x2700
-uso: entrada=132 gerados=10 tok/s=30.225173096468247 ttft=232ms contexto=142/4096
+uso: entrada=142 gerados=9 tok/s=22.259228161560287 ttft=356ms contexto=151/4096
 captura: 05_cal_usage.png 1233x2700
 captura: 05b_diagnostico.png 1233x2700
 captura: 06_gaveta_conversas.png 1233x2700
