@@ -19,6 +19,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ApplicationProvider
@@ -109,12 +110,15 @@ class ToolsAcceptanceHostTest {
         assertTrue(phases.any { it.contains("executando os testes") })
         assertTrue(agentMsg.agentJson != null)
         assertTrue(compose.onAllNodesWithText("Copiar").fetchSemanticsNodes().isNotEmpty())          // caixa de código
-        assertTrue(compose.onAllNodesWithText("Etapas do agente", substring = true).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(agentMsg.content.contains("▶ Executando os testes"))                              // painel de execução no registro
+        assertTrue(agentMsg.content.contains("### Resultado"))
         assertTrue(agentMsg.content.contains("Testado automaticamente") || agentMsg.content.contains("Não passou") ||
             agentMsg.content.contains("não tinha testes") || agentMsg.content.contains("Nenhum código"))
-        Shots.save(compose, compose.activity, "10_agente_codigo")
-        compose.onAllNodesWithText("Etapas do agente", substring = true).onFirst().performClick()
-        Shots.save(compose, compose.activity, "11_agente_etapas")
+        assertTrue(compose.onAllNodesWithText("Resultado").fetchSemanticsNodes().isNotEmpty())        // o fim do registro está na tela
+        Shots.save(compose, compose.activity, "10_agente_resultado")
+        // início do registro: a pergunta, o plano e o código do modelo e o primeiro painel de execução
+        compose.onNode(hasScrollAction() and hasAnyDescendant(hasText("Resultado"))).performScrollToIndex(0)
+        Shots.save(compose, compose.activity, "11_agente_execucao")
 
         // 🌐 web
         compose.onNodeWithText("Agente").performClick()

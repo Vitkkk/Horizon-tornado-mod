@@ -119,8 +119,19 @@ class AgentLoopScriptedTest {
         assertTrue(feedback.toPlainText(ModelCapabilities.TEXT_ONLY).contains("\"negativos\": esperado -2, obtido 0"))
         assertEquals(4, be.requests[1].turns.size)                       // sistema, tarefa, tentativa anterior, retorno
         assertTrue(be.requests.all { it.sampling.temperature <= 0.3f })
-        assertTrue(out.finalText.contains("let m = lista[0];"))
-        assertTrue(out.finalText.endsWith("✅ **Testado automaticamente:** 2 de 2 testes passaram na tentativa 2 de 3 (JavaScript, sandbox isolada)."))
+        // registro contínuo: nada é apagado e as partes vêm na ordem certa
+        val t = out.finalText
+        val order = listOf("Ela devolve o maior número", "▶ Executando os testes", "❌ negativos — esperado -2, obtido 0",
+            "🔧 Tentativa 2 de 3 — corrigindo", "Corrigido: o valor inicial", "**Conclusão**", "### Resultado",
+            "✅ **Testado automaticamente:** 2 de 2 testes passaram na tentativa 2 de 3", "**Código final (testado)**")
+        order.forEach { assertTrue("faltou: $it", t.contains(it)) }
+        assertEquals(order, order.sortedBy { t.indexOf(it) })
+        assertEquals(2, Regex("▶ Executando os testes").findAll(t).count())          // um painel por execução
+        assertTrue(t.substringAfter("**Código final (testado)**").contains("let m = lista[0];"))
+        // a conclusão é uma 3ª geração, com os fatos reais medidos pelo app
+        assertEquals(3, be.requests.size)
+        assertEquals(AgentLoop.SYSTEM_CONCLUSION, be.requests[2].turns.first().toPlainText(ModelCapabilities.TEXT_ONLY))
+        assertTrue(be.requests[2].turns.last().toPlainText(ModelCapabilities.TEXT_ONLY).contains("PASSOU nos testes na tentativa 2 de 3"))
     }
 
     @Test
@@ -137,9 +148,12 @@ class AgentLoopScriptedTest {
         val (out, _) = loop(listOf(BUGGY), attempts = 2)
         assertEquals(Verification.FAILED, out.verification)
         assertEquals(2, out.steps.size)
-        assertTrue(out.finalText.startsWith("⚠️ **Não passou nos testes** depois de 2 tentativa(s)."))
-        assertTrue(out.finalText.contains("```javascript\nfunction maior(lista) {"))
-        assertFalse(out.finalText.contains("Ela devolve o maior número"))      // a explicação do modelo não aparece sem verificação
+        val result = out.finalText.substringAfter("### Resultado")
+        assertTrue(result.contains("⚠️ **Não passou nos testes** depois de 2 tentativa(s)."))
+        assertTrue(result.contains("❌ negativos — esperado -2, obtido 0"))
+        assertTrue(result.contains("**Último código executado (com falhas)**"))
+        assertFalse(result.contains("Ela devolve o maior número"))   // o resumo do app só traz fatos; a fala do modelo fica no registro
+        assertTrue(out.finalText.contains("Ela devolve o maior número"))
     }
 
     @Test
@@ -160,6 +174,7 @@ class AgentLoopScriptedTest {
         assertEquals("resposta cortada no limite de tokens antes de terminar o código", out.steps[0].note)
         assertNull(out.steps[0].result)                                          // não executou código pela metade
         assertTrue(requests[1].turns.last().toPlainText(ModelCapabilities.TEXT_ONLY).contains("foi cortada"))
+        assertTrue(out.finalText.contains("cortada no limite de tamanho antes de o código terminar"))
     }
 
     @Test
@@ -179,6 +194,7 @@ class AgentLoopScriptedTest {
         val (stopped, be2) = loop(listOf(BUGGY, FIXED), stop = { true })
         assertEquals(Verification.CANCELLED, stopped.verification)
         assertEquals(0, be2.requests.size)
+        assertTrue(stopped.finalText.contains("Interrompido"))
     }
 }
 
@@ -275,9 +291,10 @@ class ChatToolsTest {
         assertTrue(last.content.contains("✅ **Testado automaticamente:** 2 de 2 testes passaram na tentativa 2 de 3"))
         val steps = Json.parse(last.agentJson!!).list("steps")
         assertEquals(2, steps.size)
-        // uma linha de uso por etapa gerada (tokens reais de cada geração)
-        assertEquals(2, be.requests.size)
-        assertEquals(2, db.usage().totalsSince(0).first().generations)
+        assertTrue(last.content.contains("Ela devolve o maior número") && last.content.contains("Corrigido:"))   // as duas tentativas ficam
+        // uma linha de uso por geração real: 2 tentativas + a conclusão
+        assertEquals(3, be.requests.size)
+        assertEquals(3, db.usage().totalsSince(0).first().generations)
     }
 
     @Test

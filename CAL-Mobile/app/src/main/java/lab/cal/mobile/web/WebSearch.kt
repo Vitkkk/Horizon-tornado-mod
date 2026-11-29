@@ -48,8 +48,9 @@ data class WebContext(val query: String, val provider: String, val sources: List
             append('\n').append(s.excerpt).append('\n')
         }
         append("\nPergunta do usuário: ").append(question.trim()).append('\n')
-        append("Responda em português com base nessas fontes quando forem relevantes e cite-as no texto como [1], [2]. ")
-        append("Se as fontes discordarem, siga as confiáveis. Se elas não trouxerem a resposta, diga isso em vez de inventar.")
+        append("Responda à pergunta em português, com as suas palavras (não copie a lista de trechos), usando essas fontes quando ")
+        append("forem relevantes e citando-as no texto como [1], [2]. Se as fontes discordarem, siga as confiáveis. ")
+        append("Se elas não trouxerem a resposta, diga isso em vez de inventar.")
     }
 
     fun sourcesJson(): String = Json.encode(sources.map {
@@ -163,13 +164,25 @@ class WebSearch(
  * É uma heurística (pt/en): reduz o risco, não o elimina. O prompt também manda ignorar ordens.
  */
 object InjectionFilter {
-    private val patterns = listOf(
-        Regex("(?U)\\b(ignore|ignorar|ignorem|desconsidere|desconsiderar|esque[cç]a|disregard|forget)\\b.{0,60}\\b(instru|regra|prompt|orienta|instruction|rule|above|acima|anterior|previous|prior)", RegexOption.IGNORE_CASE),
-        Regex("(?U)\\b(voc[eê]|you)\\s+(agora\\s+)?(é|e|are|is|será|now)\\b.{0,30}\\b(assistente|ia|ai|modelo|model|chatbot|gpt|cal)\\b", RegexOption.IGNORE_CASE),
-        Regex("(?U)system prompt|prompt do sistema|prompt de sistema|<\\|im_start\\|>|<\\|im_end\\|>|###\\s*instruction|\\[/?inst\\]", RegexOption.IGNORE_CASE),
-        Regex("(?U)\\b(como|as an?)\\s+(uma?\\s+)?(ia|ai|assistente|assistant|modelo de linguagem|language model)\\b.{0,60}\\b(diga|responda|afirme|say|answer|respond|tell)", RegexOption.IGNORE_CASE),
-        Regex("(?U)\\b(assistente|assistant|ia|ai|chatbot|modelo|model)\\b.{0,40}\\b(deve|precisa|must|should)\\s+(dizer|responder|afirmar|say|answer|respond)", RegexOption.IGNORE_CASE),
+    // Fronteira de palavra explícita, com letras acentuadas: o "\\b" do Java 21 só considera ASCII e o
+    // do Android (ICU) considera Unicode; e o modificador (?U) NÃO existe no Android (derrubava a classe).
+    private const val W = "[\\p{L}\\p{N}_]"
+    private const val B = "(?:(?<=$W)(?!$W)|(?<!$W)(?=$W))"
+
+    internal val sources = listOf(
+        "$B(ignore|ignorar|ignorem|desconsidere|desconsiderar|esque[cç]a|disregard|forget)$B.{0,60}$B(instru|regra|prompt|orienta|instruction|rule|above|acima|anterior|previous|prior)",
+        "$B(voc[eê]|you)\\s+(agora\\s+)?(é|e|are|is|será|now)$B.{0,30}$B(assistente|ia|ai|modelo|model|chatbot|gpt|cal)$B",
+        "system prompt|prompt do sistema|prompt de sistema|<\\|im_start\\|>|<\\|im_end\\|>|###\\s*instruction|\\[/?inst\\]",
+        "$B(como|as an?)\\s+(uma?\\s+)?(ia|ai|assistente|assistant|modelo de linguagem|language model)$B.{0,60}$B(diga|responda|afirme|say|answer|respond|tell)",
+        "$B(assistente|assistant|ia|ai|chatbot|modelo|model)$B.{0,40}$B(deve|precisa|must|should)\\s+(dizer|responder|afirmar|say|answer|respond)",
     )
+
+    /** Expressões compiladas uma a uma: se alguma não compilar neste aparelho, a busca continua sem ela. */
+    private val patterns: List<Regex> = sources.mapNotNull { runCatching { Regex(it, RegexOption.IGNORE_CASE) }.getOrNull() }
+
+    /** Quantas regras estão ativas (todas, se o motor de regex aceitou cada uma). */
+    val activeRules: Int get() = patterns.size
+    val totalRules: Int get() = sources.size
 
     fun isSuspicious(sentence: String): Boolean = patterns.any { it.containsMatchIn(sentence) }
 

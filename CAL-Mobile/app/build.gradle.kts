@@ -16,8 +16,8 @@ android {
         applicationId = "lab.cal.mobile"
         minSdk = 29
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.2.0-alpha"
+        versionCode = 4
+        versionName = "0.2.1-alpha"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters += calAbis }
         externalNativeBuild {
@@ -73,6 +73,7 @@ android {
                 test.systemProperty("cal.host.jni", System.getenv("CAL_HOST_JNI") ?: "")
                 test.systemProperty("cal.test.gguf", System.getenv("CAL_TEST_GGUF") ?: "")
                 test.systemProperty("cal.screenshots.dir", System.getenv("CAL_SCREENSHOTS_DIR") ?: "")
+                test.systemProperty("cal.icu.check", System.getenv("CAL_ICU_CHECK") ?: "")    // tools/regex_icu_check
                 // Robolectric baixa o android-all sozinho; permite usar um espelho do Maven Central
                 System.getenv("ROBOLECTRIC_REPO_URL")?.let { test.systemProperty("robolectric.dependency.repo.url", it) }
                 test.maxHeapSize = "4g"

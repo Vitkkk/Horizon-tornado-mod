@@ -7,6 +7,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,8 +22,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -53,11 +53,6 @@ import lab.cal.mobile.chat.Markdown
 import lab.cal.mobile.chat.MdBlock
 import lab.cal.mobile.chat.MdInline
 import lab.cal.mobile.ui.theme.CalColors
-import lab.cal.mobile.util.Json
-import lab.cal.mobile.util.bool
-import lab.cal.mobile.util.list
-import lab.cal.mobile.util.num
-import lab.cal.mobile.util.str
 import lab.cal.mobile.web.Trust
 import lab.cal.mobile.web.WebContext
 
@@ -82,10 +77,12 @@ fun MarkdownContent(text: String, streaming: Boolean = false) {
                         style = MaterialTheme.typography.bodyLarge, modifier = Modifier.width(22.dp))
                     InlineText(b.text, MaterialTheme.typography.bodyLarge)
                 }
-                is MdBlock.Quote -> Row {
-                    Spacer(Modifier.width(3.dp).height(20.dp).background(CalColors.Purple))
-                    Spacer(Modifier.width(8.dp))
-                    InlineText(b.text, MaterialTheme.typography.bodyLarge.copy(color = CalColors.Muted, fontStyle = FontStyle.Italic))
+                is MdBlock.Quote -> Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)
+                    .background(CalColors.SurfaceHigh, RoundedCornerShape(8.dp))) {
+                    Spacer(Modifier.width(3.dp).fillMaxHeight().background(CalColors.Purple, RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp)))
+                    Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        b.text.split('\n').forEach { line -> InlineText(line, MaterialTheme.typography.bodyMedium) }
+                    }
                 }
                 is MdBlock.Code -> CodeBox(b.language, b.code, writing = streaming && !b.closed)
                 MdBlock.Rule -> HorizontalDivider(Modifier.padding(vertical = 4.dp), color = CalColors.Outline)
@@ -172,52 +169,6 @@ fun SourcesList(sourcesJson: String?) {
                     Text(s.domain + " · fonte " + s.trust.label + (s.published?.let { " · $it" } ?: ""),
                         style = MaterialTheme.typography.labelSmall,
                         color = when (s.trust) { Trust.HIGH -> CalColors.Lilac; Trust.LOW -> CalColors.Warning; else -> CalColors.Muted })
-                }
-            }
-        }
-    }
-}
-
-/** Etapas do modo agente: cada tentativa, o resultado dos testes e o código executado. */
-@Composable
-fun AgentSteps(agentJson: String?) {
-    val data = remember(agentJson) { agentJson?.let { runCatching { Json.parse(it) }.getOrNull() } } ?: return
-    val steps = data.list("steps")
-    if (steps.isEmpty()) return
-    var open by remember(agentJson) { mutableStateOf(false) }
-    Column(Modifier.fillMaxWidth().padding(top = 6.dp).border(1.dp, CalColors.Outline, RoundedCornerShape(10.dp))) {
-        Row(Modifier.fillMaxWidth().clickable { open = !open }.padding(horizontal = 10.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            Text("Etapas do agente (${steps.size})", style = MaterialTheme.typography.labelLarge, color = CalColors.Lilac, modifier = Modifier.weight(1f))
-            Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, if (open) "Recolher" else "Expandir", tint = CalColors.Muted)
-        }
-        if (open) {
-            for (s in steps) {
-                HorizontalDivider(color = CalColors.Outline)
-                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    val r = (s as? Map<*, *>)?.get("result")
-                    val attempt = s.num("attempt")?.toInt() ?: 0
-                    val summary = when {
-                        r == null -> s.str("note") ?: "sem execução"
-                        r.str("unavailable") != null -> "não executado: ${r.str("unavailable")}"
-                        r.bool("timedOut") == true -> "tempo esgotado"
-                        r.str("error") != null -> "erro: ${r.str("error")}"
-                        r.bool("ok") == true -> {
-                            val passed = r.num("passed")?.toInt() ?: 0
-                            val asserts = r.num("assertions")?.toInt() ?: 0
-                            if (passed > 0) "✅ $passed teste(s) passaram" else if (asserts > 0) "✅ $asserts verificação(ões) passaram" else "rodou sem erros, mas sem testes"
-                        }
-                        else -> "❌ ${r.num("failed")?.toInt() ?: 0} teste(s) falharam"
-                    }
-                    Text("Tentativa $attempt — $summary" + (r?.num("ms")?.let { " (${it.toLong()} ms)" } ?: ""),
-                        style = MaterialTheme.typography.bodySmall, color = CalColors.Ink)
-                    r?.list("tests")?.filter { it.bool("ok") != true }?.take(4)?.forEach { t ->
-                        Text("  • ${t.str("name")}: ${t.str("error") ?: "falhou"}", style = MaterialTheme.typography.labelSmall, color = CalColors.Warning)
-                    }
-                    r?.list("logs")?.take(4)?.forEach { l ->
-                        Text("  > $l", style = MaterialTheme.typography.labelSmall, color = CalColors.Muted, fontFamily = FontFamily.Monospace)
-                    }
-                    s.str("code")?.let { CodeBox("${(data.str("language") ?: "código").lowercase()} · tentativa $attempt", it) }
                 }
             }
         }

@@ -74,6 +74,23 @@ class MarkdownTest {
     }
 
     @Test
+    fun fenceWithLanguageInsideABlockClosesItAndOpensTheNext() {
+        // visto num modelo real: fechou a solução com "```javascript" e escreveu os testes em seguida
+        val text = "```javascript\nfunction f() { return 1; }\n```javascript\n\ntest(\"f\", () => assertEqual(f(), 1));\n"
+        val b = Markdown.parse(text)
+        assertEquals(MdBlock.Code("javascript", "function f() { return 1; }", true), b[0])
+        assertEquals(MdBlock.Code("javascript", "test(\"f\", () => assertEqual(f(), 1));", false), b[1])
+        assertEquals("function f() { return 1; }\n\ntest(\"f\", () => assertEqual(f(), 1));", AgentLoop.pickJavaScript(text))
+    }
+
+    @Test
+    fun consecutiveQuoteLinesFormOnePanel() {
+        val b = Markdown.parse("texto\n\n> **▶ Executando os testes**\n> ✅ soma\n> ❌ negativos — esperado -2, obtido 0\n\ndepois")
+        assertEquals(MdBlock.Quote("**▶ Executando os testes**\n✅ soma\n❌ negativos — esperado -2, obtido 0"), b[1])
+        assertEquals(3, b.size)
+    }
+
+    @Test
     fun citationsAndMathAreNotMangled() {
         val inl = Markdown.inlines("Segundo [1], 2 * 3 * 4 = 24.")
         assertEquals(listOf(MdInline.Plain("Segundo [1], 2 * 3 * 4 = 24.")), inl)

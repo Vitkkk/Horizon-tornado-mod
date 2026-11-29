@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lab.cal.mobile.JsHarnessNodeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:52:00.397Z" hostname="vm" time="1.783">
+<testsuite name="lab.cal.mobile.JsHarnessNodeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-29T00:57:35.087Z" hostname="vm" time="1.827">
   <properties/>
-  <testcase name="syntaxAndRuntimeErrorsAreReported" classname="lab.cal.mobile.JsHarnessNodeTest" time="0.163"/>
-  <testcase name="consoleAssertAndNodeAssertCount" classname="lab.cal.mobile.JsHarnessNodeTest" time="0.064"/>
-  <testcase name="infiniteLoopTimesOut" classname="lab.cal.mobile.JsHarnessNodeTest" time="1.512"/>
-  <testcase name="passingAndFailingTests" classname="lab.cal.mobile.JsHarnessNodeTest" time="0.042"/>
-  <system-out><![CDATA[RunResult(tests=[TestResult(name=soma, ok=true, error=null), TestResult(name=fatorial, ok=true, error=null), TestResult(name=errado de propósito, ok=false, error=esperado 3, obtido 2)], assertions=0, logs=[pronto {"a":1}], error=null, timedOut=false, durationMs=20, unavailable=null)
+  <testcase name="syntaxAndRuntimeErrorsAreReported" classname="lab.cal.mobile.JsHarnessNodeTest" time="0.186"/>
+  <testcase name="consoleAssertAndNodeAssertCount" classname="lab.cal.mobile.JsHarnessNodeTest" time="0.065"/>
+  <testcase name="infiniteLoopTimesOut" classname="lab.cal.mobile.JsHarnessNodeTest" time="1.513"/>
+  <testcase name="passingAndFailingTests" classname="lab.cal.mobile.JsHarnessNodeTest" time="0.062"/>
+  <system-out><![CDATA[RunResult(tests=[TestResult(name=soma, ok=true, error=null), TestResult(name=fatorial, ok=true, error=null), TestResult(name=errado de propósito, ok=false, error=esperado 3, obtido 2)], assertions=0, logs=[pronto {"a":1}], error=null, timedOut=false, durationMs=35, unavailable=null)
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

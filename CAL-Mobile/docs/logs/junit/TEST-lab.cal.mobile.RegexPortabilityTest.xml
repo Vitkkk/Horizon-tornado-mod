@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="lab.cal.mobile.RegexPortabilityTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-29T00:57:43.871Z" hostname="vm" time="0.306">
+  <properties/>
+  <testcase name="icuCompilesEveryPatternAndAgreesWithTheJvm" classname="lab.cal.mobile.RegexPortabilityTest" time="0.279"/>
+  <testcase name="noRegexFeaturesMissingOnAndroid" classname="lab.cal.mobile.RegexPortabilityTest" time="0.026"/>
+  <system-out><![CDATA[TOTAL 82, FALHAS 0
+regex do app verificadas: 37
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

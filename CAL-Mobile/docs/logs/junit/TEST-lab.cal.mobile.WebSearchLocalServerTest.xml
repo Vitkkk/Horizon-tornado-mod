@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lab.cal.mobile.WebSearchLocalServerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:52:38.510Z" hostname="vm" time="0.635">
+<testsuite name="lab.cal.mobile.WebSearchLocalServerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-29T00:58:33.790Z" hostname="vm" time="0.662">
   <properties/>
-  <testcase name="providerFailureBecomesClearError" classname="lab.cal.mobile.WebSearchLocalServerTest" time="0.07"/>
-  <testcase name="searchRanksReadsAndBuildsSources" classname="lab.cal.mobile.WebSearchLocalServerTest" time="0.564"/>
+  <testcase name="providerFailureBecomesClearError" classname="lab.cal.mobile.WebSearchLocalServerTest" time="0.085"/>
+  <testcase name="searchRanksReadsAndBuildsSources" classname="lab.cal.mobile.WebSearchLocalServerTest" time="0.575"/>
   <system-out><![CDATA[fontes: [1 dengue.exemplo-inexistente.gov.br HIGH | A dengue é uma doença viral transmitida pelo Aedes aegypti; procure at, 2 127.0.0.1 MEDIUM | Prevenção da dengue Eliminar água parada em vasos, pneus e calhas é a ]
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>

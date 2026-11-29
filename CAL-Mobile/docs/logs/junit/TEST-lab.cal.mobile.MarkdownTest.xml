@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lab.cal.mobile.MarkdownTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:52:03.145Z" hostname="vm" time="0.046">
+<testsuite name="lab.cal.mobile.MarkdownTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-29T00:57:37.962Z" hostname="vm" time="0.055">
   <properties/>
-  <testcase name="citationsAndMathAreNotMangled" classname="lab.cal.mobile.MarkdownTest" time="0.02"/>
-  <testcase name="fencesGluedToTextAreHandled" classname="lab.cal.mobile.MarkdownTest" time="0.019"/>
-  <testcase name="unclosedFenceWhileStreamingIsStillCode" classname="lab.cal.mobile.MarkdownTest" time="0.002"/>
-  <testcase name="codeBlocksBecomeBoxesWithLanguage" classname="lab.cal.mobile.MarkdownTest" time="0.001"/>
+  <testcase name="citationsAndMathAreNotMangled" classname="lab.cal.mobile.MarkdownTest" time="0.016"/>
+  <testcase name="fenceWithLanguageInsideABlockClosesItAndOpensTheNext" classname="lab.cal.mobile.MarkdownTest" time="0.023"/>
+  <testcase name="fencesGluedToTextAreHandled" classname="lab.cal.mobile.MarkdownTest" time="0.001"/>
+  <testcase name="unclosedFenceWhileStreamingIsStillCode" classname="lab.cal.mobile.MarkdownTest" time="0.0"/>
+  <testcase name="consecutiveQuoteLinesFormOnePanel" classname="lab.cal.mobile.MarkdownTest" time="0.008"/>
+  <testcase name="codeBlocksBecomeBoxesWithLanguage" classname="lab.cal.mobile.MarkdownTest" time="0.0"/>
   <testcase name="headingsListsRulesAndInlineStyles" classname="lab.cal.mobile.MarkdownTest" time="0.003"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

@@ -35,58 +35,58 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
 app/build.gradle.kts:12: Warning: A newer version of compileSdkVersion than 35 is available: 36 [GradleDependency]
     compileSdk = 35
     ~~~~~~~~~~~~~~~
-app/build.gradle.kts:95: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.13.0 [GradleDependency]
+app/build.gradle.kts:96: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.13.0 [GradleDependency]
     implementation("androidx.activity:activity-compose:1.9.3")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:96: Warning: A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.19.1 [GradleDependency]
+app/build.gradle.kts:97: Warning: A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.19.1 [GradleDependency]
     implementation("androidx.core:core-ktx:1.15.0")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:97: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+app/build.gradle.kts:98: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:98: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
+app/build.gradle.kts:99: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:99: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
+app/build.gradle.kts:100: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:100: Warning: A newer version of androidx.navigation:navigation-compose than 2.8.5 is available: 2.10.2 [GradleDependency]
+app/build.gradle.kts:101: Warning: A newer version of androidx.navigation:navigation-compose than 2.8.5 is available: 2.10.2 [GradleDependency]
     implementation("androidx.navigation:navigation-compose:2.8.5")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:101: Warning: A newer version of androidx.datastore:datastore-preferences than 1.1.1 is available: 1.3.0 [GradleDependency]
+app/build.gradle.kts:102: Warning: A newer version of androidx.datastore:datastore-preferences than 1.1.1 is available: 1.3.0 [GradleDependency]
     implementation("androidx.datastore:datastore-preferences:1.1.1")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:102: Warning: A newer version of androidx.webkit:webkit than 1.12.1 is available: 1.18.0 [GradleDependency]
+app/build.gradle.kts:103: Warning: A newer version of androidx.webkit:webkit than 1.12.1 is available: 1.18.0 [GradleDependency]
     implementation("androidx.webkit:webkit:1.12.1")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:105: Warning: A newer version of androidx.javascriptengine:javascriptengine than 1.0.0 is available: 1.1.1 [GradleDependency]
+app/build.gradle.kts:106: Warning: A newer version of androidx.javascriptengine:javascriptengine than 1.0.0 is available: 1.1.1 [GradleDependency]
     implementation("androidx.javascriptengine:javascriptengine:1.0.0")       // modo agente: sandbox JavaScript isolada
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:106: Warning: A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5 [GradleDependency]
+app/build.gradle.kts:107: Warning: A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5 [GradleDependency]
     implementation("androidx.room:room-runtime:2.6.1")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:107: Warning: A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.8.5 [GradleDependency]
+app/build.gradle.kts:108: Warning: A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.8.5 [GradleDependency]
     implementation("androidx.room:room-ktx:2.6.1")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:108: Warning: A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5 [GradleDependency]
+app/build.gradle.kts:109: Warning: A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5 [GradleDependency]
     ksp("androidx.room:room-compiler:2.6.1")
         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:113: Warning: A newer version of androidx.test:core than 1.6.1 is available: 1.7.0 [GradleDependency]
+app/build.gradle.kts:114: Warning: A newer version of androidx.test:core than 1.6.1 is available: 1.7.0 [GradleDependency]
     testImplementation("androidx.test:core:1.6.1")
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:114: Warning: A newer version of androidx.room:room-testing than 2.6.1 is available: 2.8.5 [GradleDependency]
+app/build.gradle.kts:115: Warning: A newer version of androidx.room:room-testing than 2.6.1 is available: 2.8.5 [GradleDependency]
     testImplementation("androidx.room:room-testing:2.6.1")
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:118: Warning: A newer version of androidx.test.ext:junit than 1.2.1 is available: 1.3.0 [GradleDependency]
+app/build.gradle.kts:119: Warning: A newer version of androidx.test.ext:junit than 1.2.1 is available: 1.3.0 [GradleDependency]
     testImplementation("androidx.test.ext:junit:1.2.1")
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:122: Warning: A newer version of androidx.test.ext:junit than 1.2.1 is available: 1.3.0 [GradleDependency]
+app/build.gradle.kts:123: Warning: A newer version of androidx.test.ext:junit than 1.2.1 is available: 1.3.0 [GradleDependency]
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:123: Warning: A newer version of androidx.test:runner than 1.6.2 is available: 1.7.0 [GradleDependency]
+app/build.gradle.kts:124: Warning: A newer version of androidx.test:runner than 1.6.2 is available: 1.7.0 [GradleDependency]
     androidTestImplementation("androidx.test:runner:1.6.2")
                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:124: Warning: A newer version of androidx.test:rules than 1.6.1 is available: 1.7.0 [GradleDependency]
+app/build.gradle.kts:125: Warning: A newer version of androidx.test:rules than 1.6.1 is available: 1.7.0 [GradleDependency]
     androidTestImplementation("androidx.test:rules:1.6.1")
                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -97,19 +97,19 @@ app/build.gradle.kts:124: Warning: A newer version of androidx.test:rules than 1
    However, you may simply not be aware that a more recent version is
    available, and that is what this lint check helps find.
 
-app/build.gradle.kts:103: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.9.0 is available: 1.11.0 [NewerVersionAvailable]
+app/build.gradle.kts:104: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.9.0 is available: 1.11.0 [NewerVersionAvailable]
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:104: Warning: A newer version of org.jsoup:jsoup than 1.18.3 is available: 1.24.1 [NewerVersionAvailable]
+app/build.gradle.kts:105: Warning: A newer version of org.jsoup:jsoup than 1.18.3 is available: 1.24.1 [NewerVersionAvailable]
     implementation("org.jsoup:jsoup:1.18.3")                                  // busca na web: HTML -> texto
                    ~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:112: Warning: A newer version of org.robolectric:robolectric than 4.16.1 is available: 4.18.1 [NewerVersionAvailable]
+app/build.gradle.kts:113: Warning: A newer version of org.robolectric:robolectric than 4.16.1 is available: 4.18.1 [NewerVersionAvailable]
     testImplementation("org.robolectric:robolectric:4.16.1")
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:115: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-test than 1.9.0 is available: 1.11.0 [NewerVersionAvailable]
+app/build.gradle.kts:116: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-test than 1.9.0 is available: 1.11.0 [NewerVersionAvailable]
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-app/build.gradle.kts:125: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-test than 1.9.0 is available: 1.11.0 [NewerVersionAvailable]
+app/build.gradle.kts:126: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-test than 1.9.0 is available: 1.11.0 [NewerVersionAvailable]
     androidTestImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

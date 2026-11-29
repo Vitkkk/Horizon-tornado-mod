@@ -1,5 +1,55 @@
 # CAL Mobile — Relatório de testes
 
+## 0.2.1 alpha (2026‑11‑29): busca corrigida no Android e agente com registro contínuo
+
+### Busca na web quebrava no celular
+Relato com capturas: "A busca na web falhou (ExceptionInInitializerError)" e, nas buscas seguintes,
+"(lab.cal.mobile.web.InjectionFilter)". A busca em si funcionou no aparelho; quem falhou foi o filtro
+de injeção ao carregar.
+
+* **Causa:** as regex do filtro usavam o modificador `(?U)`. O Java da JVM aceita; o motor do Android
+  (**ICU**) não — confirmado aqui com a própria biblioteca ICU 74: `U_REGEX_RULE_SYNTAX (posição 3)`.
+  A exceção ao montar a classe derrubava o filtro, e o app (corretamente) seguia sem a web.
+  O `(?U)` tinha sido posto porque o `\b` do Java 21 só reconhece letras ASCII ("é" ficava de fora),
+  enquanto o do ICU reconhece todas.
+* **Correção:** fronteira de palavra explícita com `\p{L}` (igual nos dois motores); cada regra é
+  compilada separadamente (se alguma falhar, a busca continua sem ela); o aviso de erro agora mostra a
+  causa real em vez do nome da classe.
+* **Por que os testes não pegaram:** todos rodam na JVM (inclusive o Robolectric), não no ICU.
+  **Novo:** `RegexPortabilityTest` varre o código atrás de recursos que o ICU não tem e, com
+  `tools/regex_icu_check` (programa em C que chama o ICU do sistema, a mesma biblioteca do Android),
+  compila **todas as 37 regex do app** e compara regra a regra o filtro de injeção em 9 frases:
+  **82 verificações, 0 falhas**. (O Android 14 traz o ICU 72; aqui foi o 74.)
+
+### Modo agente: registro contínuo
+Pedido: em vez de a resposta ser apagada e reescrita a cada tentativa, mostrar o processo como um
+agente — plano, código, erros encontrados, correção — e no fim a resposta completa.
+
+* O agente agora monta **um registro que só cresce**: texto e código do modelo → painel
+  **▶ Executando os testes** (cada teste ✅/❌, erro, `console.log`, tempo, placar) → **🔧 Tentativa N —
+  corrigindo** com a explicação do modelo → … → **Conclusão** (geração do modelo com os fatos medidos)
+  → **Resultado** do app (status verificado, testes da última versão, histórico, código final).
+* A tela passou a acompanhar o fim da última mensagem (antes rolava para o começo dela e o texto novo
+  de um registro longo ficava escondido embaixo).
+* Visto com o modelo real: ele fecha um bloco com "```javascript" e abre os testes em seguida; o parser
+  tratava isso como código e gerava um falso SyntaxError. Agora essa linha fecha um bloco e abre outro.
+
+### Resultados
+* **72 de 72 testes JVM** (19 classes), lint sem erros, APK e APK de testes instrumentados compilados.
+* Agente com o Qwen3‑0.6B pelo motor real: `somaPares` passou na 2ª tentativa (host e interface);
+  `ehPalindromo` falhou de novo com testes errados escritos pelo modelo — tudo visível no registro.
+* Interface (Robolectric + motor real): as 7 fases do agente apareceram na barra de status; capturas
+  `docs/screenshots/10_agente_resultado.png` (conclusão + resultado) e `11_agente_execucao.png`
+  (início do registro com o painel de execução e a tentativa 2).
+
+### Não feito nesta versão
+* **Python no modo agente:** avaliado com o Skulpt (interpretador de Python em JavaScript, MIT), que
+  rodaria na mesma sandbox; executar o pacote baixado para testá-lo foi bloqueado pelo controle de
+  permissões deste ambiente, e não foi incluído sem teste. Continua só JavaScript.
+* Nada foi executado num celular ou emulador.
+
+---
+
 ## 0.2.0 alpha (2026‑11‑28): caixa de código, busca na web e modo agente
 
 **Resultado:** 68 de 68 testes JVM passaram (18 classes, 0 pulados; 36 novos nesta versão). Lint sem erros. APK compilado. Como antes, **nada foi executado num

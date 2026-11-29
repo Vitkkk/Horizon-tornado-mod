@@ -53,11 +53,19 @@ object Markdown {
                 val lang = open.groupValues[2].lowercase()
                 val code = StringBuilder()
                 var closed = false
+                var reopen = false
                 i++
                 while (i < lines.size) {
                     val l = lines[i]
                     val t = l.trim()
                     if (t.length >= marker.length && t.all { it == marker[0] }) { closed = true; break }
+                    // "```javascript" dentro de um bloco: modelos usam como "fecha este e abre outro".
+                    // Fecha aqui sem consumir a linha; ela abre o próximo bloco na volta do laço externo.
+                    if (t.startsWith(marker) && fenceOpen.matchEntire(l)?.groupValues?.get(2)?.isNotEmpty() == true) {
+                        closed = true
+                        reopen = true
+                        break
+                    }
                     if (l.trimEnd().endsWith(marker) && t.length > marker.length) {
                         // "return x;```" — cerca de fechamento grudada no fim da linha
                         if (code.isNotEmpty()) code.append('\n')
@@ -70,7 +78,7 @@ object Markdown {
                     i++
                 }
                 out += MdBlock.Code(lang, code.toString().trimEnd('\n'), closed)
-                i++
+                if (!reopen) i++
                 continue
             }
             when {
@@ -88,7 +96,11 @@ object Markdown {
                 }
                 quote.matches(line) -> {
                     flush()
-                    out += MdBlock.Quote(quote.matchEntire(line)!!.groupValues[1])
+                    val text = quote.matchEntire(line)!!.groupValues[1]
+                    val prev = out.lastOrNull()
+                    // linhas ">" seguidas formam um único painel (o modo agente usa isso para a execução dos testes)
+                    if (prev is MdBlock.Quote && i > 0 && quote.matches(lines[i - 1])) out[out.lastIndex] = MdBlock.Quote(prev.text + "\n" + text)
+                    else out += MdBlock.Quote(text)
                 }
                 else -> para.append(line).append('\n')
             }

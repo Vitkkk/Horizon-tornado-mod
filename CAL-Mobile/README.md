@@ -1,4 +1,4 @@
-# CAL Mobile 0.2.0 alpha
+# CAL Mobile 0.2.1 alpha
 
 App Android nativo (Kotlin + Jetpack Compose + C++/JNI) que roda modelos de linguagem **no próprio
 celular**, sem servidor. A inferência é sempre local; a internet só é usada pela busca na web, que é
@@ -24,7 +24,7 @@ exemplo oficial `examples/llama.android`.
 |---|---|---|
 | **Caixa de código** | automático | Blocos ```` ``` ```` da resposta viram uma caixa com a linguagem, botão **Copiar**, rolagem horizontal e texto selecionável. Negrito, listas, títulos e links também são formatados. |
 | **Busca na web** 🌐 | botão **Web** no compositor | Busca a pergunta (DuckDuckGo sem chave, Brave Search com a sua chave, ou a sua instância SearXNG, + Wikipedia), ordena as fontes por confiabilidade, lê as melhores páginas e entrega os trechos numerados ao modelo, que cita [1], [2]. As fontes aparecem embaixo da resposta e abrem no navegador. |
-| **Modo agente** 🛠 | botão **Agente** no compositor | O modelo escreve código JavaScript **com testes**; o app executa numa sandbox isolada, devolve erros e testes que falharam ao modelo, e ele corrige antes de entregar. O controle de esforço vira o número de tentativas (Baixo 1, Padrão 3, Alto 5). A resposta diz claramente se passou ou não nos testes, e "Etapas do agente" mostra cada tentativa. |
+| **Modo agente** 🛠 | botão **Agente** no compositor | Um registro contínuo, como em apps de agente: o modelo diz o plano e escreve código JavaScript **com testes**; aparece o painel **▶ Executando os testes** com cada teste ✅/❌, erros e saída do console; o modelo explica o erro e escreve a correção (**🔧 Tentativa 2 — corrigindo**), sem apagar nada; no fim, uma **conclusão** do modelo baseada nos resultados reais e o **Resultado** do app: o que passou, o que falhou, histórico das tentativas e o código final. O controle de esforço vira o número de tentativas (Baixo 1, Padrão 3, Alto 5). |
 
 Detalhes, riscos e limites de cada um: seções [Busca na web](#busca-na-web) e [Modo agente](#modo-agente).
 
@@ -33,9 +33,9 @@ Capturas da interface real (renderizadas no Robolectric, com resposta gerada de 
 
 ## Instalar
 
-1. Baixe `dist/CAL-Mobile-0.2.0-alpha-debug.apk` (arm64‑v8a, Android 10+; assinado com a mesma chave de debug
+1. Baixe `dist/CAL-Mobile-0.2.1-alpha-debug.apk` (arm64‑v8a, Android 10+; assinado com a mesma chave de debug
    das versões anteriores, então instala por cima e mantém conversas e modelo; SHA‑256 em
-   `dist/CAL-Mobile-0.2.0-alpha-debug.apk.sha256`).
+   `dist/CAL-Mobile-0.2.1-alpha-debug.apk.sha256`).
 2. No celular, permita "instalar apps desconhecidos" para o navegador/gerenciador de arquivos e abra o APK.
 3. A única permissão é `INTERNET`, usada só pela busca na web (desligada por padrão). Não há acesso ao
    armazenamento, câmera, microfone ou localização. Na primeira atualização o banco de conversas é
@@ -119,6 +119,11 @@ Para reproduzir o formato de apps que não mandam prompt de sistema, apague o pr
 
 * **Ligar:** toque em **Agente**. O controle de esforço passa a definir as tentativas (1, 3 ou 5) e
   o tempo limite por execução fica em Ajustes (padrão 5 s).
+* **Na tela:** tudo fica num registro que só cresce — plano e código do modelo, painel de execução de
+  cada tentativa (cada teste com ✅/❌, erros, `console.log`, tempo), "Tentativa N — corrigindo" com a
+  explicação do modelo, a conclusão e, por último, o **Resultado** factual montado pelo app (status
+  verificado, testes da última versão, histórico, código final com botão Copiar). A tela acompanha o
+  fim do texto enquanto o agente trabalha.
 * **Como funciona:** o modelo responde com código + testes (`test("…", () => assertEqual(obtido,
   esperado))`); o app executa na **JavaScriptSandbox** do Android (motor V8 num processo isolado,
   sem rede, sem arquivos e sem acesso ao app, com limite de memória e tempo); se algo falhar, o erro,
@@ -126,11 +131,13 @@ Para reproduzir o formato de apps que não mandam prompt de sistema, apague o pr
   no limite de tokens não são executadas, e o modelo é instruído a conferir se o próprio teste
   está errado antes de mexer no código.
 * **Resultado honesto:** "✅ Testado automaticamente: N de N testes passaram" só aparece quando os
-  testes rodaram e passaram. Se não passar, a resposta começa com o aviso e mostra só o código (sem
-  a explicação do modelo, que às vezes afirma que "os testes passaram"). Note que os testes também
-  são escritos pelo modelo: passar neles não prova que o código está certo.
+  testes rodaram e passaram. A conclusão do modelo é escrita a partir dos fatos medidos pelo app, e o
+  Resultado final é gerado pelo app (não pelo modelo). Os testes também são escritos pelo modelo:
+  passar neles não prova que o código está certo.
 * **Linguagens:** só JavaScript é executado nesta versão. Pedidos em Python, Kotlin, Java etc. são
-  respondidos com o código, marcados como "Não testado".
+  respondidos com o código, marcados como "Não testado". (Python no aparelho foi avaliado com o
+  Skulpt, um interpretador de Python em JavaScript que rodaria na mesma sandbox, mas não foi possível
+  testá-lo neste ambiente; fica para uma próxima versão.)
 * A sandbox exige um Android System WebView recente; sem ele, o código é entregue como "Não testado".
 * O modo agente usa só a última mensagem (com anexo de texto e resultados da web, se ligados), não o
   histórico da conversa.
@@ -233,3 +240,6 @@ o que o modelo não suporta: o CAL 0.5 é textual e **recusa** partes de imagem/
   segundo plano podem ser interrompidas pelo Android (ficam marcadas como "incompletas").
 * Uso de tokens do BORN não entra no CAL Usage. Imagem e áudio: só a infraestrutura.
 * APK de debug grande (~73 MB) por não usar R8; a maior parte é a biblioteca de ícones.
+* Regex: o Android usa o motor ICU, diferente do java.util.regex dos testes. A 0.2.0 quebrou a busca
+  no celular por isso; agora `RegexPortabilityTest` barra recursos que o ICU não tem e, com
+  `tools/regex_icu_check`, compila todas as regex do app no próprio ICU.

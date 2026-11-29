@@ -6,3 +6,4 @@ local.properties
 *.iml
 .idea/
 .kotlin/
+tools/regex_icu_check/icu_regex_check

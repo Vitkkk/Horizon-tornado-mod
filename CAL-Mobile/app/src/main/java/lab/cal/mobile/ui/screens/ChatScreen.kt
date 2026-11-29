@@ -120,8 +120,9 @@ fun ChatScreen(vm: CalViewModel, snack: SnackbarHostState, onMenu: () -> Unit, g
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) vm.toast("${option.title} é um modelo textual: análise de imagem desativada até existir um backend de visão.")
     }
+    // segue o FIM da última mensagem: num registro longo do agente, o texto novo fica embaixo
     LaunchedEffect(messages.size, stream.text.length) {
-        if (messages.isNotEmpty()) listState.animateScrollToItem(messages.size - 1)
+        if (messages.isNotEmpty()) listState.scrollToItem(messages.size - 1, Int.MAX_VALUE)
     }
 
     Scaffold(
@@ -346,10 +347,7 @@ private fun MessageItem(
                 }
             } else {
                 MarkdownContent(shown, streaming)
-                if (!streaming) {
-                    SourcesList(m.sourcesJson)
-                    AgentSteps(m.agentJson)
-                }
+                if (!streaming) SourcesList(m.sourcesJson)    // o modo agente já mostra cada etapa no próprio registro
                 AnimatedVisibility(streaming, enter = fadeIn(), exit = fadeOut()) {
                     LinearProgressIndicator(Modifier.padding(top = 6.dp).size(width = 48.dp, height = 2.dp), color = CalColors.Lilac, trackColor = CalColors.Outline)
                 }

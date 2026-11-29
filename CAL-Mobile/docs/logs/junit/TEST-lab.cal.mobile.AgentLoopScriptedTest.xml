@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="lab.cal.mobile.AgentLoopScriptedTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T16:51:05.619Z" hostname="vm" time="0.402">
+<testsuite name="lab.cal.mobile.AgentLoopScriptedTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-29T00:56:53.819Z" hostname="vm" time="0.369">
   <properties/>
-  <testcase name="bugIsFoundByTestsAndFixedOnSecondAttempt" classname="lab.cal.mobile.AgentLoopScriptedTest" time="0.231"/>
-  <testcase name="truncatedCodeIsNotExecutedAndShorterAnswerIsRequested" classname="lab.cal.mobile.AgentLoopScriptedTest" time="0.039"/>
-  <testcase name="missingCodeBlockIsAskedAgain" classname="lab.cal.mobile.AgentLoopScriptedTest" time="0.035"/>
-  <testcase name="noRunnerMeansUntestedAndStopIsHonoured" classname="lab.cal.mobile.AgentLoopScriptedTest" time="0.003"/>
+  <testcase name="bugIsFoundByTestsAndFixedOnSecondAttempt" classname="lab.cal.mobile.AgentLoopScriptedTest" time="0.22"/>
+  <testcase name="truncatedCodeIsNotExecutedAndShorterAnswerIsRequested" classname="lab.cal.mobile.AgentLoopScriptedTest" time="0.042"/>
+  <testcase name="missingCodeBlockIsAskedAgain" classname="lab.cal.mobile.AgentLoopScriptedTest" time="0.034"/>
+  <testcase name="noRunnerMeansUntestedAndStopIsHonoured" classname="lab.cal.mobile.AgentLoopScriptedTest" time="0.002"/>
   <testcase name="otherLanguagesAreWrittenButMarkedUntested" classname="lab.cal.mobile.AgentLoopScriptedTest" time="0.002"/>
-  <testcase name="failingAfterAllAttemptsIsReportedNotHidden" classname="lab.cal.mobile.AgentLoopScriptedTest" time="0.087"/>
-  <system-out><![CDATA[✅ **Testado automaticamente:** 2 de 2 testes passaram na tentativa 2 de 3 (JavaScript, sandbox isolada).
+  <testcase name="failingAfterAllAttemptsIsReportedNotHidden" classname="lab.cal.mobile.AgentLoopScriptedTest" time="0.067"/>
+  <system-out><![CDATA[```
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

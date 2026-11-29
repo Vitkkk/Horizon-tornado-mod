@@ -174,7 +174,7 @@ class ChatController(
                 _stream.value = StreamState()
                 throw c
             } catch (t: Throwable) {
-                notice(cid, "A busca na web falhou (${t.message ?: t.javaClass.simpleName}); respondendo sem a web.")
+                notice(cid, "A busca na web falhou (${describeError(t)}); respondendo sem a web.")
             }
             if (stopRequested) {
                 notice(cid, "Interrompido durante a busca.")
@@ -278,9 +278,13 @@ class ChatController(
             AgentLoop(backend, codeRunner).run(task, settings.sampling, settings.agentAttempts(), stepMax,
                 settings.agentTimeoutSec * 1000L, shouldStop = { stopRequested }) { ev ->
                 when (ev) {
-                    is AgentEvent.AttemptStarted -> {
-                        current.setLength(0)
-                        _stream.value = _stream.value.copy(text = "", generatedTokens = 0)
+                    is AgentEvent.AttemptStarted -> _stream.value = _stream.value.copy(generatedTokens = 0)
+                    is AgentEvent.Append -> {
+                        // painéis do app (execução, tentativas, resultado) entram no mesmo registro, nada é apagado
+                        current.append(ev.text)
+                        _stream.value = _stream.value.copy(text = current.toString())
+                        db.messages().updateContent(assistantId, current.toString(), MessageStatus.GENERATING)
+                        lastFlush = now()
                     }
                     is AgentEvent.Phase -> _stream.value = _stream.value.copy(phase = ev.text)
                     is AgentEvent.PromptProcessed -> _stream.value = _stream.value.copy(promptTokens = ev.promptTokens)
@@ -324,6 +328,13 @@ class ChatController(
     }
 
     companion object {
+        /** Mensagem de erro legível: a causa mais interna com mensagem (ex.: o erro por trás de um ExceptionInInitializerError). */
+        fun describeError(t: Throwable): String {
+            val chain = generateSequence(t) { it.cause }.take(6).toList()
+            val withMsg = chain.lastOrNull { !it.message.isNullOrBlank() }
+            return if (withMsg != null) "${withMsg.javaClass.simpleName}: ${withMsg.message!!.take(200)}" else t.javaClass.simpleName
+        }
+
         fun statsJson(s: GenerationStats) =
             "{\"prompt\":${s.promptTokens},\"reused\":${s.reusedTokens},\"generated\":${s.generatedTokens}," +
                 "\"ttft_ms\":${s.ttftMs},\"total_ms\":${s.totalMs},\"tps\":${"%.2f".format(Locale.US, s.tokensPerSecond)}," +

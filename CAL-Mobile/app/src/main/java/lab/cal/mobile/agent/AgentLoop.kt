@@ -36,7 +36,8 @@ data class AgentOutcome(
 sealed interface AgentEvent {
     data class Phase(val text: String) : AgentEvent
     data class AttemptStarted(val attempt: Int, val max: Int) : AgentEvent
-    data class Token(val text: String) : AgentEvent
+    data class Token(val text: String) : AgentEvent            // texto do modelo (vai para o registro)
+    data class Append(val text: String) : AgentEvent           // texto do app no registro: execução, tentativas, resultado
     data class PromptProcessed(val promptTokens: Int) : AgentEvent
     data class StepDone(val step: AgentStep) : AgentEvent
     data class Generation(val stats: GenerationStats) : AgentEvent
@@ -73,9 +74,11 @@ data class AgentLanguage(val name: String, val fence: String, val executable: Bo
 }
 
 /**
- * Modo agente: o modelo escreve código + testes, o app executa numa sandbox, devolve o resultado ao
- * modelo e repete até os testes passarem ou acabarem as tentativas. Cada geração é real (mesmo
- * backend do chat); nenhum resultado é simulado.
+ * Modo agente: o modelo escreve código + testes, o app executa numa sandbox, mostra o resultado,
+ * devolve os erros ao modelo e ele corrige — tudo num REGISTRO contínuo (nada é apagado):
+ * plano e código do modelo → painel de execução → "tentativa 2 — corrigindo" → … → conclusão do
+ * modelo com os fatos reais → resumo do app (o que passou, o que falhou, código final).
+ * Cada geração é real (mesmo backend do chat); nenhum resultado é simulado.
  */
 class AgentLoop(private val backend: CALModelBackend, private val runner: CodeRunner?) {
 
@@ -95,31 +98,46 @@ class AgentLoop(private val backend: CALModelBackend, private val runner: CodeRu
         val sp = sampling.copy(temperature = minOf(sampling.temperature, 0.3f))
         val system = ChatTurn(Role.SYSTEM, if (lang.executable) SYSTEM_JS else systemOther(lang))
         val firstUser = ChatTurn(Role.USER, task)
+        val log = StringBuilder()
+        val app: suspend (String) -> Unit = { text -> log.append(text); onEvent(AgentEvent.Append(text)) }
+        val modelSink: suspend (String) -> Unit = { text -> log.append(text); onEvent(AgentEvent.Token(text)) }
+
         var turns = listOf(system, firstUser)
-        var lastText = ""
         var lastStats: GenerationStats? = null
         var lastRun: RunResult? = null
         var lastRunAttempt = 0
+        var lastCode: String? = null
+
+        suspend fun finish(v: Verification, error: String? = null): AgentOutcome {
+            // conclusão escrita pelo modelo a partir dos FATOS (só quando algo foi executado)
+            if (v == Verification.PASSED || v == Verification.FAILED || v == Verification.NO_TESTS) {
+                onEvent(AgentEvent.Phase("agente: escrevendo a conclusão"))
+                app("\n\n**Conclusão**\n\n")
+                val facts = factsFor(v, steps, attempts, lastRun, lastRunAttempt)
+                val gen = generate(listOf(ChatTurn(Role.SYSTEM, SYSTEM_CONCLUSION),
+                    ChatTurn(Role.USER, "Tarefa: $task\n\nResultado real (executado pelo app):\n$facts\n\nEscreva a conclusão.")),
+                    sp, 200, onEvent, modelSink)
+                gen.stats?.let { lastStats = it }
+            }
+            app(summary(v, steps, lang, attempts, lastRun, lastRunAttempt, lastCode, error))
+            return AgentOutcome(log.toString().trim(), v, steps, lang.name, lastStats, error)
+        }
 
         for (attempt in 1..attempts) {
-            if (shouldStop()) return outcome(lastText, Verification.CANCELLED, steps, lang, lastStats, attempts, lastRun, lastRunAttempt)
+            if (shouldStop()) { app("\n\n> ⏹ Interrompido pelo usuário."); return finish(Verification.CANCELLED) }
             onEvent(AgentEvent.AttemptStarted(attempt, attempts))
+            if (attempt > 1) app("\n\n**🔧 Tentativa $attempt de $attempts — corrigindo**\n\n")
             onEvent(AgentEvent.Phase(if (!lang.executable) "escrevendo código em ${lang.name}"
-                else if (attempt == 1) "agente: escrevendo código e testes" else "agente: corrigindo (tentativa $attempt de $attempts)"))
-            val gen = generate(turns, sp, stepMaxTokens, onEvent)
+                else if (attempt == 1) "agente: planejando e escrevendo código e testes" else "agente: corrigindo (tentativa $attempt de $attempts)"))
+            val gen = generate(turns, sp, stepMaxTokens, onEvent, modelSink)
             gen.stats?.let { lastStats = it }
-            if (gen.cancelled || shouldStop()) {
-                return outcome(gen.text.ifBlank { lastText }, Verification.CANCELLED, steps, lang, lastStats, attempts, lastRun, lastRunAttempt)
-            }
-            if (gen.error != null) {
-                return outcome(lastText, Verification.ERROR, steps, lang, lastStats, attempts, lastRun, lastRunAttempt, gen.error)
-            }
-            lastText = gen.text
+            if (gen.cancelled || shouldStop()) { app("\n\n> ⏹ Interrompido pelo usuário."); return finish(Verification.CANCELLED) }
+            if (gen.error != null) { app("\n\n> ❌ Erro na geração: ${gen.error}"); return finish(Verification.ERROR, gen.error) }
             if (!lang.executable) {
-                steps += AgentStep(attempt, Markdown.codeBlocks(gen.text).firstOrNull()?.code, null,
-                    "não executado: o aparelho só executa JavaScript nesta versão", gen.tokens)
+                lastCode = Markdown.codeBlocks(gen.text).firstOrNull()?.code
+                steps += AgentStep(attempt, lastCode, null, "não executado: o aparelho só executa JavaScript nesta versão", gen.tokens)
                 onEvent(AgentEvent.StepDone(steps.last()))
-                return outcome(lastText, Verification.NOT_EXECUTABLE, steps, lang, lastStats, attempts, null, 0)
+                return finish(Verification.NOT_EXECUTABLE)
             }
             val block = pickJavaScriptBlock(gen.text)
             val code = block?.code
@@ -128,47 +146,54 @@ class AgentLoop(private val backend: CALModelBackend, private val runner: CodeRu
             if (truncated) {
                 steps += AgentStep(attempt, code, null, "resposta cortada no limite de tokens antes de terminar o código", gen.tokens)
                 onEvent(AgentEvent.StepDone(steps.last()))
+                app(panel("⚠️ A resposta foi cortada no limite de tamanho antes de o código terminar — o código não foi executado.",
+                    "Vou pedir uma versão mais curta."))
                 feedback = "Sua resposta foi cortada no limite de tamanho antes de o bloco de código terminar. Escreva de novo, mais curto: " +
-                    "a solução e só 2 a 4 testes com valores pequenos, num bloco ```javascript fechado."
+                    "uma frase dizendo o que vai encurtar, depois a solução e só 2 a 4 testes com valores pequenos, num bloco ```javascript fechado."
             } else if (code == null) {
                 steps += AgentStep(attempt, null, null, "a resposta não tinha bloco de código", gen.tokens)
                 onEvent(AgentEvent.StepDone(steps.last()))
+                app(panel("⚠️ Não encontrei um bloco de código JavaScript na resposta.", "Vou pedir o código de novo."))
                 feedback = "Sua resposta não tinha um bloco ```javascript com o código. Responda com o código completo e os testes " +
                     "dentro de um bloco ```javascript."
             } else if (runner == null) {
+                lastCode = code
                 steps += AgentStep(attempt, code, null, "sem executor de código neste app", gen.tokens)
                 onEvent(AgentEvent.StepDone(steps.last()))
-                return outcome(lastText, Verification.SANDBOX_UNAVAILABLE, steps, lang, lastStats, attempts, null, 0, "sem executor de código")
+                return finish(Verification.SANDBOX_UNAVAILABLE, "sem executor de código")
             } else {
                 onEvent(AgentEvent.Phase("agente: executando os testes (tentativa $attempt de $attempts)"))
                 val run = runner.runJavaScript(code, timeoutMs)
                 lastRun = run
                 lastRunAttempt = attempt
+                lastCode = code
                 steps += AgentStep(attempt, code, run, null, gen.tokens)
                 onEvent(AgentEvent.StepDone(steps.last()))
-                if (run.unavailable != null) {
-                    return outcome(lastText, Verification.SANDBOX_UNAVAILABLE, steps, lang, lastStats, attempts, run, attempt, run.unavailable)
-                }
-                if (run.ok && run.hasChecks) return outcome(lastText, Verification.PASSED, steps, lang, lastStats, attempts, run, attempt)
+                app(runPanel(run, attempt, attempts))
+                if (run.unavailable != null) return finish(Verification.SANDBOX_UNAVAILABLE, run.unavailable)
+                if (run.ok && run.hasChecks) return finish(Verification.PASSED)
                 feedback = if (run.ok) {
-                    "O código rodou sem erros, mas não tem nenhum teste. Acrescente testes com test(\"descrição\", () => " +
-                        "assertEqual(obtido, esperado)) e responda com o código completo num bloco ```javascript."
+                    "O código rodou sem erros, mas não tem nenhum teste. Diga em uma frase quais testes vai acrescentar, depois responda " +
+                        "com o código completo e testes test(\"descrição\", () => assertEqual(obtido, esperado)) num bloco ```javascript."
                 } else describe(run)
             }
             // mantém só a última tentativa no contexto: prompt menor e o prefixo (sistema + tarefa) reaproveitado no KV cache
             turns = listOf(system, firstUser, ChatTurn(Role.ASSISTANT, gen.text), ChatTurn(Role.USER, feedback))
         }
-        val v = when {
-            lastRun == null -> Verification.NO_CODE
-            lastRun.ok && !lastRun.hasChecks -> Verification.NO_TESTS
+        val run = lastRun
+        return finish(when {
+            run == null -> Verification.NO_CODE
+            run.ok && !run.hasChecks -> Verification.NO_TESTS
             else -> Verification.FAILED
-        }
-        return outcome(lastText, v, steps, lang, lastStats, attempts, lastRun, lastRunAttempt)
+        })
     }
 
     private class Gen(val text: String, val tokens: Int, val stats: GenerationStats?, val cancelled: Boolean, val error: String?)
 
-    private suspend fun generate(turns: List<ChatTurn>, sp: SamplingParams, maxTokens: Int, onEvent: suspend (AgentEvent) -> Unit): Gen {
+    private suspend fun generate(
+        turns: List<ChatTurn>, sp: SamplingParams, maxTokens: Int,
+        onEvent: suspend (AgentEvent) -> Unit, sink: suspend (String) -> Unit,
+    ): Gen {
         val text = StringBuilder()
         var stats: GenerationStats? = null
         var error: String? = null
@@ -176,7 +201,7 @@ class AgentLoop(private val backend: CALModelBackend, private val runner: CodeRu
             backend.generate(GenerationRequest(turns, sp, maxTokens)).collect { ev ->
                 when (ev) {
                     is GenerationEvent.PromptProcessed -> onEvent(AgentEvent.PromptProcessed(ev.promptTokens))
-                    is GenerationEvent.Token -> { text.append(ev.text); onEvent(AgentEvent.Token(ev.text)) }
+                    is GenerationEvent.Token -> { text.append(ev.text); sink(ev.text) }
                     is GenerationEvent.Finished -> { stats = ev.stats; onEvent(AgentEvent.Generation(ev.stats)) }
                     is GenerationEvent.Failed -> error = ev.message
                 }
@@ -188,36 +213,6 @@ class AgentLoop(private val backend: CALModelBackend, private val runner: CodeRu
         }
         val st = stats
         return Gen(text.toString(), st?.generatedTokens ?: 0, st, st?.stopReason == StopReason.CANCELLED, error)
-    }
-
-    private fun outcome(
-        text: String, v: Verification, steps: List<AgentStep>, lang: AgentLanguage, stats: GenerationStats?,
-        attempts: Int, run: RunResult?, runAttempt: Int, error: String? = null,
-    ): AgentOutcome {
-        val footer = when (v) {
-            Verification.PASSED -> {
-                val total = run!!.tests.size.takeIf { it > 0 }
-                val what = if (total != null) "${run.passed} de $total testes passaram" else "${run.assertions} verificações passaram"
-                "✅ **Testado automaticamente:** $what na tentativa $runAttempt de $attempts (JavaScript, sandbox isolada)."
-            }
-            Verification.FAILED -> "⚠️ **Não passou nos testes** depois de ${steps.size} tentativa(s). " + shortFailure(run)
-            Verification.NO_TESTS -> "⚠️ **Executou sem erros, mas o código não tinha testes**, então não foi verificado."
-            Verification.NO_CODE -> "⚠️ **Nenhum código JavaScript encontrado** na resposta depois de ${steps.size} tentativa(s)."
-            Verification.NOT_EXECUTABLE -> "⚠️ **Não testado:** o aparelho só executa JavaScript nesta versão; este código em ${lang.name} não foi executado."
-            Verification.SANDBOX_UNAVAILABLE -> "⚠️ **Não testado:** ${error ?: "sandbox indisponível"}."
-            Verification.CANCELLED -> "⏹ Modo agente interrompido."
-            Verification.ERROR -> "⚠️ Erro na geração: ${error ?: "desconhecido"}."
-        }
-        val body = text.trimEnd()
-        val final = when (v) {
-            // não verificado: o aviso vem primeiro e só o código é mostrado (a explicação do modelo pode afirmar que "os testes passaram")
-            Verification.FAILED, Verification.NO_TESTS, Verification.NO_CODE -> {
-                val last = steps.lastOrNull { it.result != null }?.code ?: steps.lastOrNull { it.code != null }?.code ?: pickJavaScript(body)
-                if (last != null) "$footer\n\nÚltima versão do código:\n\n```javascript\n$last\n```" else footer
-            }
-            else -> if (body.isEmpty()) footer else "$body\n\n---\n$footer"
-        }
-        return AgentOutcome(final, v, steps, lang.name, stats, error)
     }
 
     companion object {
@@ -237,7 +232,14 @@ function dobro(n) {
 test("dobro de 3", () => assertEqual(dobro(3), 6));
 test("dobro de 0", () => assertEqual(dobro(0), 0));
 ```
-Depois do bloco, explique em uma ou duas frases o que o código faz.
+Antes do bloco, diga em uma ou duas frases o seu plano. Não diga que os testes passaram: quem executa os testes e mostra o
+resultado é o app.
+""".trim()
+
+        val SYSTEM_CONCLUSION = """
+Você é o CAL. Escreva para o usuário a conclusão de uma tarefa de programação, em português, em 2 a 4 frases curtas:
+o que o código faz e o resultado REAL dos testes (o que passou e o que falhou), usando só os fatos fornecidos.
+Se os testes falharam, diga isso claramente. Não escreva código.
 """.trim()
 
         fun systemOther(lang: AgentLanguage) = """
@@ -279,16 +281,99 @@ Depois do bloco, explique em poucas frases como usar. Avise que o código não f
             }
             append("Primeiro confira se o valor esperado de cada teste que falhou está realmente certo: se o TESTE estiver errado, ")
             append("corrija o teste; se o CÓDIGO estiver errado, corrija o código. ")
-            append("Responda com o código completo corrigido (solução e testes) num bloco ```javascript.")
+            append("Comece com uma frase dizendo qual foi o erro e o que vai mudar; depois o código completo corrigido (solução e testes) ")
+            append("num bloco ```javascript.")
         }
 
-        private fun shortFailure(r: RunResult?): String = when {
-            r == null -> ""
-            r.timedOut -> "Último problema: tempo esgotado (provável laço infinito)."
-            r.error != null -> "Último erro: ${r.error.take(160)}"
-            r.failed > 0 -> "Último resultado: ${r.passed} de ${r.tests.size} testes passaram; falhou \"${r.tests.first { !it.ok }.name.take(60)}\": " +
-                (r.tests.first { !it.ok }.error ?: "").take(120)
-            else -> ""
+        /** Painel do app no registro (citação em Markdown, desenhada como um quadro na tela). */
+        fun panel(vararg lines: String): String = "\n\n" + lines.joinToString("\n") { "> $it" } + "\n\n"
+
+        /** Painel com a execução: cada teste, erros, saída do console e o placar. */
+        fun runPanel(r: RunResult, attempt: Int, attempts: Int): String {
+            val lines = mutableListOf("**▶ Executando os testes** · tentativa $attempt de $attempts · JavaScript (sandbox isolada)")
+            if (r.unavailable != null) return panel(*(lines + "⚠️ Não foi possível executar: ${r.unavailable}").toTypedArray())
+            r.tests.take(12).forEach { t -> lines += if (t.ok) "✅ ${t.name.take(80)}" else "❌ ${t.name.take(80)} — ${(t.error ?: "falhou").take(160)}" }
+            if (r.tests.size > 12) lines += "… mais ${r.tests.size - 12} teste(s)"
+            r.logs.take(4).forEach { lines += "💬 console: ${it.take(140)}" }
+            if (r.timedOut) lines += "⏱ ${r.error ?: "tempo esgotado"}"
+            else if (r.error != null) lines += "❌ Erro: ${r.error.take(220)}"
+            lines += when {
+                r.timedOut -> "**Não terminou** · ${r.durationMs} ms"
+                r.error != null && r.tests.isEmpty() -> "**Falhou antes dos testes** · ${r.durationMs} ms"
+                r.tests.isNotEmpty() -> "**${r.passed} de ${r.tests.size} testes passaram**" + (if (r.error != null) " · e houve um erro" else "") + " · ${r.durationMs} ms"
+                r.assertions > 0 -> "**${r.assertions} verificações passaram** · ${r.durationMs} ms"
+                else -> "**Rodou sem erros, mas sem testes** · ${r.durationMs} ms"
+            }
+            return panel(*lines.toTypedArray())
+        }
+
+        private fun runLine(r: RunResult): String = when {
+            r.unavailable != null -> "não executado"
+            r.timedOut -> "tempo esgotado"
+            r.error != null && r.tests.isEmpty() -> "erro: ${r.error.take(80)}"
+            r.tests.isNotEmpty() -> "${r.passed} de ${r.tests.size} testes passaram" + if (r.error != null) " (e um erro)" else ""
+            r.assertions > 0 -> "${r.assertions} verificações passaram"
+            else -> "sem testes"
+        }
+
+        /** Fatos para a conclusão do modelo (nada além do que o app mediu). */
+        fun factsFor(v: Verification, steps: List<AgentStep>, attempts: Int, run: RunResult?, runAttempt: Int): String = buildString {
+            append(when (v) {
+                Verification.PASSED -> "PASSOU nos testes na tentativa $runAttempt de $attempts."
+                Verification.FAILED -> "NÃO PASSOU nos testes depois de ${steps.size} tentativa(s)."
+                else -> "O código rodou, mas não tinha testes; não foi verificado."
+            })
+            run?.tests?.take(8)?.forEach { t ->
+                append("\n- teste \"${t.name.take(60)}\": ").append(if (t.ok) "passou" else "falhou (${(t.error ?: "").take(100)})")
+            }
+            run?.error?.let { append("\n- erro: ${it.take(140)}") }
+            steps.filter { it.attempt < runAttempt }.forEach { s ->
+                append("\n- tentativa ${s.attempt}: ").append(s.result?.let(::runLine) ?: (s.note ?: "sem execução"))
+            }
+        }
+
+        /** Resumo final do app: status verificado, testes da última execução, histórico e código. */
+        fun summary(
+            v: Verification, steps: List<AgentStep>, lang: AgentLanguage, attempts: Int, run: RunResult?, runAttempt: Int,
+            code: String?, error: String?,
+        ): String = buildString {
+            append("\n\n---\n### Resultado\n\n")
+            append(when (v) {
+                Verification.PASSED -> {
+                    val r = run!!
+                    val what = if (r.tests.isNotEmpty()) "${r.passed} de ${r.tests.size} testes passaram" else "${r.assertions} verificações passaram"
+                    "✅ **Testado automaticamente:** $what na tentativa $runAttempt de $attempts (JavaScript, sandbox isolada)."
+                }
+                Verification.FAILED -> "⚠️ **Não passou nos testes** depois de ${steps.size} tentativa(s)."
+                Verification.NO_TESTS -> "⚠️ **Executou sem erros, mas o código não tinha testes**, então não foi verificado."
+                Verification.NO_CODE -> "⚠️ **Nenhum código JavaScript encontrado** depois de ${steps.size} tentativa(s)."
+                Verification.NOT_EXECUTABLE -> "⚠️ **Não testado:** o aparelho só executa JavaScript nesta versão; este código em ${lang.name} não foi executado."
+                Verification.SANDBOX_UNAVAILABLE -> "⚠️ **Não testado:** ${error ?: "sandbox indisponível"}."
+                Verification.CANCELLED -> "⏹ **Interrompido** antes de terminar."
+                Verification.ERROR -> "⚠️ **Erro na geração:** ${error ?: "desconhecido"}."
+            })
+            if (run != null && (run.tests.isNotEmpty() || run.error != null)) {
+                append("\n\n**Testes da versão ${if (v == Verification.PASSED) "final" else "mais recente"}** (tentativa $runAttempt)\n")
+                run.tests.take(12).forEach { t ->
+                    append("\n- ").append(if (t.ok) "✅ " else "❌ ").append(t.name.take(80))
+                    if (!t.ok) append(" — ").append((t.error ?: "falhou").take(140))
+                }
+                if (run.timedOut) append("\n- ⏱ tempo esgotado (provável laço infinito)")
+                else run.error?.let { append("\n- ❌ erro: ").append(it.take(160)) }
+            }
+            if (steps.size > 1) {
+                append("\n\n**Tentativas:** ")
+                append(steps.joinToString(" · ") { s -> "${s.attempt}) " + (s.result?.let(::runLine) ?: (s.note ?: "sem execução")) })
+            }
+            if (code != null) {
+                val title = when (v) {
+                    Verification.PASSED -> "Código final (testado)"
+                    Verification.FAILED -> "Último código executado (com falhas)"
+                    Verification.NO_TESTS -> "Código (sem testes)"
+                    else -> "Código (não testado)"
+                }
+                append("\n\n**$title**\n\n```${lang.fence}\n").append(code.trimEnd()).append("\n```")
+            }
         }
 
         /** Etapas em JSON para salvar junto da mensagem (exibidas no cartão "Etapas do agente"). */
